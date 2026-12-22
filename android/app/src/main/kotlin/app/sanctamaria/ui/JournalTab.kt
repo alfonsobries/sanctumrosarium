@@ -87,7 +87,11 @@ fun JournalTab() {
                 }
             }
             val calendar = @Composable { Month(month, selected, entries, { month = it }, { selected = it }) }
-            val day = @Composable { Day(selected, entries.filter { it.prayedOn == selected }) { removing = it } }
+            val day = @Composable {
+                if (!model.isJournalUnavailable) {
+                    Day(selected, entries.filter { it.prayedOn == selected }) { removing = it }
+                }
+            }
             if (isWide()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
                     Box(Modifier.weight(1.1f)) { calendar() }
@@ -167,6 +171,9 @@ private fun Month(
                     }
                 }
             }
+        }
+        if (model.isJournalUnavailable) {
+            return@Column
         }
         val isEmpty = decades.isEmpty() && month == YearMonth.from(today)
         Muted(

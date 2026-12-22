@@ -26,6 +26,7 @@ import app.sanctamaria.core.engine.Scope
 import app.sanctamaria.core.engine.mysterySetFor
 import app.sanctamaria.reminders.Reminders
 import app.sanctamaria.ui.Route
+import app.sanctamaria.widget.TodayWidgetReceiver
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -103,7 +104,14 @@ class AppModel(
             return
         }
         settings = new
-        persist { store.save(new) }
+        val isWidgetOld = new.skin != old.skin || new.luminous != old.luminous || new.prayerLocale != old.prayerLocale
+        persist {
+            store.save(new)
+            // The widget reads the saved file.
+            if (isWidgetOld) {
+                TodayWidgetReceiver.update(app)
+            }
+        }
         prayer?.settingsChanged(old)
         syncReminders()
     }

@@ -19,6 +19,7 @@ import app.sanctamaria.MainActivity
 import app.sanctamaria.R
 import app.sanctamaria.core.data.Settings
 import app.sanctamaria.model.stateStore
+import app.sanctamaria.widget.TodayWidgetReceiver
 import java.time.LocalTime
 import java.time.ZonedDateTime
 
@@ -106,5 +107,7 @@ class ReminderReceiver : BroadcastReceiver() {
         }
         Reminders.Kind.entries.find { it.name == intent.action }?.let { Reminders.show(context, it) }
         Reminders.sync(context, settings)
+        // Another date or time zone can be another day, with other mysteries.
+        TodayWidgetReceiver.update(context)
     }
 }

@@ -121,6 +121,7 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.navigation.suite)
     implementation(libs.core.ktx)
+    implementation(libs.glance.appwidget)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.session)
