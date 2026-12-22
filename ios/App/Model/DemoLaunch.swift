@@ -8,7 +8,8 @@
   ///
   /// The first value is the screen: welcome, today, learn, journal, pray, begin... The rest
   /// are settings by their stored name (`-prayerLocale la`, `-litany true`), `-now` for the
-  /// clock, and `-journal empty` for someone who has never prayed.
+  /// clock, and `-journal empty` for someone who has never prayed. `-store name` keeps the
+  /// data between launches, to close the app midway and come back.
   struct DemoLaunch {
     private let values: [String: String]
 
@@ -33,7 +34,7 @@
     }
 
     func model(_ content: RosaryContent) -> AppModel {
-      let directory = URL.temporaryDirectory.appending(path: "demo-\(UUID().uuidString)")
+      let directory = URL.temporaryDirectory.appending(path: "demo-\(values["store"] ?? UUID().uuidString)")
       let start = values["now"].flatMap { try? Date($0, strategy: .iso8601) } ?? Date()
       let opened = Date()
       let clock = { start.addingTimeInterval(Date().timeIntervalSince(opened)) }

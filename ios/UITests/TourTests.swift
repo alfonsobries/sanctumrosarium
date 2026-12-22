@@ -6,15 +6,8 @@ import XCTest
 final class TourTests: XCTestCase {
   override func setUp() async throws { continueAfterFailure = true }
 
-  private func open(_ arguments: [String]) -> XCUIApplication {
-    let app = XCUIApplication()
-    app.launchArguments = arguments + ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX"]
-    app.launch()
-    // Right after installing, the system may start the app on its own, without the arguments.
-    if !arguments.contains("welcome"), app.buttons["Ya sé rezarlo"].exists {
-      app.launch()
-    }
-    return app
+  private func open(_ arguments: [String], language: String = "es") -> XCUIApplication {
+    .open(arguments, language: language)
   }
 
   private func picture(_ name: String) {
@@ -90,6 +83,21 @@ final class TourTests: XCTestCase {
     ] {
       _ = open(["-demo"] + screen + huge)
       picture("huge-\(name)")
+    }
+  }
+
+  func testSidewaysAndInEnglish() {
+    let english = ["-prayerLocale", "en-US", "-auxilium", "true", "-appearance", "dark"]
+    for (name, screen) in [
+      ("today", ["today"]), ("pray", ["pray", "-set", "joyful", "-step", "d1-hail-mary-2"]),
+      ("announce", ["pray", "-set", "joyful", "-step", "d1-announce"]), ("journal", ["journal"]),
+      ("lesson", ["lesson"]), ("auxilium", ["auxilium"]),
+    ] {
+      _ = open(["-demo"] + screen + english, language: "en")
+      picture("english-\(name)")
+      XCUIDevice.shared.orientation = .landscapeLeft
+      picture("wide-\(name)")
+      XCUIDevice.shared.orientation = .portrait
     }
   }
 

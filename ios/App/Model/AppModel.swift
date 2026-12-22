@@ -225,7 +225,8 @@ final class AppModel {
   /// Siri, the lock screen, the Control Center and the widgets.
   func connectSystem() {
     SystemRequests.pray = { [weak self] scope in
-      guard let self else {
+      // Asked for while already praying, the Rosary in hand goes on.
+      guard let self, !isPraying else {
         return
       }
       guard let scope else {
@@ -238,7 +239,12 @@ final class AppModel {
       return self?.prayer != nil
     }
     SystemRequests.turn = { [weak self] steps in
-      steps > 0 ? self?.prayer?.next() : self?.prayer?.previous()
+      guard let self, let prayer else {
+        return
+      }
+      // The system may have closed the app since; the lock screen goes on from there.
+      isPraying = true
+      steps > 0 ? prayer.next() : prayer.previous()
     }
     syncWidgets()
   }

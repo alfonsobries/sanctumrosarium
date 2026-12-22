@@ -79,25 +79,31 @@ final class Reminders: NSObject {
   }
 }
 
+/// UIKit takes the answer on the main thread only. The async forms of these methods give it
+/// from another one, and the app would close.
 extension Reminders: UNUserNotificationCenterDelegate {
   nonisolated func userNotificationCenter(
-    _ center: UNUserNotificationCenter, willPresent notification: UNNotification
-  ) async -> UNNotificationPresentationOptions {
-    [.banner, .list, .sound]
+    _ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+    withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+  ) {
+    completionHandler([.banner, .list, .sound])
   }
 
   nonisolated func userNotificationCenter(
-    _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse
-  ) async {
-    let id = response.notification.request.identifier
-    await MainActor.run {
-      if let url = URL(string: "sanctamaria://\(id == "auxilium" ? "auxilium" : "today")") {
-        if let onOpen {
+    _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+    withCompletionHandler completionHandler: @escaping () -> Void
+  ) {
+    let screen = response.notification.request.identifier == "auxilium" ? "auxilium" : "today"
+    nonisolated(unsafe) let completionHandler = completionHandler
+    DispatchQueue.main.async {
+      if let url = URL(string: "sanctamaria://\(screen)") {
+        if let onOpen = self.onOpen {
           onOpen(url)
         } else {
-          pending = url
+          self.pending = url
         }
       }
+      completionHandler()
     }
   }
 }

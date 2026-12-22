@@ -4,7 +4,8 @@ import RosaryKit
 
 /// Keeps the lock screen in step with a Rosary prayed by hand.
 final class PrayerActivityController {
-  private var isShown = false
+  /// One from a previous launch is taken up, not doubled.
+  private var isShown = !Activity<PrayerActivity>.activities.isEmpty
   /// Changes reach the system one after another, so an old bead never lands last.
   private var last: Task<Void, Never>?
 

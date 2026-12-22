@@ -5,12 +5,7 @@ import XCTest
 final class PrayingTests: XCTestCase {
   override func setUp() async throws { continueAfterFailure = false }
 
-  private func open(_ arguments: String...) -> XCUIApplication {
-    let app = XCUIApplication()
-    app.launchArguments = arguments + ["-AppleLanguages", "(es)", "-AppleLocale", "es_MX"]
-    app.launch()
-    return app
-  }
+  private func open(_ arguments: String...) -> XCUIApplication { .open(arguments) }
 
   func testAWholeDecadeByHandReachesTheJournal() {
     let app = open("-demo", "today", "-journal", "empty")
@@ -23,7 +18,7 @@ final class PrayingTests: XCTestCase {
     }
     XCTAssert(app.buttons["Listo"].waitForExistence(timeout: 5))
     app.buttons["Listo"].tap()
-    app.tabBars.buttons["Diario"].tap()
+    app.buttons["Diario"].firstMatch.tap()
     XCTAssert(app.staticTexts["1 decena"].firstMatch.waitForExistence(timeout: 5))
   }
 
@@ -49,5 +44,43 @@ final class PrayingTests: XCTestCase {
     let app = open("-demo", "pray", "-mode", "listen", "-set", "sorrowful", "-step", "d3-hail-mary-4")
     XCTAssert(app.buttons["Pausa"].waitForExistence(timeout: 10))
     XCTAssert(app.staticTexts["Avemaría · 5 de 10"].firstMatch.waitForExistence(timeout: 40))
+  }
+
+  func testAWholeRosarySurvivesBeingInterruptedAndClosed() {
+    let arguments = ["-demo", "today", "-journal", "empty", "-store", UUID().uuidString]
+    var app = XCUIApplication.open(arguments)
+    app.buttons["Rezar el Rosario"].tap()
+    var next: XCUIElement { app.buttons["Siguiente"] }
+    XCTAssert(next.waitForExistence(timeout: 5))
+    for _ in 0..<25 { next.tap() }
+    let place = app.staticTexts.matching(NSPredicate(format: "label CONTAINS ' de 10'")).firstMatch.label
+
+    XCUIDevice.shared.press(.home)
+    app.activate()
+    XCTAssert(app.staticTexts[place].firstMatch.waitForExistence(timeout: 5), "Lost \(place) after going home")
+
+    app.terminate()
+    app = .open(arguments)
+    let resume = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Seguir donde te quedaste'")).firstMatch
+    XCTAssert(resume.waitForExistence(timeout: 5))
+    resume.tap()
+    XCTAssert(app.staticTexts[place].firstMatch.waitForExistence(timeout: 5), "Lost \(place) after closing")
+
+    for _ in 0..<120 where !app.buttons["Listo"].exists { next.tap() }
+    XCTAssert(app.buttons["Listo"].waitForExistence(timeout: 5))
+    app.buttons["Listo"].tap()
+    app.buttons["Diario"].firstMatch.tap()
+    XCTAssert(app.staticTexts["Rosario completo"].firstMatch.waitForExistence(timeout: 5))
+    XCTAssertFalse(resume.exists)
+  }
+
+  func testTheVoiceGoesOnWithTheAppAway() {
+    let app = open("-demo", "pray", "-mode", "listen", "-set", "sorrowful", "-step", "d3-hail-mary-4")
+    XCTAssert(app.buttons["Pausa"].waitForExistence(timeout: 10))
+    XCUIDevice.shared.press(.home)
+    sleep(25)
+    app.activate()
+    XCTAssertFalse(app.staticTexts["Avemaría · 4 de 10"].firstMatch.isHittable)
+    XCTAssert(app.buttons["Pausa"].waitForExistence(timeout: 5))
   }
 }
