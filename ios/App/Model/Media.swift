@@ -2,7 +2,7 @@ import Foundation
 import RosaryKit
 
 /// Files shipped inside the app.
-enum Media {
+nonisolated enum Media {
   private static let root = Bundle.main.bundleURL
 
   static let content = root.appending(path: "content")
@@ -17,7 +17,7 @@ enum Media {
   }
 
   /// A folder of recordings with its manifest.
-  struct Pack {
+  struct Pack: Sendable {
     let manifest: AudioManifest
     private let directory: URL
 

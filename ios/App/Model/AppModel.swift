@@ -21,6 +21,7 @@ final class AppModel {
       persist { try store.save(settings) }
       prayer?.settingsChanged(from: oldValue)
       reminders.sync(settings)
+      syncWatch()
     }
   }
 
@@ -31,13 +32,17 @@ final class AppModel {
 
   private(set) var prayer: PrayerModel?
   /// Changes each time the journal does, so the screens that read it read again.
-  private(set) var journalRevision = 0
+  private(set) var journalRevision = 0 {
+    didSet { syncWatch() }
+  }
 
   let content: RosaryContent
   let player = Player()
   let reminders = Reminders()
   @ObservationIgnored let clock: () -> Date
   @ObservationIgnored private let store: StateStore
+  @ObservationIgnored private var watch: WatchLink?
+  @ObservationIgnored private var watchSync: Task<Void, Never>?
   private var journal: Journal?
   @ObservationIgnored private let openJournal: () throws -> Journal
   @ObservationIgnored private var books: [PrayerLocale: PrayerBook] = [:]
@@ -216,6 +221,72 @@ final class AppModel {
       try work()
     } catch {
       Self.log.error("State could not be saved: \(error)")
+    }
+  }
+
+  // MARK: - Watch
+
+  func connectWatch() {
+    watch = WatchLink { [weak self] in
+      Task { @MainActor in self?.receiveFromWatch() }
+    }
+    receiveFromWatch()
+    syncWatch()
+  }
+
+  /// Everything the watch needs to pray by itself. Readings turn as they are prayed, so it
+  /// follows the journal as well as the settings.
+  private func syncWatch() {
+    guard let watch else {
+      return
+    }
+    watchSync?.cancel()
+    watchSync = Task {
+      let counts = await read([:]) { try await $0.readingCounts() }
+      let entries = await entries(from: today, to: today)
+      guard !Task.isCancelled else {
+        return
+      }
+      let locale = settings.prayerLocale
+      let book = book(locale)
+      let readings = WatchPack.readings(of: content.mysteries, gospel: settings.gospel, counts: counts)
+      watch.send(
+        settings: WatchMessages.settings(settings, book: book, readings: readings),
+        today: WatchMessages.today(today, entries: entries))
+      let pack = Media.Pack.rosary(locale)
+      let scripture = Media.Pack.scripture(locale)
+      let plan = pack.flatMap {
+        WatchPack(
+          book: book, content: content, manifest: $0.manifest, readings: settings.reading ? readings : nil,
+          scripture: scripture?.manifest.tracks ?? [:], silenceFor: { passage($0, in: locale)?.silenceMs ?? 8000 })
+      }
+      watch.hold(plan, locale: locale) { name in
+        name == WatchPack.silence ? Media.silence : pack?.url(name) ?? scripture?.url(name)
+      }
+    }
+  }
+
+  private func receiveFromWatch() {
+    reopenJournal()
+    guard let watch, let journal else {
+      return
+    }
+    Task {
+      var received = false
+      for (id, entry) in watch.pending() {
+        do {
+          if let entry {
+            try await journal.save(fromWatch: entry)
+            received = true
+          }
+          watch.acknowledge(id)
+        } catch {
+          Self.log.error("A session from the watch could not be saved: \(error)")
+        }
+      }
+      if received {
+        journalRevision += 1
+      }
     }
   }
 

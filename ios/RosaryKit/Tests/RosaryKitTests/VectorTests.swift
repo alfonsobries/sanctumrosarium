@@ -247,6 +247,32 @@ struct SectionCase: Decodable, Equatable {
     }
   }
 
+  /// The same fingerprint means a watch keeps the recordings it already has.
+  @Test func watchPacksKeepTheirVersion() throws {
+    struct Case: Decodable {
+      let locale: PrayerLocale
+      let counts: [String: Int]?
+      let version: String
+      let files: Int
+    }
+    let cases: [Case] = try Shared.vectors("watch-packs")
+    #expect(cases.count == 12)
+    for expected in cases {
+      let content = Shared.content
+      let passages = try content.passages(in: expected.locale)
+      let pack = try #require(
+        WatchPack(
+          book: content.prayers(in: expected.locale), content: content,
+          manifest: Shared.manifest(expected.locale.rawValue),
+          readings: expected.counts.map {
+            WatchPack.readings(of: content.mysteries, gospel: .rotate, counts: $0)
+          },
+          scripture: Shared.manifest("scripture-\(expected.locale.scriptureLanguage)").tracks,
+          silenceFor: { passages[$0]?.silenceMs ?? 0 }))
+      #expect(pack.version == expected.version && pack.files.count == expected.files)
+    }
+  }
+
   @Test func readingMaterialIsComplete() throws {
     for language in ["es", "en"] {
       let learn = try Shared.content.learn(language: language)

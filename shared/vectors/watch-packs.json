@@ -1,0 +1,82 @@
+[
+ {
+  "locale": "es-MX",
+  "counts": null,
+  "version": "33195bdb",
+  "files": 115
+ },
+ {
+  "locale": "es-MX",
+  "counts": {},
+  "version": "c18e7746",
+  "files": 135
+ },
+ {
+  "locale": "es-MX",
+  "counts": {
+   "luminous-1-baptism": 1
+  },
+  "version": "65977ca2",
+  "files": 135
+ },
+ {
+  "locale": "es-ES",
+  "counts": null,
+  "version": "07c85913",
+  "files": 115
+ },
+ {
+  "locale": "es-ES",
+  "counts": {},
+  "version": "feece31e",
+  "files": 135
+ },
+ {
+  "locale": "es-ES",
+  "counts": {
+   "luminous-1-baptism": 1
+  },
+  "version": "1efd4164",
+  "files": 135
+ },
+ {
+  "locale": "en-US",
+  "counts": null,
+  "version": "4a3f9cef",
+  "files": 106
+ },
+ {
+  "locale": "en-US",
+  "counts": {},
+  "version": "56842fc8",
+  "files": 126
+ },
+ {
+  "locale": "en-US",
+  "counts": {
+   "luminous-1-baptism": 1
+  },
+  "version": "5d4c3770",
+  "files": 126
+ },
+ {
+  "locale": "la",
+  "counts": null,
+  "version": "1c494bf9",
+  "files": 105
+ },
+ {
+  "locale": "la",
+  "counts": {},
+  "version": "efa292f0",
+  "files": 125
+ },
+ {
+  "locale": "la",
+  "counts": {
+   "luminous-1-baptism": 1
+  },
+  "version": "948e7fc8",
+  "files": 125
+ }
+]

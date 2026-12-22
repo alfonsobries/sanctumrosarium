@@ -14,6 +14,8 @@ extension AppModel {
     #endif
     let legacy = StateStore.Legacy(documents: .documentsDirectory)
     let store = StateStore(directory: .applicationSupportDirectory.appending(path: "State"), legacy: legacy)
-    return AppModel(content: content, store: store, journal: { try Journal(at: legacy.journal) })
+    let app = AppModel(content: content, store: store, journal: { try Journal(at: legacy.journal) })
+    app.connectWatch()
+    return app
   }
 }

@@ -74,7 +74,8 @@ final class PhoneLink: NSObject, WCSessionDelegate {
     guard activationState == .activated else {
       return
     }
-    let context = session.receivedApplicationContext
+    // Handed over whole: nothing else holds this dictionary.
+    nonisolated(unsafe) let context = session.receivedApplicationContext
     Task { @MainActor in
       self.apply(context)
       let queued = self.pending
@@ -88,6 +89,7 @@ final class PhoneLink: NSObject, WCSessionDelegate {
   }
 
   nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
+    nonisolated(unsafe) let applicationContext = applicationContext
     Task { @MainActor in
       self.apply(applicationContext)
     }

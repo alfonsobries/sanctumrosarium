@@ -7,16 +7,40 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		03E0B034560BE62DB371F685 /* WatchSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B0749666AE4623CC0725CEF /* WatchSettings.swift */; };
+		09456352C0EBFF7B661D02C7 /* SanctaMariaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CB2EF724AC0638297EC913D /* SanctaMariaApp.swift */; };
 		09700E7F673C42F6E5CFE2CF /* textures in Resources */ = {isa = PBXBuildFile; fileRef = ECA5582BECE07EBCCC594772 /* textures */; };
 		1327DA30E07FAD35253F4710 /* RosaryKit in Frameworks */ = {isa = PBXBuildFile; productRef = 808BDD04F5599EA92493D0EB /* RosaryKit */; };
+		17C88BDE52047AEF540DD3BF /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B132CC54A264FB8D1A5CA76 /* HomeView.swift */; };
+		194335F91DC1AF51AB6D77E8 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0353985996A48A7C36CBFB06 /* Localizable.xcstrings */; };
 		210D08FDB767D9790AEC72C6 /* app.icon in Resources */ = {isa = PBXBuildFile; fileRef = D645BCD998F4E58974AB6F8B /* app.icon */; };
+		2135ED4019E22D56724C5A1C /* TodayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85501597A3F1FA88D60759B0 /* TodayStore.swift */; };
 		2E91A9E3A645B8D326B071DE /* audio in Resources */ = {isa = PBXBuildFile; fileRef = 42AEA3283BF06111DBE49494 /* audio */; };
+		58D73A243E2A8D4C569ACB90 /* RosaryPlayerCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44A1A80939CB734AB32D8360 /* RosaryPlayerCore.swift */; };
+		67E127363D82474662BCE1AA /* BeadRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C605E1B0C88FD2C476A53C /* BeadRing.swift */; };
 		7452262B77218E26E734827B /* mysteries in Resources */ = {isa = PBXBuildFile; fileRef = 12D32159EC795B2523D550B9 /* mysteries */; };
+		876C290DFAA872B6E5652F7A /* PackStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3887C38763A75E4CCCD3DFD /* PackStore.swift */; };
 		944F363F8389FD58DD6747D1 /* content in Resources */ = {isa = PBXBuildFile; fileRef = C6EB2375E7E2504CD9E540B2 /* content */; };
+		A9ABAE5161D01D45E4FCA4D6 /* PhoneLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A530F4CB6D1321E6BF8D047 /* PhoneLink.swift */; };
+		A9B593E78B9FA410EA23AA75 /* SanctumRosariumWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C60EC3661E4CF6EB9EAF21F6 /* SanctumRosariumWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CCBC0E6698BC36A687158A37 /* content in Resources */ = {isa = PBXBuildFile; fileRef = B6B6B022118E3CDD92B9183D /* content */; };
 		CDEAAB9BA1549004EC953AD8 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = 4B044A549FD2B38CA6F1EAE7 /* fonts */; };
+		ED4B24BAACCA7BBB4E405A17 /* PrayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E406A1EA80B41A603EB6FB2F /* PrayerView.swift */; };
+		F097790643D699F66FACA633 /* artwork in Resources */ = {isa = PBXBuildFile; fileRef = 196D1EE573EF809C77C5B504 /* artwork */; };
+		F232E60F9856349C82E7B81D /* RosaryContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67E1DA6847BFEBC9D1180E1E /* RosaryContent.swift */; };
+		F5DEFC249776B11168D32329 /* PrayerSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D430D4BB5528BC80722EECF4 /* PrayerSession.swift */; };
+		F5FC0989B680AD9270C35BEA /* app.icon in Resources */ = {isa = PBXBuildFile; fileRef = D645BCD998F4E58974AB6F8B /* app.icon */; };
+		F6F5BCE0CD15EBE393EB0958 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 136BD3861592DDF995C3C438 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		4973CF309F4542A0E5F94F4E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6E21AB89833F1633CE156A73 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1AB99F7946CD26D4E99A3DE5;
+			remoteInfo = SanctumRosariumWatch;
+		};
 		DF611DB30F86BBDDD2165E48 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 6E21AB89833F1633CE156A73 /* Project object */;
@@ -26,16 +50,47 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		8C5F1A401756C02E7FA804E9 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				A9B593E78B9FA410EA23AA75 /* SanctumRosariumWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		0353985996A48A7C36CBFB06 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		12D32159EC795B2523D550B9 /* mysteries */ = {isa = PBXFileReference; lastKnownFileType = folder; name = mysteries; path = ../app/assets/mysteries; sourceTree = SOURCE_ROOT; };
+		136BD3861592DDF995C3C438 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		15A4EA0C837A462889E4180A /* SanctumRosarium.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SanctumRosarium.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		196D1EE573EF809C77C5B504 /* artwork */ = {isa = PBXFileReference; lastKnownFileType = folder; name = artwork; path = Watch/artwork; sourceTree = SOURCE_ROOT; };
+		2CB2EF724AC0638297EC913D /* SanctaMariaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SanctaMariaApp.swift; sourceTree = "<group>"; };
 		34B93254C165310BFD614503 /* RosaryKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RosaryKit; path = RosaryKit; sourceTree = SOURCE_ROOT; };
 		42AEA3283BF06111DBE49494 /* audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = audio; path = ../app/assets/audio; sourceTree = SOURCE_ROOT; };
+		44A1A80939CB734AB32D8360 /* RosaryPlayerCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RosaryPlayerCore.swift; sourceTree = "<group>"; };
 		4B044A549FD2B38CA6F1EAE7 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = fonts; path = ../shared/fonts; sourceTree = SOURCE_ROOT; };
+		5B132CC54A264FB8D1A5CA76 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		67E1DA6847BFEBC9D1180E1E /* RosaryContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RosaryContent.swift; sourceTree = "<group>"; };
+		85501597A3F1FA88D60759B0 /* TodayStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayStore.swift; sourceTree = "<group>"; };
+		90310AF7002E0DA7F6D366CA /* .gitignore */ = {isa = PBXFileReference; path = .gitignore; sourceTree = "<group>"; };
+		9A530F4CB6D1321E6BF8D047 /* PhoneLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneLink.swift; sourceTree = "<group>"; };
+		9B0749666AE4623CC0725CEF /* WatchSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSettings.swift; sourceTree = "<group>"; };
 		9C2764EDF90848D6D3BB1DF6 /* SanctumRosariumUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SanctumRosariumUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B6B6B022118E3CDD92B9183D /* content */ = {isa = PBXFileReference; lastKnownFileType = folder; name = content; path = Watch/content; sourceTree = SOURCE_ROOT; };
+		B8C605E1B0C88FD2C476A53C /* BeadRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeadRing.swift; sourceTree = "<group>"; };
+		C60EC3661E4CF6EB9EAF21F6 /* SanctumRosariumWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SanctumRosariumWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6EB2375E7E2504CD9E540B2 /* content */ = {isa = PBXFileReference; lastKnownFileType = folder; name = content; path = ../shared/content; sourceTree = SOURCE_ROOT; };
+		D430D4BB5528BC80722EECF4 /* PrayerSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerSession.swift; sourceTree = "<group>"; };
 		D645BCD998F4E58974AB6F8B /* app.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = app.icon; sourceTree = "<group>"; };
+		E406A1EA80B41A603EB6FB2F /* PrayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerView.swift; sourceTree = "<group>"; };
 		ECA5582BECE07EBCCC594772 /* textures */ = {isa = PBXFileReference; lastKnownFileType = folder; name = textures; path = ../app/assets/textures; sourceTree = SOURCE_ROOT; };
+		F3887C38763A75E4CCCD3DFD /* PackStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -71,6 +126,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1FD27AA384F66382E4699C1D /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				73826F2E9A0F698D57685ED1 /* RosaryKit */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
 		2FB8A684A574F9D31A2F9206 /* shared */ = {
 			isa = PBXGroup;
 			children = (
@@ -78,6 +141,35 @@
 				4B044A549FD2B38CA6F1EAE7 /* fonts */,
 			);
 			path = shared;
+			sourceTree = "<group>";
+		};
+		31A49F3836814E8C035AED14 /* Sync */ = {
+			isa = PBXGroup;
+			children = (
+				F3887C38763A75E4CCCD3DFD /* PackStore.swift */,
+				9A530F4CB6D1321E6BF8D047 /* PhoneLink.swift */,
+				85501597A3F1FA88D60759B0 /* TodayStore.swift */,
+				9B0749666AE4623CC0725CEF /* WatchSettings.swift */,
+			);
+			path = Sync;
+			sourceTree = "<group>";
+		};
+		4195E80576B3B27C46AD5939 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				5B132CC54A264FB8D1A5CA76 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		45456CCA68AB31F6090C6580 /* Prayer */ = {
+			isa = PBXGroup;
+			children = (
+				B8C605E1B0C88FD2C476A53C /* BeadRing.swift */,
+				D430D4BB5528BC80722EECF4 /* PrayerSession.swift */,
+				E406A1EA80B41A603EB6FB2F /* PrayerView.swift */,
+			);
+			path = Prayer;
 			sourceTree = "<group>";
 		};
 		4DA62C841AA9E855DC62C2BE /* assets */ = {
@@ -89,6 +181,22 @@
 				ECA5582BECE07EBCCC594772 /* textures */,
 			);
 			path = assets;
+			sourceTree = "<group>";
+		};
+		73826F2E9A0F698D57685ED1 /* RosaryKit */ = {
+			isa = PBXGroup;
+			children = (
+				F0002F9AE8844AE0F5C56380 /* Audio */,
+			);
+			path = RosaryKit;
+			sourceTree = "<group>";
+		};
+		7C0FA35FB74D5E64548CDA1E /* RosaryKit */ = {
+			isa = PBXGroup;
+			children = (
+				1FD27AA384F66382E4699C1D /* Sources */,
+			);
+			path = RosaryKit;
 			sourceTree = "<group>";
 		};
 		8BB36B43D3A31FFFBC243787 /* feat-native-apps */ = {
@@ -115,7 +223,9 @@
 				0355CC1AF7983D58DF0468CD /* App */,
 				8BB36B43D3A31FFFBC243787 /* feat-native-apps */,
 				AA7078696CC921C1FDE2D82E /* Packages */,
+				7C0FA35FB74D5E64548CDA1E /* RosaryKit */,
 				09B9B1B18ABFF7F8A93BF75D /* UITests */,
+				BA2A18F52EEC228F10CC6124 /* Watch */,
 				9FCCC0B08CE3D9314BEFDE79 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -125,6 +235,7 @@
 			children = (
 				15A4EA0C837A462889E4180A /* SanctumRosarium.app */,
 				9C2764EDF90848D6D3BB1DF6 /* SanctumRosariumUITests.xctest */,
+				C60EC3661E4CF6EB9EAF21F6 /* SanctumRosariumWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -137,9 +248,52 @@
 			name = Packages;
 			sourceTree = "<group>";
 		};
+		BA2A18F52EEC228F10CC6124 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				90310AF7002E0DA7F6D366CA /* .gitignore */,
+				196D1EE573EF809C77C5B504 /* artwork */,
+				136BD3861592DDF995C3C438 /* Assets.xcassets */,
+				B6B6B022118E3CDD92B9183D /* content */,
+				0353985996A48A7C36CBFB06 /* Localizable.xcstrings */,
+				67E1DA6847BFEBC9D1180E1E /* RosaryContent.swift */,
+				2CB2EF724AC0638297EC913D /* SanctaMariaApp.swift */,
+				4195E80576B3B27C46AD5939 /* Home */,
+				45456CCA68AB31F6090C6580 /* Prayer */,
+				31A49F3836814E8C035AED14 /* Sync */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		F0002F9AE8844AE0F5C56380 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				44A1A80939CB734AB32D8360 /* RosaryPlayerCore.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1AB99F7946CD26D4E99A3DE5 /* SanctumRosariumWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 615818A47F02A431715A2FE0 /* Build configuration list for PBXNativeTarget "SanctumRosariumWatch" */;
+			buildPhases = (
+				81D71AFA80D1D7B24E5E5750 /* Sources */,
+				A1D33FA17B6D8A12FD18B6A7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SanctumRosariumWatch;
+			packageProductDependencies = (
+			);
+			productName = SanctumRosariumWatch;
+			productReference = C60EC3661E4CF6EB9EAF21F6 /* SanctumRosariumWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 		1BEEBD2D3BBD3C2F32F6A8AB /* SanctumRosarium */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = E84C6DBEE7210FE061AD901E /* Build configuration list for PBXNativeTarget "SanctumRosarium" */;
@@ -147,10 +301,12 @@
 				F6399EE70FA014F57A5A3037 /* Sources */,
 				F27FBBE10A00A326D1007406 /* Resources */,
 				6889519B37741228A0FAEB9A /* Frameworks */,
+				8C5F1A401756C02E7FA804E9 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				EDDEDD070F889798139D0EF2 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0355CC1AF7983D58DF0468CD /* App */,
@@ -194,6 +350,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					1AB99F7946CD26D4E99A3DE5 = {
+						DevelopmentTeam = TY2LB9Y7DK;
+					};
 					1BEEBD2D3BBD3C2F32F6A8AB = {
 						DevelopmentTeam = TY2LB9Y7DK;
 					};
@@ -208,6 +367,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				en,
 				es,
 			);
 			mainGroup = 95333986B581EB7CF53BDE37;
@@ -221,6 +381,7 @@
 			projectRoot = "";
 			targets = (
 				1BEEBD2D3BBD3C2F32F6A8AB /* SanctumRosarium */,
+				1AB99F7946CD26D4E99A3DE5 /* SanctumRosariumWatch */,
 				29368BBCA11311BB991D8517 /* SanctumRosariumUITests */,
 			);
 		};
@@ -231,6 +392,18 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1D33FA17B6D8A12FD18B6A7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F6F5BCE0CD15EBE393EB0958 /* Assets.xcassets in Resources */,
+				194335F91DC1AF51AB6D77E8 /* Localizable.xcstrings in Resources */,
+				F5FC0989B680AD9270C35BEA /* app.icon in Resources */,
+				F097790643D699F66FACA633 /* artwork in Resources */,
+				CCBC0E6698BC36A687158A37 /* content in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -250,6 +423,24 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		81D71AFA80D1D7B24E5E5750 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67E127363D82474662BCE1AA /* BeadRing.swift in Sources */,
+				17C88BDE52047AEF540DD3BF /* HomeView.swift in Sources */,
+				876C290DFAA872B6E5652F7A /* PackStore.swift in Sources */,
+				A9ABAE5161D01D45E4FCA4D6 /* PhoneLink.swift in Sources */,
+				F5DEFC249776B11168D32329 /* PrayerSession.swift in Sources */,
+				ED4B24BAACCA7BBB4E405A17 /* PrayerView.swift in Sources */,
+				F232E60F9856349C82E7B81D /* RosaryContent.swift in Sources */,
+				58D73A243E2A8D4C569ACB90 /* RosaryPlayerCore.swift in Sources */,
+				09456352C0EBFF7B661D02C7 /* SanctaMariaApp.swift in Sources */,
+				2135ED4019E22D56724C5A1C /* TodayStore.swift in Sources */,
+				03E0B034560BE62DB371F685 /* WatchSettings.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F6399EE70FA014F57A5A3037 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -272,9 +463,31 @@
 			target = 1BEEBD2D3BBD3C2F32F6A8AB /* SanctumRosarium */;
 			targetProxy = DF611DB30F86BBDDD2165E48 /* PBXContainerItemProxy */;
 		};
+		EDDEDD070F889798139D0EF2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1AB99F7946CD26D4E99A3DE5 /* SanctumRosariumWatch */;
+			targetProxy = 4973CF309F4542A0E5F94F4E /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		10D409EDCD5FD51D0DF4B8AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = app;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Watch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = app.sanctamaria.watch;
+				PRODUCT_NAME = SanctumRosariumWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
 		1F64211B36E692DFEC01EA7F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -353,7 +566,6 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -418,7 +630,6 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -466,6 +677,23 @@
 			};
 			name = Debug;
 		};
+		C0521245AD13FF45388CAFF6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = app;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Watch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = app.sanctamaria.watch;
+				PRODUCT_NAME = SanctumRosariumWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
 		FED840644E76E58BBA0BF2E3 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -487,6 +715,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		615818A47F02A431715A2FE0 /* Build configuration list for PBXNativeTarget "SanctumRosariumWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10D409EDCD5FD51D0DF4B8AC /* Debug */,
+				C0521245AD13FF45388CAFF6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		E76A63F33F26545876A0B642 /* Build configuration list for PBXNativeTarget "SanctumRosariumUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

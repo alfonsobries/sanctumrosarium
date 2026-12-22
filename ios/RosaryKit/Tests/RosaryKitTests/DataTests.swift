@@ -252,3 +252,42 @@ private struct JournalCase: Decodable {
     #expect(entries.allSatisfy { $0.decades == 1 && $0.mysterySet == .sorrowful })
   }
 }
+
+@Suite struct WatchMessageTests {
+  private let message: [String: Any] = [
+    "id": "w1", "kind": "rosary", "mysterySet": "joyful", "locale": "la", "prayedOn": "2026-12-21",
+    "startedAt": "2026-12-22T03:00:00.000Z", "decades": 3, "durationSeconds": 700,
+    "readings": ["joyful-2-visitation": "Lk 1:39-56"],
+  ]
+
+  @Test func aSessionFromTheWatchReachesTheJournal() async throws {
+    let url = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).db")
+    defer { try? FileManager.default.removeItem(at: url) }
+    let journal = try Journal(at: url)
+    var begun = try #require(WatchMessages.entry(message))
+    begun.decades = 1
+    begun.readings = ["joyful-1-annunciation": "Lk 1:26-38"]
+    try await journal.save(begun)
+    try await journal.save(fromWatch: #require(WatchMessages.entry(message)))
+    let stored = try #require(try await journal.find("w1"))
+    #expect(stored.decades == 3 && stored.completedAt == nil)
+    #expect(stored.readings?.count == 2)
+  }
+
+  @Test(arguments: [
+    ["kind": "novena"], ["decades": 0], ["decades": 6], ["prayedOn": "yesterday"], ["startedAt": "now"],
+    ["locale": "fr"], ["durationSeconds": -1], ["completedAt": 5], ["readings": ["a": 1]], ["id": ""],
+  ] as [[String: any Sendable]])
+  func aMalformedSessionIsDropped(_ change: [String: any Sendable]) {
+    #expect(WatchMessages.entry(message.merging(change) { $1 }) == nil)
+  }
+
+  @Test func whatGoesToTheWatchCanTravel() throws {
+    let entry = try #require(WatchMessages.entry(message))
+    let today = WatchMessages.today(entry.prayedOn, entries: [entry])
+    let settings = WatchMessages.settings(
+      Settings(), book: try Shared.content.prayers(in: .mexico), readings: ["a": "b"])
+    #expect(PropertyListSerialization.propertyList(today, isValidFor: .binary))
+    #expect(PropertyListSerialization.propertyList(settings, isValidFor: .binary))
+  }
+}

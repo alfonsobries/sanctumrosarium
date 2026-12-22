@@ -51,8 +51,8 @@ import {
 } from '../app/src/domains/watch/watch-pack';
 
 const root = join(import.meta.dirname, '..');
-const outDir = join(root, 'app/targets/watch/assets/content');
-const artworkDir = join(root, 'app/targets/watch/assets/artwork');
+const outDir = join(root, 'ios/Watch/content');
+const artworkDir = join(root, 'ios/Watch/artwork');
 
 /**
  * The phone's artwork set the watch covers come from; any set whose images are keyed by

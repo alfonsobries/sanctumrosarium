@@ -21,6 +21,7 @@ import {
   mysteryRefsOf,
   mysteryTitle,
   openingFormsFor,
+  passage,
   passagesOf,
   prayerText,
   prayerTitle,
@@ -44,7 +45,8 @@ import {
   type Step,
 } from '../packages/rosary/src/index';
 import { coverMysteries } from '../app/src/domains/audio/now-playing';
-import { buildQueue, readingSilenceMs, type AudioManifest } from '../app/src/domains/audio/queue';
+import { buildQueue, readingSilenceMs, type AudioManifest, type ManifestTrack } from '../app/src/domains/audio/queue';
+import { watchAudioPack, watchReadings } from '../app/src/domains/watch/watch-pack';
 import { buildAuxiliumQueue, type AuxiliumManifest } from '../app/src/domains/auxilium/queue';
 import { beadState, decadeFills } from '../app/src/domains/prayer/bead-state';
 import { guideFor } from '../app/src/domains/prayer/guide';
@@ -340,6 +342,27 @@ emit(
           (step) => `${step.id} ${step.parts.map((p) => `${p.file}+${p.gapAfterMs}`).join(' ')}`,
         ) ?? null,
     }));
+  }),
+);
+
+const scriptureText = (locale: Locale) => (ref: string) => passage(ref, locale)?.text ?? '';
+emit(
+  'vectors/watch-packs.json',
+  locales.flatMap((locale) => {
+    const manifest = readJson<AudioManifest>(`app/assets/audio/${locale}/manifest.json`);
+    const { tracks } = readJson<{ tracks: Record<string, ManifestTrack> }>(
+      `app/assets/audio/scripture-${scriptureOf[locale]}/manifest.json`,
+    );
+    const turns: (Record<string, number> | null)[] = [null, {}, { 'luminous-1-baptism': 1 }];
+    return turns.map((counts) => {
+      const readings = counts === null ? null : watchReadings('rotate', counts);
+      const pack = watchAudioPack(
+        locale,
+        manifest,
+        readings && { readings, track: (ref) => tracks[ref], text: scriptureText(locale) },
+      );
+      return { locale, counts, version: pack?.version, files: pack?.files.length };
+    });
   }),
 );
 
