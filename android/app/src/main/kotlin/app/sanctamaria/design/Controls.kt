@@ -2,7 +2,9 @@ package app.sanctamaria.design
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,12 +38,19 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
@@ -188,6 +197,15 @@ fun <T> Segments(options: List<T>, selected: T, label: (T) -> String, modifier: 
     }
 }
 
+private val LocalIsUnderBar = staticCompositionLocalOf<MutableState<Boolean>> { mutableStateOf(false) }
+
+/** Fills the bar while content is under it, however it got there: a finger, the voice or a restored position. */
+@Composable
+fun FillsBar(scroll: ScrollableState) {
+    val isUnderBar = LocalIsUnderBar.current
+    LaunchedEffect(scroll) { snapshotFlow { scroll.canScrollBackward }.collect { isUnderBar.value = it } }
+}
+
 /** A screen with its bar, over the skin's page and edge to edge. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -199,10 +217,10 @@ fun Screen(
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val theme = LocalTheme.current
-    val scroll = TopAppBarDefaults.pinnedScrollBehavior()
+    val isUnderBar = remember { mutableStateOf(false) }
+    val bar by animateColorAsState(if (isUnderBar.value) theme.surface else theme.surface.copy(alpha = 0f))
     Page {
         Scaffold(
-            modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
             topBar = {
                 TopAppBar(
                     title = {
@@ -216,18 +234,13 @@ fun Screen(
                     },
                     navigationIcon = { onBack?.let { BackButton(it) } },
                     actions = actions,
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Color.Transparent,
-                        scrolledContainerColor = theme.surface,
-                    ),
-                    scrollBehavior = scroll,
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = bar),
                 )
             },
             bottomBar = bottomBar,
             containerColor = Color.Transparent,
             contentColor = theme.foreground,
-            content = content,
-        )
+        ) { padding -> CompositionLocalProvider(LocalIsUnderBar provides isUnderBar) { content(padding) } }
     }
 }
 
@@ -258,7 +271,9 @@ fun Reading(
     spacing: Dp = 24.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding), Alignment.TopCenter) {
+    val scroll = rememberScrollState()
+    FillsBar(scroll)
+    Box(Modifier.fillMaxSize().verticalScroll(scroll).padding(padding), Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = width).fillMaxWidth().padding(20.dp, 12.dp, 20.dp, 32.dp),
             Arrangement.spacedBy(spacing),

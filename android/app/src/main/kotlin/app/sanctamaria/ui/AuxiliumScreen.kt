@@ -49,6 +49,7 @@ import app.sanctamaria.core.audio.buildAuxiliumQueue
 import app.sanctamaria.core.content.Auxilium
 import app.sanctamaria.core.engine.PrayerLocale
 import app.sanctamaria.design.Eyebrow
+import app.sanctamaria.design.FillsBar
 import app.sanctamaria.design.LocalTheme
 import app.sanctamaria.design.MainButton
 import app.sanctamaria.design.Screen
@@ -126,6 +127,7 @@ fun AuxiliumScreen(navigator: Navigator) {
             }
         },
     ) { padding ->
+        FillsBar(list)
         LazyColumn(
             Modifier.fillMaxSize(),
             list,
