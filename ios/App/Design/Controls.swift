@@ -8,7 +8,8 @@ struct MainButton: View {
   let action: () -> Void
 
   var body: some View {
-    let label = Text(title).text(.headline).frame(maxWidth: .infinity, minHeight: 34)
+    let label = Text(title).text(.headline).multilineTextAlignment(.center)
+      .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, minHeight: 34)
     if isProminent {
       Button(action: action) { label.foregroundStyle(theme.accentForeground) }
         .buttonStyle(.glassProminent).buttonBorderShape(.capsule).controlSize(.large)

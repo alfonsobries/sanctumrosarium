@@ -15,7 +15,7 @@ struct WelcomeView: View {
 
   var body: some View {
     @Bindable var app = app
-    ScrollView {
+    FillingScrollView {
       VStack(spacing: 40) {
         VStack(spacing: 20) {
           Image("Brand").renderingMode(.template).resizable().frame(width: 112, height: 112)
@@ -25,6 +25,7 @@ struct WelcomeView: View {
             Text(.onboardingSubtitle).text(.callout).foregroundStyle(theme.muted)
           }
           .multilineTextAlignment(.center)
+          .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxHeight: .infinity)
         VStack(spacing: 32) {
@@ -54,9 +55,7 @@ struct WelcomeView: View {
       }
       .readableWidth(480)
       .padding(24)
-      .containerRelativeFrame(.vertical) { height, _ in height }
     }
-    .scrollBounceBehavior(.basedOnSize)
     .background { Page() }
     .onAppear { app.settings.prayerLocale = deviceLocale }
   }

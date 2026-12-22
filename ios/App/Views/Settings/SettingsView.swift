@@ -60,8 +60,8 @@ struct SettingsView: View {
         }
       }
       .toolbar {
-        ToolbarItem(placement: .confirmationAction) {
-          Button(role: .close) { dismiss() }
+        ToolbarItem(placement: .cancellationAction) {
+          Button(role: .close) { dismiss() }.tint(theme.foreground)
         }
       }
     }

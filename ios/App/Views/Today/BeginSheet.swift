@@ -41,7 +41,7 @@ struct BeginSheet: View {
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button(role: .close) { dismiss() }
+          Button(role: .close) { dismiss() }.tint(theme.foreground)
         }
       }
       .safeAreaBar(edge: .bottom) {

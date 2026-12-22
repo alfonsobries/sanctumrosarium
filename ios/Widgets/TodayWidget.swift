@@ -113,7 +113,7 @@ struct TodayWidgetView: View {
           .lineLimit(1).minimumScaleFactor(0.8).padding(.bottom, 2)
         ForEach(Array(entry.titles.enumerated()), id: \.offset) { index, title in
           Text("\(index + 1)  \(title)").font(family == .systemLarge ? .callout : .caption)
-            .foregroundStyle(theme.muted).lineLimit(1)
+            .foregroundStyle(theme.muted).lineLimit(1).minimumScaleFactor(0.85)
         }
       }
       .frame(maxWidth: .infinity, alignment: .leading)

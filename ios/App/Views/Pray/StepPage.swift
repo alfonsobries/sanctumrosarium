@@ -12,7 +12,7 @@ struct StepPage: View {
   private var textSize: Settings.TextSize { app.settings.textSize }
 
   var body: some View {
-    ScrollView {
+    FillingScrollView {
       VStack(alignment: .leading, spacing: 16) {
         if !step.isAnnouncement, let id = prayer.mysteryID(of: step), let mystery = app.content.mystery(id) {
           HStack(spacing: 12) {
@@ -38,14 +38,13 @@ struct StepPage: View {
       .readableWidth()
       .padding(.horizontal, 24)
       .padding(.vertical, 12)
-      .frame(maxHeight: .infinity)
-      .modifier(CentredPage(isOn: step.isAnnouncement))
+      // A mystery and its image sit in the middle; the words start at the top.
+      .frame(maxHeight: .infinity, alignment: step.isAnnouncement ? .center : .top)
       .contentShape(.rect)
       .onTapGesture { prayer.advance() }
     }
-    .scrollBounceBehavior(.basedOnSize)
     .scrollIndicators(.hidden)
-    .scrollEdgeEffectStyle(.soft, for: .vertical)
+    .scrollEdgeEffectStyle(.soft, for: .top)
   }
 
   @ViewBuilder private var words: some View {
@@ -82,24 +81,10 @@ struct StepPage: View {
             .accessibilityAddTraits(.isHeader)
         }
       }
+      .multilineTextAlignment(.center)
+      .fixedSize(horizontal: false, vertical: true)
     }
     .frame(maxWidth: .infinity)
-  }
-}
-
-/// A mystery and its image sit in the middle of the screen when they fit.
-private struct CentredPage: ViewModifier {
-  let isOn: Bool
-
-  func body(content: Content) -> some View {
-    if isOn {
-      ViewThatFits(in: .vertical) {
-        content.containerRelativeFrame(.vertical)
-        content
-      }
-    } else {
-      content
-    }
   }
 }
 
@@ -115,6 +100,8 @@ struct PrayerLines: View {
       ForEach(prayer.lines.indices, id: \.self) { index in
         let isResponse = index >= split
         line(index)
+          // The large initial needs a taller line than the rest.
+          .lineHeight(theme.skin.dropCap && index == 0 ? .leading(increase: 2) : nil)
           .text(.prayer(size, italic: isResponse))
           .foregroundStyle(isResponse ? theme.muted : theme.foreground)
           .fixedSize(horizontal: false, vertical: true)

@@ -13,18 +13,7 @@ struct LessonView: View {
       if let lesson = try? app.content.learn(language: AppModel.interfaceLanguage).howToPray {
         let index = page ?? 0
         let isLast = index == lesson.pages.count - 1
-        ScrollView(.horizontal) {
-          LazyHStack(spacing: 0) {
-            ForEach(lesson.pages.indices, id: \.self) { index in
-              pageView(lesson, index).containerRelativeFrame(.horizontal)
-            }
-          }
-          .scrollTargetLayout()
-        }
-        .scrollTargetBehavior(.paging)
-        .scrollEdgeEffectHidden(true, for: .top)
-        .scrollPosition(id: $page)
-        .scrollIndicators(.hidden)
+        Pager(count: lesson.pages.count, page: $page) { pageView(lesson, $0) }
         .safeAreaBar(edge: .bottom) {
           VStack(spacing: 4) {
             MainButton(title: isLast ? .learnPrayNow : .learnNext) {

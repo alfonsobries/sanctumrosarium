@@ -43,18 +43,7 @@ struct PrayView: View {
 
   /// One page per step, side by side: the system's own paging turns them.
   private var pages: some View {
-    ScrollView(.horizontal) {
-      LazyHStack(spacing: 0) {
-        ForEach(prayer.steps.indices, id: \.self) { index in
-          StepPage(prayer: prayer, index: index).containerRelativeFrame(.horizontal)
-        }
-      }
-      .scrollTargetLayout()
-    }
-    .scrollTargetBehavior(.paging)
-    .scrollEdgeEffectHidden(true, for: .top)
-    .scrollPosition(id: $page)
-    .scrollIndicators(.hidden)
+    Pager(count: prayer.steps.count, page: $page) { StepPage(prayer: prayer, index: $0) }
     .onChange(of: page) {
       if let page { prayer.go(to: page) }
     }
