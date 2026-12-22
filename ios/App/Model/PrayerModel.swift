@@ -158,6 +158,9 @@ final class PrayerModel {
       return app.player.stop()
     }
     let scripture = Media.Pack.scripture(locale)
+    if scripture == nil {
+      AppModel.log.error("No scripture recordings for \(locale.rawValue)")
+    }
     let queue = buildQueue(
       steps: steps, manifest: pack.manifest, timing: QueueTiming(pauseSeconds: app.settings.pauseSeconds),
       scripture: scripture?.manifest.tracks ?? [:],

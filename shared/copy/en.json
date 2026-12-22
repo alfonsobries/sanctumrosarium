@@ -155,7 +155,8 @@
     "entryDecades_other": "{{count}} decades",
     "delete": "Delete",
     "deleteTitle": "Delete this entry?",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "unavailable": "Your journal could not be opened. What you prayed is still saved on this device."
   },
   "settings": {
     "title": "Settings",

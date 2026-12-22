@@ -228,3 +228,27 @@ private struct JournalCase: Decodable {
     }
   }
 }
+
+/// The files a real installation of the published app wrote: a decade prayed to the end, dark
+/// mode chosen, and a Rosary left in its second decade.
+@Suite struct PublishedAppTests {
+  @Test func everythingIsStillThere() async throws {
+    let documents = URL.temporaryDirectory.appending(path: UUID().uuidString)
+    try FileManager.default.copyItem(at: Shared.root.appending(path: "fixtures/published-app"), to: documents)
+    defer { try? FileManager.default.removeItem(at: documents) }
+    let legacy = StateStore.Legacy(documents: documents)
+    let store = StateStore(directory: documents.appending(path: "State"), legacy: legacy)
+
+    let settings = try store.settings()
+    #expect(settings.appearance == .dark && settings.onboarded && settings.mode == .listen)
+
+    let session = try #require(try store.session())
+    let steps = session.plan.steps(mysteryIDs: Shared.content.mysteries(of: session.plan.set).map(\.id))
+    #expect(session.position == 27 && steps[27].decade == 2)
+
+    let entries = try await Journal(at: legacy.journal).entries(
+      from: LocalDate(year: 2026, month: 12, day: 22), to: LocalDate(year: 2026, month: 12, day: 22))
+    #expect(entries.map(\.kind).sorted { "\($0)" < "\($1)" } == [.decade, .rosary])
+    #expect(entries.allSatisfy { $0.decades == 1 && $0.mysterySet == .sorrowful })
+  }
+}

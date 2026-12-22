@@ -38,22 +38,35 @@ final class AppModel {
   let reminders = Reminders()
   @ObservationIgnored let clock: () -> Date
   @ObservationIgnored private let store: StateStore
-  @ObservationIgnored private let journal: Journal?
+  private var journal: Journal?
+  @ObservationIgnored private let openJournal: () throws -> Journal
   @ObservationIgnored private var books: [PrayerLocale: PrayerBook] = [:]
   @ObservationIgnored private var passages: [String: [String: Passage]] = [:]
 
-  init(content: RosaryContent, store: StateStore, journal: Journal?, clock: @escaping () -> Date = { Date() }) {
+  init(content: RosaryContent, store: StateStore, journal: @escaping () throws -> Journal, clock: @escaping () -> Date = { Date() }) {
     self.content = content
     self.store = store
-    self.journal = journal
+    openJournal = journal
     self.clock = clock
+    var known: Settings
     do {
-      settings = try store.settings()
+      known = try store.settings()
     } catch {
       Self.log.error("Settings could not be read: \(error)")
-      settings = Settings()
+      // Someone who already prayed here, not a new arrival. Nothing is written until they
+      // choose something, so the next launch reads the old file again.
+      known = Settings()
+      known.onboarded = true
     }
-    if let saved = try? store.session(), clock().timeIntervalSince(saved.plan.startedAt) < 12 * 60 * 60 {
+    settings = known
+    var saved: SavedSession?
+    do {
+      saved = try store.session()
+    } catch {
+      Self.log.error("The Rosary in progress could not be read: \(error)")
+    }
+    reopenJournal()
+    if let saved, clock().timeIntervalSince(saved.plan.startedAt) < 12 * 60 * 60 {
       prayer = PrayerModel(saved, app: self)
     }
     reminders.sync(settings)
@@ -156,6 +169,21 @@ final class AppModel {
     await read(JournalTotals()) { try await $0.totals() }
   }
 
+  var isJournalUnavailable: Bool { journal == nil }
+
+  /// The file can be out of reach for a moment, for instance before the first unlock.
+  func reopenJournal() {
+    guard journal == nil else {
+      return
+    }
+    do {
+      journal = try openJournal()
+      journalRevision += 1
+    } catch {
+      Self.log.fault("The journal could not be opened: \(error)")
+    }
+  }
+
   private func read<Value: Sendable>(_ fallback: Value, _ work: @Sendable (Journal) async throws -> Value) async -> Value {
     guard let journal else {
       return fallback
@@ -169,6 +197,7 @@ final class AppModel {
   }
 
   private func write(_ work: @escaping @Sendable (Journal) async throws -> Void) {
+    reopenJournal()
     guard let journal else {
       return
     }

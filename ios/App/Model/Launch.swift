@@ -14,13 +14,6 @@ extension AppModel {
     #endif
     let legacy = StateStore.Legacy(documents: .documentsDirectory)
     let store = StateStore(directory: .applicationSupportDirectory.appending(path: "State"), legacy: legacy)
-    let journal: Journal?
-    do {
-      journal = try Journal(at: legacy.journal)
-    } catch {
-      log.fault("The journal could not be opened: \(error)")
-      journal = nil
-    }
-    return AppModel(content: content, store: store, journal: journal)
+    return AppModel(content: content, store: store, journal: { try Journal(at: legacy.journal) })
   }
 }

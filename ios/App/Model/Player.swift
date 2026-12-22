@@ -52,6 +52,7 @@ final class Player {
         guard !Task.isCancelled else {
           return
         }
+        AppModel.log.error("The recordings could not be loaded: \(error)")
         // A recording that cannot be read leaves the prayer without audio: the person keeps
         // praying by tapping instead of facing an error.
         stop()

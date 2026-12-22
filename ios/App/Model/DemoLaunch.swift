@@ -39,8 +39,9 @@
       let clock = { start.addingTimeInterval(Date().timeIntervalSince(opened)) }
       let store = StateStore(directory: directory, legacy: nil)
       try? store.save(settings)
-      let journal = try? Journal(at: directory.appending(path: "journal.db"))
-      let app = AppModel(content: content, store: store, journal: journal, clock: clock)
+      let app = AppModel(
+        content: content, store: store, journal: { try Journal(at: directory.appending(path: "journal.db")) },
+        clock: clock)
       if values["journal"] != "empty" {
         for entry in Self.entries(until: LocalDate(start), locale: app.settings.prayerLocale) {
           app.record(entry)

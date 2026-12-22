@@ -8,7 +8,16 @@ import UserNotifications
 @Observable
 final class Reminders: NSObject {
   private(set) var isDenied = false
-  @ObservationIgnored var onOpen: ((URL) -> Void)?
+  /// A tap can launch the app, and arrive before there is a screen to open.
+  @ObservationIgnored var onOpen: ((URL) -> Void)? {
+    didSet {
+      if let url = pending {
+        pending = nil
+        onOpen?(url)
+      }
+    }
+  }
+  @ObservationIgnored private var pending: URL?
   @ObservationIgnored private var syncing: Task<Void, Never>?
   @ObservationIgnored private let center = UNUserNotificationCenter.current()
 
@@ -83,7 +92,11 @@ extension Reminders: UNUserNotificationCenterDelegate {
     let id = response.notification.request.identifier
     await MainActor.run {
       if let url = URL(string: "sanctamaria://\(id == "auxilium" ? "auxilium" : "today")") {
-        onOpen?(url)
+        if let onOpen {
+          onOpen(url)
+        } else {
+          pending = url
+        }
       }
     }
   }

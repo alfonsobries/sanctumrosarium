@@ -155,7 +155,8 @@
     "entryDecades_other": "{{count}} decenas",
     "delete": "Borrar",
     "deleteTitle": "¿Borrar este registro?",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "unavailable": "No se pudo abrir tu diario. Lo que ya rezaste sigue guardado en este dispositivo."
   },
   "settings": {
     "title": "Ajustes",

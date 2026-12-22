@@ -56,6 +56,7 @@ struct RootView: View {
         app.prayer?.sceneBecameActive(phase == .active)
       }
       if phase == .active {
+        app.reopenJournal()
         app.reminders.sync(app.settings)
       }
     }

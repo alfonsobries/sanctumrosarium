@@ -44,4 +44,10 @@ final class PrayingTests: XCTestCase {
     app.buttons["Terminar"].firstMatch.tap()
     XCTAssert(app.staticTexts["¿Terminar aquí?"].waitForExistence(timeout: 5))
   }
+
+  func testTheVoiceMovesOnByItself() {
+    let app = open("-demo", "pray", "-mode", "listen", "-set", "sorrowful", "-step", "d3-hail-mary-4")
+    XCTAssert(app.buttons["Pausa"].waitForExistence(timeout: 10))
+    XCTAssert(app.staticTexts["Avemaría · 5 de 10"].firstMatch.waitForExistence(timeout: 40))
+  }
 }

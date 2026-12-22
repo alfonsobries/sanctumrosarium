@@ -32,7 +32,17 @@ struct ControlDock: View {
     .labelStyle(.iconOnly)
     .dynamicTypeSize(...DynamicTypeSize.xLarge)
     .frame(maxWidth: .infinity)
+    .padding(.top, 28)
     .padding(.bottom, 8)
+    // Long prayers fade out under the controls instead of running behind them.
+    .background {
+      LinearGradient(
+        stops: [
+          .init(color: theme.background.opacity(0), location: 0), .init(color: theme.background.opacity(0.97), location: 0.32),
+        ], startPoint: .top, endPoint: .bottom
+      )
+      .ignoresSafeArea().allowsHitTesting(false)
+    }
   }
 
   @ViewBuilder private func main(_ isListening: Bool) -> some View {

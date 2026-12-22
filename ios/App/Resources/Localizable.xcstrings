@@ -1488,6 +1488,23 @@
         }
       }
     },
+    "journal.unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your journal could not be opened. What you prayed is still saved on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo abrir tu diario. Lo que ya rezaste sigue guardado en este dispositivo."
+          }
+        }
+      }
+    },
     "learn.finish": {
       "extractionState": "manual",
       "localizations": {

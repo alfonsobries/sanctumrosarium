@@ -29,6 +29,10 @@ struct JournalView: View {
         let isWide = width == .regular
         let layout = isWide ? AnyLayout(HStackLayout(alignment: .top, spacing: 40)) : AnyLayout(VStackLayout(spacing: 24))
         VStack(spacing: 24) {
+          if app.isJournalUnavailable {
+            Label(.journalUnavailable, systemImage: "exclamationmark.triangle").text(.callout)
+              .foregroundStyle(theme.rubric).frame(maxWidth: .infinity, alignment: .leading)
+          }
           layout {
             calendar.frame(maxWidth: isWide ? 520 : .infinity)
             day.frame(maxWidth: .infinity, alignment: .leading)
