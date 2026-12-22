@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import WidgetKit
 
 /**
  * How the Rosary is prayed on the wrist. Everything but haptics, the text view and the
@@ -72,8 +73,10 @@ final class WatchSettings {
     if let value = context["prayerLocale"] as? String, ContentStore.locales.contains(value) {
       prayerLocale = value
     }
-    if let value = context["luminous"] as? Bool {
+    if let value = context["luminous"] as? Bool, value != luminous {
       luminous = value
+      UserDefaults(suiteName: "group.app.sanctamaria")?.set(value, forKey: "luminous")
+      WidgetCenter.shared.reloadAllTimelines()
     }
     if let value = context["fatimaPrayer"] as? Bool {
       fatimaPrayer = value

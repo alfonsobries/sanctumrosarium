@@ -9,13 +9,16 @@ extension AppModel {
     let content = try! RosaryContent(directory: Media.content)
     #if DEBUG
       if let demo = DemoLaunch(ProcessInfo.processInfo.arguments) {
-        return demo.model(content)
+        let app = demo.model(content)
+        app.connectSystem()
+        return app
       }
     #endif
     let legacy = StateStore.Legacy(documents: .documentsDirectory)
     let store = StateStore(directory: .applicationSupportDirectory.appending(path: "State"), legacy: legacy)
     let app = AppModel(content: content, store: store, journal: { try Journal(at: legacy.journal) })
     app.connectWatch()
+    app.connectSystem()
     return app
   }
 }

@@ -3,7 +3,7 @@ import RosaryKit
 
 /// Copy whose key depends on a value. Fixed copy uses the symbols Xcode generates; the tests
 /// check that every value here has its text in every language.
-enum Copy {
+nonisolated enum Copy {
   static func text(_ key: String) -> String {
     Bundle.main.localizedString(forKey: key, value: nil, table: nil)
   }

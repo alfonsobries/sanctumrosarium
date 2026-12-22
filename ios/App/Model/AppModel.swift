@@ -3,6 +3,7 @@ import Observation
 import OSLog
 import RosaryKit
 import SwiftUI
+import WidgetKit
 
 enum AppTab: String, Hashable {
   case pray, learn, journal
@@ -22,6 +23,7 @@ final class AppModel {
       prayer?.settingsChanged(from: oldValue)
       reminders.sync(settings)
       syncWatch()
+      syncWidgets()
     }
   }
 
@@ -39,6 +41,7 @@ final class AppModel {
   let content: RosaryContent
   let player = Player()
   let reminders = Reminders()
+  @ObservationIgnored let activity = PrayerActivityController()
   @ObservationIgnored let clock: () -> Date
   @ObservationIgnored private let store: StateStore
   @ObservationIgnored private var watch: WatchLink?
@@ -82,16 +85,9 @@ final class AppModel {
   var todaySet: MysterySet { .of(today, luminous: settings.luminous) }
 
   /// Language for reading material, which follows the interface's.
-  var readingLocale: PrayerLocale {
-    guard Self.interfaceLanguage != "en" else {
-      return .english
-    }
-    return settings.prayerLocale == .spain ? .spain : .mexico
-  }
+  var readingLocale: PrayerLocale { Interface.readingLocale(settings.prayerLocale) }
 
-  static var interfaceLanguage: String {
-    Bundle.main.preferredLocalizations.first == "en" ? "en" : "es"
-  }
+  static var interfaceLanguage: String { Interface.language }
 
   func book(_ locale: PrayerLocale) -> PrayerBook {
     if let book = books[locale] {
@@ -221,6 +217,36 @@ final class AppModel {
       try work()
     } catch {
       Self.log.error("State could not be saved: \(error)")
+    }
+  }
+
+  // MARK: - System
+
+  /// Siri, the lock screen, the Control Center and the widgets.
+  func connectSystem() {
+    SystemRequests.pray = { [weak self] scope in
+      guard let self else {
+        return
+      }
+      guard let scope else {
+        return await beginDecade()
+      }
+      await begin(todaySet, scope: scope)
+    }
+    SystemRequests.resume = { [weak self] in
+      self?.isPraying = self?.prayer != nil
+      return self?.prayer != nil
+    }
+    SystemRequests.turn = { [weak self] steps in
+      steps > 0 ? self?.prayer?.next() : self?.prayer?.previous()
+    }
+    syncWidgets()
+  }
+
+  private func syncWidgets() {
+    let state = WidgetState(luminous: settings.luminous, skin: settings.skin, prayerLocale: settings.prayerLocale)
+    if state.save() {
+      WidgetCenter.shared.reloadAllTimelines()
     }
   }
 

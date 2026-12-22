@@ -299,5 +299,14 @@
     "close": "Cerrar",
     "error": "Algo salió mal.",
     "retry": "Reintentar"
+  },
+  "system": {
+    "todayName": "Misterios de hoy",
+    "todayDescription": "Los misterios que tocan hoy, a un toque de rezarlos.",
+    "prayDescription": "Empieza el Rosario con los misterios de hoy.",
+    "decadeDescription": "Empieza una sola decena.",
+    "resume": "Seguir el Rosario",
+    "resumeDescription": "Vuelve al Rosario que dejaste a medias.",
+    "nothingToResume": "No hay un Rosario a medias."
   }
 }

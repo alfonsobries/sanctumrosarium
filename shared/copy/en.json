@@ -299,5 +299,14 @@
     "close": "Close",
     "error": "Something went wrong.",
     "retry": "Try again"
+  },
+  "system": {
+    "todayName": "Today's mysteries",
+    "todayDescription": "The mysteries for today, one tap from praying them.",
+    "prayDescription": "Starts the Rosary with today's mysteries.",
+    "decadeDescription": "Starts a single decade.",
+    "resume": "Continue the Rosary",
+    "resumeDescription": "Goes back to the Rosary you left midway.",
+    "nothingToResume": "There is no Rosary left midway."
   }
 }

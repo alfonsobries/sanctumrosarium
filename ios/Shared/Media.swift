@@ -3,9 +3,14 @@ import RosaryKit
 
 /// Files shipped inside the app.
 nonisolated enum Media {
-  private static let root = Bundle.main.bundleURL
+  /// The widgets live inside the app, in `PlugIns`, and read the app's own files.
+  private static let root = {
+    let bundle = Bundle.main.bundleURL
+    return bundle.pathExtension == "appex" ? bundle.deletingLastPathComponent().deletingLastPathComponent() : bundle
+  }()
 
   static let content = root.appending(path: "content")
+  static let fonts = root.appending(path: "fonts")
   static let silence = root.appending(path: "audio/silence.mp3")
 
   static func mystery(_ artwork: Artwork) -> URL {

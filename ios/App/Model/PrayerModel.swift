@@ -80,6 +80,7 @@ final class PrayerModel {
     session.position = target
     app.save(session)
     recordProgress()
+    showActivity()
   }
 
   private func finish() {
@@ -91,6 +92,7 @@ final class PrayerModel {
     isFinished = true
     recordProgress()
     app.player.stop()
+    app.activity.end()
     // In the journal already: nothing is left to resume.
     app.save(nil as SavedSession?)
   }
@@ -103,6 +105,30 @@ final class PrayerModel {
     if app.settings.mode == .listen, app.player.availability == .unavailable, !isFinished {
       startAudio()
     }
+    showActivity()
+  }
+
+  /// On the lock screen only when praying by hand: with the voice, the player is there.
+  private func showActivity() {
+    guard app.settings.mode == .tap, !isFinished, app.isPraying else {
+      return app.activity.end()
+    }
+    let mysteryID = mysteryID(of: step)
+    let mystery = mysteryID.flatMap { app.content.mystery($0)?.title(in: plan.locale) }
+    var state = PrayerActivity.ContentState(
+      mystery: mystery ?? Copy.set(plan.set), mysteryID: mysteryID,
+      prayer: Copy.heading(step, book: app.book(app.readingLocale), content: app.content), ourFatherDone: true,
+      prayed: 0)
+    switch steps.beads(at: position) {
+    case let .opening(prayed, current):
+      state.opening = prayed
+      state.current = current
+    case let .decade(ourFather, prayed, current):
+      state.ourFatherDone = ourFather == .done
+      state.prayed = prayed
+      state.current = current
+    }
+    app.activity.show(state, skin: app.settings.skin)
   }
 
   func sceneBecameActive(_ active: Bool) {
@@ -116,6 +142,7 @@ final class PrayerModel {
     countingSince = nil
     recordProgress(force: true)
     app.player.stop()
+    app.activity.end()
   }
 
   func settingsChanged(from old: Settings) {
@@ -125,6 +152,7 @@ final class PrayerModel {
     }
     if new.mode != old.mode || new.pauseSeconds != old.pauseSeconds {
       new.mode == .listen ? startAudio() : app.player.stop()
+      showActivity()
     } else if new.rate != old.rate {
       app.player.setRate(new.rate)
     }

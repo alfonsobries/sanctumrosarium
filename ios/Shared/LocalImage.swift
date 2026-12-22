@@ -12,6 +12,14 @@ actor ImageStore {
     if let known = cache.object(forKey: key) {
       return known
     }
+    guard let image = Self.decode(url, pixels: pixels) else {
+      return nil
+    }
+    cache.setObject(image, forKey: key)
+    return image
+  }
+
+  nonisolated static func decode(_ url: URL, pixels: Int) -> UIImage? {
     let options =
       [
         kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true,
@@ -22,9 +30,7 @@ actor ImageStore {
     else {
       return nil
     }
-    let image = UIImage(cgImage: decoded)
-    cache.setObject(image, forKey: key)
-    return image
+    return UIImage(cgImage: decoded)
   }
 }
 
