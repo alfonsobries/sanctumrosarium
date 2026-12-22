@@ -19,8 +19,10 @@ kotlin {
 }
 
 dependencies {
+    api(libs.sqlite)
     implementation(libs.serialization.json)
     testImplementation(libs.junit.jupiter)
+    testImplementation(libs.sqlite.bundled)
     testRuntimeOnly(libs.junit.launcher)
 }
 
