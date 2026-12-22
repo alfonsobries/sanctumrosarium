@@ -212,7 +212,7 @@
    {
     "topic": "private-revelation",
     "text": "Las revelaciones privadas, aun las reconocidas por la Iglesia, no pertenecen al depósito de la fe. Su papel es ayudar a vivir la Revelación de Cristo, no completarla.",
-    "source": [
+    "sources": [
      {
       "publisher": "Santa Sede (vatican.va), Libreria Editrice Vaticana",
       "title": "Catecismo de la Iglesia Católica, n. 67",
@@ -230,27 +230,31 @@
    {
     "topic": "freedom",
     "text": "Las promesas caen dentro de la revelación privada: cada persona es libre de aceptarlas o no.",
-    "source": {
-     "publisher": "The Catholic Weekly (Archdiocese of Sydney), Fr John Flader",
-     "title": "Q&A with Fr Flader: The power of Mary's Rosary (19 Feb 2021)",
-     "url": "https://catholicweekly.com.au/qa-with-fr-flader-the-power-of-marys-rosary/",
-     "accessed": "2026-10-07"
-    }
+    "sources": [
+     {
+      "publisher": "The Catholic Weekly (Archdiocese of Sydney), Fr John Flader",
+      "title": "Q&A with Fr Flader: The power of Mary's Rosary (19 Feb 2021)",
+      "url": "https://catholicweekly.com.au/qa-with-fr-flader-the-power-of-marys-rosary/",
+      "accessed": "2026-10-07"
+     }
+    ]
    },
    {
     "topic": "not-necessary-for-salvation",
     "text": "Ninguna revelación privada es necesaria para la salvación ni sustituye la fe católica, los sacramentos y la comunión con la Iglesia.",
-    "source": {
-     "publisher": "EWTN",
-     "title": "Discernment of Private Revelations & Apparitions",
-     "url": "https://www.ewtn.com/catholicism/answers/discernment-of-private-revelation-apparition-21328",
-     "accessed": "2026-10-07"
-    }
+    "sources": [
+     {
+      "publisher": "EWTN",
+      "title": "Discernment of Private Revelations & Apparitions",
+      "url": "https://www.ewtn.com/catholicism/answers/discernment-of-private-revelation-apparition-21328",
+      "accessed": "2026-10-07"
+     }
+    ]
    },
    {
     "topic": "presumption",
     "text": "Ninguna práctica asegura la salvación de forma automática. Esperar la gloria sin conversión es presunción, un pecado contra la esperanza. Las promesas sobre la muerte, el purgatorio o la predestinación se leen a la luz de esto.",
-    "source": [
+    "sources": [
      {
       "publisher": "Santa Sede (vatican.va), Libreria Editrice Vaticana",
       "title": "Catecismo de la Iglesia Católica, n. 2092",
@@ -268,17 +272,19 @@
    {
     "topic": "free-response",
     "text": "La gracia pide una respuesta libre de quien reza.",
-    "source": {
-     "publisher": "The Catholic Weekly (Archdiocese of Sydney), Fr John Flader",
-     "title": "Q&A with Fr Flader: The power of Mary's Rosary (19 Feb 2021)",
-     "url": "https://catholicweekly.com.au/qa-with-fr-flader-the-power-of-marys-rosary/",
-     "accessed": "2026-10-07"
-    }
+    "sources": [
+     {
+      "publisher": "The Catholic Weekly (Archdiocese of Sydney), Fr John Flader",
+      "title": "Q&A with Fr Flader: The power of Mary's Rosary (19 Feb 2021)",
+      "url": "https://catholicweekly.com.au/qa-with-fr-flader-the-power-of-marys-rosary/",
+      "accessed": "2026-10-07"
+     }
+    ]
    },
    {
     "topic": "conditions-in-the-text",
     "text": "El propio texto pone condiciones: rezar \"con devoción\", \"considerando sus sagrados misterios\", tener \"verdadera\" devoción. Las promesas hablan de quien reza y medita, no del simple hecho de repetir oraciones.",
-    "source": [
+    "sources": [
      {
       "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
       "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
@@ -297,22 +303,26 @@
    {
     "topic": "imprimatur",
     "text": "El Nihil Obstat y el imprimatur o Imprimi Potest de un texto de las promesas indican que no contiene nada contrario a la fe; no son un juicio sobre la autenticidad de la revelación.",
-    "source": {
-     "publisher": "Jimmy Akin (Senior Apologist, Catholic Answers), personal blog",
-     "title": "Are the 15 Promises of the Rosary Reliable? (13 Oct 2010)",
-     "url": "https://jimmyakin.com/2010/10/are-the-15-promises-of-the-rosary-reliable.html",
-     "accessed": "2026-10-07"
-    }
+    "sources": [
+     {
+      "publisher": "Jimmy Akin (Senior Apologist, Catholic Answers), personal blog",
+      "title": "Are the 15 Promises of the Rosary Reliable? (13 Oct 2010)",
+      "url": "https://jimmyakin.com/2010/10/are-the-15-promises-of-the-rosary-reliable.html",
+      "accessed": "2026-10-07"
+     }
+    ]
    },
    {
     "topic": "purpose",
     "text": "Los dominicos las presentan como un aliento para meditar los misterios de Cristo al rezar el Rosario.",
-    "source": {
-     "publisher": "Dominican Friars, Province of St. Joseph (USA)",
-     "title": "The 15 Promises of the Rosary",
-     "url": "https://dominicanfriars.org/the-15-promises-of-the-rosary",
-     "accessed": "2026-10-07"
-    }
+    "sources": [
+     {
+      "publisher": "Dominican Friars, Province of St. Joseph (USA)",
+      "title": "The 15 Promises of the Rosary",
+      "url": "https://dominicanfriars.org/the-15-promises-of-the-rosary",
+      "accessed": "2026-10-07"
+     }
+    ]
    }
   ]
  }

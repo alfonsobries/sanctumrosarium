@@ -10,6 +10,7 @@ import { join } from 'node:path';
 
 import {
   allMysteries,
+  auxiliumFor,
   auxiliumLinks,
   auxiliumText,
   allPrayers,
@@ -44,6 +45,7 @@ import {
 } from '../packages/rosary/src/index';
 import { coverMysteries } from '../app/src/domains/audio/now-playing';
 import { buildQueue, readingSilenceMs, type AudioManifest } from '../app/src/domains/audio/queue';
+import { buildAuxiliumQueue, type AuxiliumManifest } from '../app/src/domains/auxilium/queue';
 import { beadState, decadeFills } from '../app/src/domains/prayer/bead-state';
 import { guideFor } from '../app/src/domains/prayer/guide';
 import { sectionsOf } from '../app/src/domains/prayer/sections';
@@ -131,10 +133,20 @@ for (const language of ['es', 'en', 'la'] as const) {
 }
 
 for (const language of ['es', 'en'] as const) {
+  const { intro, promises, understanding } = rosaryPromises(language);
   emit(`content/learn-${language}.json`, {
     language,
     howToPray: lesson('how-to-pray', language),
-    promises: rosaryPromises(language),
+    promises: {
+      intro,
+      promises,
+      // Some notes cite one source and others several.
+      understanding: understanding.map(({ topic, text, source }) => ({
+        topic,
+        text,
+        sources: [source].flat(),
+      })),
+    },
   });
 }
 
@@ -309,6 +321,25 @@ emit(
         };
       }),
     );
+  }),
+);
+
+emit(
+  'vectors/auxilium.json',
+  locales.flatMap((locale) => {
+    const manifest = readJson<AuxiliumManifest>(
+      `app/assets/audio/auxilium-${scriptureOf[locale]}/manifest.json`,
+    );
+    const rosary = readJson<AudioManifest>(`app/assets/audio/${locale}/manifest.json`);
+    const timing = { pauseMs: 3000, responseGapMs: 450, afterAnnounceMs: 4000 };
+    return [0, 1, 2, 3, 4, 5, 6].map((weekday) => ({
+      locale,
+      weekday,
+      steps:
+        buildAuxiliumQueue(auxiliumFor(locale, weekday), manifest, rosary, timing)?.map(
+          (step) => `${step.id} ${step.parts.map((p) => `${p.file}+${p.gapAfterMs}`).join(' ')}`,
+        ) ?? null,
+    }));
   }),
 );
 

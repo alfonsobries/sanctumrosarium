@@ -8,7 +8,7 @@ import {
   type QueuePart,
   type QueueStep,
   type QueueTiming,
-} from '@/domains/audio/queue';
+} from '../audio/queue';
 
 export type AuxiliumManifest = { tracks: Record<string, ManifestTrack> };
 
