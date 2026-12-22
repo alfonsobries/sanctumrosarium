@@ -36,3 +36,8 @@ store/raw/
 store/.render/
 store/preview/
 .claude/worktrees/
+
+# Native builds
+xcuserdata/
+ios/build/
+.build/

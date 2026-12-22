@@ -1,0 +1,90 @@
+import Foundation
+import Observation
+import RosaryKit
+import UserNotifications
+
+/// The daily notifications the settings ask for. Their identifiers are the ones every
+/// version has used, so an update replaces the old ones instead of doubling them.
+@Observable
+final class Reminders: NSObject {
+  private(set) var isDenied = false
+  @ObservationIgnored var onOpen: ((URL) -> Void)?
+  @ObservationIgnored private var syncing: Task<Void, Never>?
+  @ObservationIgnored private let center = UNUserNotificationCenter.current()
+
+  override init() {
+    super.init()
+    center.delegate = self
+  }
+
+  struct Reminder: Equatable {
+    let id: String
+    let minutes: Int
+    let url: URL
+  }
+
+  static func wanted(_ settings: Settings) -> [Reminder] {
+    var reminders: [Reminder] = []
+    if settings.rosaryReminder {
+      reminders.append(.init(id: "rosary", minutes: settings.rosaryReminderAt, url: URL(string: "sanctamaria://today")!))
+    }
+    if settings.auxilium, settings.auxiliumReminder {
+      reminders.append(
+        .init(id: "auxilium", minutes: settings.auxiliumReminderAt, url: URL(string: "sanctamaria://auxilium")!))
+    }
+    return reminders
+  }
+
+  /// Asked when a reminder is turned on, never before.
+  func askPermission(then settings: Settings) async {
+    _ = try? await center.requestAuthorization(options: [.alert, .sound])
+    sync(settings)
+  }
+
+  func sync(_ settings: Settings) {
+    let wanted = Self.wanted(settings)
+    syncing?.cancel()
+    syncing = Task {
+      let status = await center.notificationSettings().authorizationStatus
+      isDenied = status == .denied
+      guard !Task.isCancelled else {
+        return
+      }
+      center.removePendingNotificationRequests(withIdentifiers: ["rosary", "auxilium"])
+      guard status == .authorized || status == .provisional else {
+        return
+      }
+      for reminder in wanted {
+        let content = UNMutableNotificationContent()
+        content.title = Copy.text("reminders.\(reminder.id).title")
+        content.body = Copy.text("reminders.\(reminder.id).body")
+        content.sound = .default
+        content.userInfo = ["url": reminder.url.absoluteString]
+        let time = DateComponents(hour: reminder.minutes / 60, minute: reminder.minutes % 60)
+        try? await center.add(
+          UNNotificationRequest(
+            identifier: reminder.id, content: content,
+            trigger: UNCalendarNotificationTrigger(dateMatching: time, repeats: true)))
+      }
+    }
+  }
+}
+
+extension Reminders: UNUserNotificationCenterDelegate {
+  nonisolated func userNotificationCenter(
+    _ center: UNUserNotificationCenter, willPresent notification: UNNotification
+  ) async -> UNNotificationPresentationOptions {
+    [.banner, .list, .sound]
+  }
+
+  nonisolated func userNotificationCenter(
+    _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse
+  ) async {
+    let id = response.notification.request.identifier
+    await MainActor.run {
+      if let url = URL(string: "sanctamaria://\(id == "auxilium" ? "auxilium" : "today")") {
+        onOpen?(url)
+      }
+    }
+  }
+}

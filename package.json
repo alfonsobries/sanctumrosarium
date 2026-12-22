@@ -13,6 +13,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "native:generate": "tsx scripts/generate-native.mts && tsx scripts/generate-native-ui.mts",
+    "ios:project": "cd ios && xcodegen generate --quiet",
     "native:check": "tsx scripts/generate-native.mts --check && tsx scripts/generate-native-ui.mts --check",
     "watch:content": "tsx scripts/build-watch-content.mts",
     "play": "bash scripts/play.sh",

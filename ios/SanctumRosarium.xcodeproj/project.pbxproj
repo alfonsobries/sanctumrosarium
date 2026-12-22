@@ -1,0 +1,534 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09700E7F673C42F6E5CFE2CF /* textures in Resources */ = {isa = PBXBuildFile; fileRef = ECA5582BECE07EBCCC594772 /* textures */; };
+		1327DA30E07FAD35253F4710 /* RosaryKit in Frameworks */ = {isa = PBXBuildFile; productRef = 808BDD04F5599EA92493D0EB /* RosaryKit */; };
+		210D08FDB767D9790AEC72C6 /* app.icon in Resources */ = {isa = PBXBuildFile; fileRef = D645BCD998F4E58974AB6F8B /* app.icon */; };
+		2E91A9E3A645B8D326B071DE /* audio in Resources */ = {isa = PBXBuildFile; fileRef = 42AEA3283BF06111DBE49494 /* audio */; };
+		7452262B77218E26E734827B /* mysteries in Resources */ = {isa = PBXBuildFile; fileRef = 12D32159EC795B2523D550B9 /* mysteries */; };
+		944F363F8389FD58DD6747D1 /* content in Resources */ = {isa = PBXBuildFile; fileRef = C6EB2375E7E2504CD9E540B2 /* content */; };
+		CDEAAB9BA1549004EC953AD8 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = 4B044A549FD2B38CA6F1EAE7 /* fonts */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DF611DB30F86BBDDD2165E48 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6E21AB89833F1633CE156A73 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1BEEBD2D3BBD3C2F32F6A8AB;
+			remoteInfo = SanctumRosarium;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		12D32159EC795B2523D550B9 /* mysteries */ = {isa = PBXFileReference; lastKnownFileType = folder; name = mysteries; path = ../app/assets/mysteries; sourceTree = SOURCE_ROOT; };
+		15A4EA0C837A462889E4180A /* SanctumRosarium.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SanctumRosarium.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		34B93254C165310BFD614503 /* RosaryKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RosaryKit; path = RosaryKit; sourceTree = SOURCE_ROOT; };
+		42AEA3283BF06111DBE49494 /* audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = audio; path = ../app/assets/audio; sourceTree = SOURCE_ROOT; };
+		4B044A549FD2B38CA6F1EAE7 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = fonts; path = ../shared/fonts; sourceTree = SOURCE_ROOT; };
+		9C2764EDF90848D6D3BB1DF6 /* SanctumRosariumUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SanctumRosariumUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C6EB2375E7E2504CD9E540B2 /* content */ = {isa = PBXFileReference; lastKnownFileType = folder; name = content; path = ../shared/content; sourceTree = SOURCE_ROOT; };
+		D645BCD998F4E58974AB6F8B /* app.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = app.icon; sourceTree = "<group>"; };
+		ECA5582BECE07EBCCC594772 /* textures */ = {isa = PBXFileReference; lastKnownFileType = folder; name = textures; path = ../app/assets/textures; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		0355CC1AF7983D58DF0468CD /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		09B9B1B18ABFF7F8A93BF75D /* UITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6889519B37741228A0FAEB9A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1327DA30E07FAD35253F4710 /* RosaryKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2FB8A684A574F9D31A2F9206 /* shared */ = {
+			isa = PBXGroup;
+			children = (
+				C6EB2375E7E2504CD9E540B2 /* content */,
+				4B044A549FD2B38CA6F1EAE7 /* fonts */,
+			);
+			path = shared;
+			sourceTree = "<group>";
+		};
+		4DA62C841AA9E855DC62C2BE /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				D645BCD998F4E58974AB6F8B /* app.icon */,
+				42AEA3283BF06111DBE49494 /* audio */,
+				12D32159EC795B2523D550B9 /* mysteries */,
+				ECA5582BECE07EBCCC594772 /* textures */,
+			);
+			path = assets;
+			sourceTree = "<group>";
+		};
+		8BB36B43D3A31FFFBC243787 /* feat-native-apps */ = {
+			isa = PBXGroup;
+			children = (
+				92F942898ECD04F7F6C52C2A /* app */,
+				2FB8A684A574F9D31A2F9206 /* shared */,
+			);
+			name = "feat-native-apps";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		92F942898ECD04F7F6C52C2A /* app */ = {
+			isa = PBXGroup;
+			children = (
+				4DA62C841AA9E855DC62C2BE /* assets */,
+			);
+			path = app;
+			sourceTree = "<group>";
+		};
+		95333986B581EB7CF53BDE37 = {
+			isa = PBXGroup;
+			children = (
+				0355CC1AF7983D58DF0468CD /* App */,
+				8BB36B43D3A31FFFBC243787 /* feat-native-apps */,
+				AA7078696CC921C1FDE2D82E /* Packages */,
+				09B9B1B18ABFF7F8A93BF75D /* UITests */,
+				9FCCC0B08CE3D9314BEFDE79 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9FCCC0B08CE3D9314BEFDE79 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				15A4EA0C837A462889E4180A /* SanctumRosarium.app */,
+				9C2764EDF90848D6D3BB1DF6 /* SanctumRosariumUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AA7078696CC921C1FDE2D82E /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				34B93254C165310BFD614503 /* RosaryKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1BEEBD2D3BBD3C2F32F6A8AB /* SanctumRosarium */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E84C6DBEE7210FE061AD901E /* Build configuration list for PBXNativeTarget "SanctumRosarium" */;
+			buildPhases = (
+				F6399EE70FA014F57A5A3037 /* Sources */,
+				F27FBBE10A00A326D1007406 /* Resources */,
+				6889519B37741228A0FAEB9A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				0355CC1AF7983D58DF0468CD /* App */,
+			);
+			name = SanctumRosarium;
+			packageProductDependencies = (
+				808BDD04F5599EA92493D0EB /* RosaryKit */,
+			);
+			productName = SanctumRosarium;
+			productReference = 15A4EA0C837A462889E4180A /* SanctumRosarium.app */;
+			productType = "com.apple.product-type.application";
+		};
+		29368BBCA11311BB991D8517 /* SanctumRosariumUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E76A63F33F26545876A0B642 /* Build configuration list for PBXNativeTarget "SanctumRosariumUITests" */;
+			buildPhases = (
+				FE7579F38402D6D0B922D0C9 /* Sources */,
+				7A233337E15B33D891FB426C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				054A9C2BB20808BC62D8B144 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				09B9B1B18ABFF7F8A93BF75D /* UITests */,
+			);
+			name = SanctumRosariumUITests;
+			packageProductDependencies = (
+			);
+			productName = SanctumRosariumUITests;
+			productReference = 9C2764EDF90848D6D3BB1DF6 /* SanctumRosariumUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6E21AB89833F1633CE156A73 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1BEEBD2D3BBD3C2F32F6A8AB = {
+						DevelopmentTeam = TY2LB9Y7DK;
+					};
+					29368BBCA11311BB991D8517 = {
+						DevelopmentTeam = TY2LB9Y7DK;
+						TestTargetID = 1BEEBD2D3BBD3C2F32F6A8AB;
+					};
+				};
+			};
+			buildConfigurationList = F7D41514C763577B13180587 /* Build configuration list for PBXProject "SanctumRosarium" */;
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				es,
+			);
+			mainGroup = 95333986B581EB7CF53BDE37;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				35422131258CCF961BB81296 /* XCLocalSwiftPackageReference "RosaryKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9FCCC0B08CE3D9314BEFDE79 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1BEEBD2D3BBD3C2F32F6A8AB /* SanctumRosarium */,
+				29368BBCA11311BB991D8517 /* SanctumRosariumUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7A233337E15B33D891FB426C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F27FBBE10A00A326D1007406 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				210D08FDB767D9790AEC72C6 /* app.icon in Resources */,
+				2E91A9E3A645B8D326B071DE /* audio in Resources */,
+				944F363F8389FD58DD6747D1 /* content in Resources */,
+				CDEAAB9BA1549004EC953AD8 /* fonts in Resources */,
+				7452262B77218E26E734827B /* mysteries in Resources */,
+				09700E7F673C42F6E5CFE2CF /* textures in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F6399EE70FA014F57A5A3037 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FE7579F38402D6D0B922D0C9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		054A9C2BB20808BC62D8B144 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1BEEBD2D3BBD3C2F32F6A8AB /* SanctumRosarium */;
+			targetProxy = DF611DB30F86BBDDD2165E48 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1F64211B36E692DFEC01EA7F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = app;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.sanctamaria;
+				PRODUCT_NAME = SanctumRosarium;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		58172D1E016A5D2117765B0D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 100;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = TY2LB9Y7DK;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 2.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		709B10D26A264946FD759348 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 100;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = TY2LB9Y7DK;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 2.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		725BE97F9E1565463FAD779F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.sanctamaria.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SanctumRosarium;
+			};
+			name = Debug;
+		};
+		73871E4F11B661D695546117 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = app;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.sanctamaria;
+				PRODUCT_NAME = SanctumRosarium;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FED840644E76E58BBA0BF2E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.sanctamaria.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SanctumRosarium;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E76A63F33F26545876A0B642 /* Build configuration list for PBXNativeTarget "SanctumRosariumUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				725BE97F9E1565463FAD779F /* Debug */,
+				FED840644E76E58BBA0BF2E3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E84C6DBEE7210FE061AD901E /* Build configuration list for PBXNativeTarget "SanctumRosarium" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				73871E4F11B661D695546117 /* Debug */,
+				1F64211B36E692DFEC01EA7F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F7D41514C763577B13180587 /* Build configuration list for PBXProject "SanctumRosarium" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				58172D1E016A5D2117765B0D /* Debug */,
+				709B10D26A264946FD759348 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		35422131258CCF961BB81296 /* XCLocalSwiftPackageReference "RosaryKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = RosaryKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		808BDD04F5599EA92493D0EB /* RosaryKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RosaryKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 6E21AB89833F1633CE156A73 /* Project object */;
+}
