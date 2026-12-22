@@ -262,4 +262,11 @@
     <string name="common_close">Close</string>
     <string name="common_error">Something went wrong.</string>
     <string name="common_retry">Try again</string>
+    <string name="system_today_name">Today\'s mysteries</string>
+    <string name="system_today_description">The mysteries for today, one tap from praying them.</string>
+    <string name="system_pray_description">Starts the Rosary with today\'s mysteries.</string>
+    <string name="system_decade_description">Starts a single decade.</string>
+    <string name="system_resume">Continue the Rosary</string>
+    <string name="system_resume_description">Goes back to the Rosary you left midway.</string>
+    <string name="system_nothing_to_resume">There is no Rosary left midway.</string>
 </resources>

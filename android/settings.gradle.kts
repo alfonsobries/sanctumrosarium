@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "SanctumRosarium"
-include(":core")
+include(":app", ":core")

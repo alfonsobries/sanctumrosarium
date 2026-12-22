@@ -270,4 +270,11 @@
     <string name="common_close">Cerrar</string>
     <string name="common_error">Algo salió mal.</string>
     <string name="common_retry">Reintentar</string>
+    <string name="system_today_name">Misterios de hoy</string>
+    <string name="system_today_description">Los misterios que tocan hoy, a un toque de rezarlos.</string>
+    <string name="system_pray_description">Empieza el Rosario con los misterios de hoy.</string>
+    <string name="system_decade_description">Empieza una sola decena.</string>
+    <string name="system_resume">Seguir el Rosario</string>
+    <string name="system_resume_description">Vuelve al Rosario que dejaste a medias.</string>
+    <string name="system_nothing_to_resume">No hay un Rosario a medias.</string>
 </resources>

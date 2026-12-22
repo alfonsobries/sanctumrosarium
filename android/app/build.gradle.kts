@@ -1,0 +1,135 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+}
+
+/** The prayers, recordings, images and fonts both apps share, laid out as this app's assets. */
+abstract class SharedAssets : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val sources: ConfigurableFileCollection
+
+    @get:Internal
+    abstract val repository: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @get:Inject
+    abstract val files: FileSystemOperations
+
+    @TaskAction
+    fun lay() {
+        val root = repository.get()
+        files.sync {
+            into(output)
+            from(root.dir("shared/content")) { into("content") }
+            from(root.dir("shared/fonts")) {
+                into("fonts")
+                include("*.ttf")
+            }
+            from(root.dir("app/assets/audio")) { into("audio") }
+            from(root.dir("app/assets/mysteries")) {
+                into("mysteries")
+                include("**/*.jpg")
+                exclude("original/**")
+            }
+            from(root.dir("app/assets/textures")) { into("textures") }
+        }
+    }
+}
+
+android {
+    namespace = "app.sanctamaria"
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
+
+    defaultConfig {
+        applicationId = "app.sanctamaria"
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 100
+        versionName = "2.0.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+    }
+
+    androidResources {
+        generateLocaleConfig = true
+        localeFilters += listOf("es", "en")
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    lint {
+        warningsAsErrors = true
+        abortOnError = true
+        // Versions are raised on purpose, not whenever a newer one appears.
+        disable += listOf("GradleDependency", "AndroidGradlePluginVersion", "NewerVersionAvailable", "OldTargetApi")
+        // The copy is shared with the iPhone, which uses strings this app does not.
+        disable += "UnusedResources"
+    }
+}
+
+kotlin {
+    compilerOptions {
+        allWarningsAsErrors = true
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        val shared = rootProject.layout.projectDirectory.dir("..")
+        val task = tasks.register<SharedAssets>("share${variant.name.replaceFirstChar(Char::uppercase)}Assets") {
+            repository = shared
+            sources.from(
+                shared.dir("shared/content"),
+                shared.dir("shared/fonts"),
+                shared.dir("app/assets/audio"),
+                shared.dir("app/assets/mysteries"),
+                shared.dir("app/assets/textures"),
+            )
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(task, SharedAssets::output)
+    }
+}
+
+dependencies {
+    implementation(project(":core"))
+    implementation(platform(libs.compose.bom))
+    implementation(libs.activity.compose)
+    implementation(libs.compose.foundation)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.navigation.suite)
+    implementation(libs.core.ktx)
+    implementation(libs.lifecycle.runtime.compose)
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.session)
+    implementation(libs.navigation3.runtime)
+    implementation(libs.navigation3.ui)
+    implementation(libs.serialization.json)
+    implementation(libs.splashscreen)
+    // The system's SQLite deletes a file it finds damaged; this one leaves the journal alone.
+    implementation(libs.sqlite.bundled)
+
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test)
+    debugImplementation(libs.compose.ui.test.manifest)
+}
