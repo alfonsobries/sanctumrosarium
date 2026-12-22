@@ -47,6 +47,10 @@ import { buildQueue, readingSilenceMs, type AudioManifest } from '../app/src/dom
 import { beadState, decadeFills } from '../app/src/domains/prayer/bead-state';
 import { guideFor } from '../app/src/domains/prayer/guide';
 import { sectionsOf } from '../app/src/domains/prayer/sections';
+import { journalEntryFor, planSession, stepsFor } from '../app/src/domains/prayer/session';
+import { Journal, type JournalEntry } from '../app/src/domains/journal/journal';
+import { memoryDatabase } from '../app/src/domains/journal/node-sql';
+import { defaultSettings, normalizeSettings } from '../app/src/domains/settings/settings';
 
 const root = join(import.meta.dirname, '..');
 const check = process.argv.includes('--check');
@@ -307,6 +311,132 @@ emit(
     );
   }),
 );
+
+// What the published app keeps on a device, as it stores it
+
+const chosenSettings = {
+  ...defaultSettings,
+  prayerLocale: 'la',
+  skin: 'kids',
+  appearance: 'dark',
+  mode: 'tap',
+  guided: true,
+  reading: false,
+  gospel: 'john',
+  pauseSeconds: 5,
+  rate: 1.5,
+  openingForm: 'three-virtues',
+  luminous: false,
+  fatimaPrayer: false,
+  prayerForThePope: false,
+  litany: true,
+  textSize: 'larger',
+  rosaryReminder: true,
+  rosaryReminderAt: 1290,
+  auxilium: true,
+  auxiliumReminder: true,
+  auxiliumReminderAt: 0,
+  onboarded: true,
+};
+const storedSettings: unknown[] = [
+  null,
+  'broken',
+  {},
+  defaultSettings,
+  chosenSettings,
+  { ...chosenSettings, unknownKey: 'from another version' },
+  { onboarded: true, rate: 0.8, prayerLocale: 'en-US' },
+  { onboarded: 'yes', rate: '1.5', litany: 1, skin: 4, pauseSeconds: null, prayerLocale: 'es-ES' },
+  { rosaryReminderAt: 1440, auxiliumReminderAt: -1, rosaryReminder: true },
+  { rosaryReminderAt: 7.5, openingForm: 'another', auxiliumReminderAt: 1439 },
+];
+emit(
+  'vectors/settings.json',
+  storedSettings.map((state) => ({
+    stored: JSON.stringify({ state, version: 1 }),
+    expected: normalizeSettings(state),
+  })),
+);
+
+const began = new Date('2026-10-20T04:55:10.123Z');
+const ended = new Date('2026-10-20T05:14:02.400Z');
+const plans = (['full', 'decade'] as const).flatMap((kind) =>
+  flags.map((reading) => {
+    const set = kind === 'full' ? 'glorious' : 'luminous';
+    return planSession({
+      id: `session-${kind}-${reading}`,
+      set,
+      scope: kind === 'full' ? { kind } : { kind, decade: 3 },
+      locale: 'es-MX',
+      openingForm: reading ? 'three-virtues' : 'standard',
+      fatimaPrayer: reading,
+      litany: !reading,
+      prayerForThePope: true,
+      reading,
+      gospel: 'rotate',
+      readingCounts: { 'glorious-1-resurrection': 2 },
+      mysteries: mysteryRefsOf(set),
+      now: began,
+      prayedOn: '2026-10-19',
+    });
+  }),
+);
+const [firstPlan] = plans;
+if (firstPlan === undefined) {
+  throw new Error('No plans to export');
+}
+const { openingForm: _form, prayerForThePope: _pope, ...olderPlan } = firstPlan;
+emit(
+  'vectors/sessions.json',
+  [...plans, olderPlan as typeof firstPlan].flatMap((plan) => {
+    const steps = stepsFor(plan, mysteryRefsOf(plan.set));
+    return [0, Math.floor(steps.length / 2), steps.length - 2, steps.length - 1].map((position) => ({
+      stored: JSON.stringify({ state: { plan, position, activeSeconds: 754.6 }, version: 1 }),
+      ids: steps.map((step) => step.id).join(' '),
+      endedAt: ended.toISOString(),
+      entry: journalEntryFor(plan, steps, position, ended, 754.6),
+    }));
+  }),
+);
+
+const journalEntries: Omit<JournalEntry, 'clientUpdatedAt' | 'deletedAt'>[] = [
+  ['a', 'rosary', 'joyful', '2026-10-19', 5, true, { 'joyful-1-annunciation': 'Lk 1:26-38' }],
+  ['b', 'decade', 'sorrowful', '2026-10-19', 1, true, null],
+  ['c', 'rosary', 'glorious', '2026-10-18', 3, false, { 'joyful-1-annunciation': 'Lk 1:26-38' }],
+  ['d', 'rosary', 'glorious', '2026-10-11', 5, true, { 'glorious-1-resurrection': 'Mt 28:1-10' }],
+  ['e', 'rosary', 'luminous', '2026-09-30', 5, true, null],
+].map(([id, kind, mysterySet, prayedOn, decades, finished, readings]) => ({
+  id,
+  kind,
+  mysterySet,
+  locale: 'es-MX',
+  prayedOn,
+  startedAt: `${String(prayedOn)}T18:0${String(id).charCodeAt(0) - 97}:00.000Z`,
+  completedAt: finished === true ? `${String(prayedOn)}T18:20:00.000Z` : null,
+  decades,
+  durationSeconds: Number(decades) * 200,
+  readings,
+})) as Omit<JournalEntry, 'clientUpdatedAt' | 'deletedAt'>[];
+const journalDatabase = memoryDatabase();
+const journal = new Journal(journalDatabase, () => ended);
+await journal.migrate();
+for (const entry of journalEntries) {
+  await journal.save(entry);
+}
+await journal.remove('e');
+emit('vectors/journal.json', {
+  schema: (
+    await journalDatabase.getAllAsync<{ sql: string }>(
+      'SELECT sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY rowid',
+      [],
+    )
+  ).map((row) => row.sql),
+  rows: await journalDatabase.getAllAsync('SELECT * FROM prayers ORDER BY id', []),
+  october: await journal.between('2026-10-01', '2026-10-31'),
+  days: await journal.days('2026-10-01', '2026-10-31'),
+  totals: await journal.totals(),
+  readingCounts: await journal.readingCounts(),
+});
 
 // Output
 
