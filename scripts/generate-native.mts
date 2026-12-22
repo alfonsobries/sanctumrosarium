@@ -45,7 +45,12 @@ import {
   type Step,
 } from '../packages/rosary/src/index';
 import { coverMysteries } from '../app/src/domains/audio/now-playing';
-import { buildQueue, readingSilenceMs, type AudioManifest, type ManifestTrack } from '../app/src/domains/audio/queue';
+import {
+  buildQueue,
+  readingSilenceMs,
+  type AudioManifest,
+  type ManifestTrack,
+} from '../app/src/domains/audio/queue';
 import { watchAudioPack, watchReadings } from '../app/src/domains/watch/watch-pack';
 import { buildAuxiliumQueue, type AuxiliumManifest } from '../app/src/domains/auxilium/queue';
 import { beadState, decadeFills } from '../app/src/domains/prayer/bead-state';

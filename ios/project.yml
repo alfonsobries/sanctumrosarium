@@ -3,21 +3,22 @@ name: SanctumRosarium
 options:
   bundleIdPrefix: app.sanctamaria
   deploymentTarget:
-    iOS: "26.0"
-    watchOS: "26.0"
+    iOS: '26.0'
+    watchOS: '26.0'
   developmentLanguage: es
   createIntermediateGroups: true
   defaultSourceDirectoryType: syncedFolder
 settings:
   base:
-    SWIFT_VERSION: "6.0"
+    SWIFT_VERSION: '6.0'
     SWIFT_STRICT_CONCURRENCY: complete
     SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
     SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
     STRING_CATALOG_GENERATE_SYMBOLS: YES
     ENABLE_USER_SCRIPT_SANDBOXING: YES
-    MARKETING_VERSION: "2.0.0"
-    CURRENT_PROJECT_VERSION: "100"
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    MARKETING_VERSION: '2.0.0'
+    CURRENT_PROJECT_VERSION: '100'
     DEVELOPMENT_TEAM: TY2LB9Y7DK
 packages:
   RosaryKit:
@@ -53,7 +54,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.sanctamaria
         PRODUCT_NAME: SanctumRosarium
-        TARGETED_DEVICE_FAMILY: "1,2"
+        TARGETED_DEVICE_FAMILY: '1,2'
         ASSETCATALOG_COMPILER_APPICON_NAME: app
         INFOPLIST_FILE: Info.plist
         GENERATE_INFOPLIST_FILE: NO
@@ -61,7 +62,7 @@ targets:
     type: application
     platform: watchOS
     # Every watch that runs watchOS 26 also runs 11: this reaches whoever has not updated.
-    deploymentTarget: "11.0"
+    deploymentTarget: '11.0'
     sources:
       - path: Watch
         excludes: [Info.plist, artwork, content]
@@ -86,7 +87,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: app
         SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
         SWIFT_EMIT_LOC_STRINGS: NO
-        TARGETED_DEVICE_FAMILY: "4"
+        TARGETED_DEVICE_FAMILY: '4'
   SanctumRosariumUITests:
     type: bundle.ui-testing
     platform: iOS
