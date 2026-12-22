@@ -234,7 +234,7 @@ private struct JournalCase: Decodable {
 @Suite struct PublishedAppTests {
   @Test func everythingIsStillThere() async throws {
     let documents = URL.temporaryDirectory.appending(path: UUID().uuidString)
-    try FileManager.default.copyItem(at: Shared.root.appending(path: "fixtures/published-app"), to: documents)
+    try FileManager.default.copyItem(at: Shared.root.appending(path: "shared/fixtures/published-app"), to: documents)
     defer { try? FileManager.default.removeItem(at: documents) }
     let legacy = StateStore.Legacy(documents: documents)
     let store = StateStore(directory: documents.appending(path: "State"), legacy: legacy)
