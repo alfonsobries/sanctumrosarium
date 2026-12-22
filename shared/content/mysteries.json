@@ -1,0 +1,542 @@
+{
+ "sets": [
+  {
+   "id": "joyful",
+   "titles": {
+    "es-MX": "Misterios gozosos",
+    "es-ES": "Misterios gozosos",
+    "en-US": "The Joyful Mysteries",
+    "la": "Mystéria gaudiósa"
+   }
+  },
+  {
+   "id": "luminous",
+   "titles": {
+    "es-MX": "Misterios luminosos",
+    "es-ES": "Misterios luminosos",
+    "en-US": "The Luminous Mysteries",
+    "la": "Mystéria luminósa"
+   }
+  },
+  {
+   "id": "sorrowful",
+   "titles": {
+    "es-MX": "Misterios dolorosos",
+    "es-ES": "Misterios dolorosos",
+    "en-US": "The Sorrowful Mysteries",
+    "la": "Mystéria dolorósa"
+   }
+  },
+  {
+   "id": "glorious",
+   "titles": {
+    "es-MX": "Misterios gloriosos",
+    "es-ES": "Misterios gloriosos",
+    "en-US": "The Glorious Mysteries",
+    "la": "Mystéria gloriósa"
+   }
+  }
+ ],
+ "mysteries": [
+  {
+   "id": "joyful-1-annunciation",
+   "set": "joyful",
+   "order": 1,
+   "titles": {
+    "es-MX": "La Anunciación",
+    "es-ES": "La encarnación del Hijo de Dios",
+    "en-US": "The Annunciation",
+    "la": "Annuntiátio"
+   },
+   "readings": [
+    {
+     "book": "Luke",
+     "ref": "Lk 1:26-38"
+    }
+   ],
+   "primary": "Lk 1:26-38"
+  },
+  {
+   "id": "joyful-2-visitation",
+   "set": "joyful",
+   "order": 2,
+   "titles": {
+    "es-MX": "La Visitación",
+    "es-ES": "La visitación de Nuestra Señora a su prima Santa Isabel",
+    "en-US": "The Visitation",
+    "la": "Visitátio"
+   },
+   "readings": [
+    {
+     "book": "Luke",
+     "ref": "Lk 1:39-56"
+    }
+   ],
+   "primary": "Lk 1:39-56"
+  },
+  {
+   "id": "joyful-3-nativity",
+   "set": "joyful",
+   "order": 3,
+   "titles": {
+    "es-MX": "El Nacimiento de Jesús",
+    "es-ES": "El nacimiento del Hijo de Dios",
+    "en-US": "The Nativity",
+    "la": "Natívitas"
+   },
+   "readings": [
+    {
+     "book": "Luke",
+     "ref": "Lk 2:1-20"
+    },
+    {
+     "book": "Matthew",
+     "ref": "Mt 1:18-25"
+    },
+    {
+     "book": "Matthew",
+     "ref": "Mt 2:1-12"
+    }
+   ],
+   "primary": "Lk 2:1-20"
+  },
+  {
+   "id": "joyful-4-presentation",
+   "set": "joyful",
+   "order": 4,
+   "titles": {
+    "es-MX": "La Presentación del Niño en el Templo",
+    "es-ES": "La Presentación de Jesús en el templo",
+    "en-US": "The Presentation in the Temple",
+    "la": "Præsentátio"
+   },
+   "readings": [
+    {
+     "book": "Luke",
+     "ref": "Lk 2:22-40"
+    }
+   ],
+   "primary": "Lk 2:22-40"
+  },
+  {
+   "id": "joyful-5-finding-in-the-temple",
+   "set": "joyful",
+   "order": 5,
+   "titles": {
+    "es-MX": "El Niño perdido y hallado en el Templo",
+    "es-ES": "El Niño Jesús perdido y hallado en el templo",
+    "en-US": "The Finding in the Temple",
+    "la": "Invéntio in Templo"
+   },
+   "readings": [
+    {
+     "book": "Luke",
+     "ref": "Lk 2:41-52"
+    }
+   ],
+   "primary": "Lk 2:41-52"
+  },
+  {
+   "id": "luminous-1-baptism",
+   "set": "luminous",
+   "order": 1,
+   "titles": {
+    "es-MX": "El Bautismo de Jesús en el Jordán",
+    "es-ES": "El Bautismo de Jesús en el Jordán",
+    "en-US": "The Baptism of Christ in the Jordan",
+    "la": "Baptísma apud Iordánem"
+   },
+   "readings": [
+    {
+     "book": "Matthew",
+     "ref": "Mt 3:13-17"
+    },
+    {
+     "book": "Mark",
+     "ref": "Mk 1:9-11"
+    },
+    {
+     "book": "Luke",
+     "ref": "Lk 3:21-22"
+    },
+    {
+     "book": "John",
+     "ref": "Jn 1:29-34"
+    }
+   ],
+   "primary": "Mt 3:13-17"
+  },
+  {
+   "id": "luminous-2-wedding-at-cana",
+   "set": "luminous",
+   "order": 2,
+   "titles": {
+    "es-MX": "La autorrevelación de Jesús en las bodas de Caná",
+    "es-ES": "La autorrevelación de Jesús en las bodas de Caná",
+    "en-US": "The Wedding Feast at Cana",
+    "la": "Autorevelátio apud Cananénse matrimónium"
+   },
+   "readings": [
+    {
+     "book": "John",
+     "ref": "Jn 2:1-11"
+    }
+   ],
+   "primary": "Jn 2:1-11"
+  },
+  {
+   "id": "luminous-3-proclamation-of-the-kingdom",
+   "set": "luminous",
+   "order": 3,
+   "titles": {
+    "es-MX": "El anuncio del Reino de Dios invitando a la conversión",
+    "es-ES": "El anuncio del Reino de Dios invitando a la conversión",
+    "en-US": "Jesus' Proclamation of the Coming of the Kingdom of God",
+    "la": "Regni Dei proclamátio coniúncta cum invitaménto ad conversiónem"
+   },
+   "readings": [
+    {
+     "book": "Mark",
+     "ref": "Mk 1:14-15"
+    },
+    {
+     "book": "Matthew",
+     "ref": "Mt 4:12-17"
+    },
+    {
+     "book": "Luke",
+     "ref": "Lk 4:14-21"
+    },
+    {
+     "book": "Mark",
+     "ref": "Mk 2:1-12"
+    },
+    {
+     "book": "Luke",
+     "ref": "Lk 7:36-50"
+    }
+   ],
+   "primary": "Mk 1:14-15"
+  },
+  {
+   "id": "luminous-4-transfiguration",
+   "set": "luminous",
+   "order": 4,
+   "titles": {
+    "es-MX": "La Transfiguración",
+    "es-ES": "La Transfiguración",
+    "en-US": "The Transfiguration",
+    "la": "Transfigurátio"
+   },
+   "readings": [
+    {
+     "book": "Matthew",
+     "ref": "Mt 17:1-9"
+    },
+    {
+     "book": "Mark",
+     "ref": "Mk 9:2-10"
+    },
+    {
+     "book": "Luke",
+     "ref": "Lk 9:28-36"
+    },
+    {
+     "book": "2",
+     "ref": "2 Pt 1:16-18"
+    }
+   ],
+   "primary": "Mt 17:1-9"
+  },
+  {
+   "id": "luminous-5-institution-of-the-eucharist",
+   "set": "luminous",
+   "order": 5,
+   "titles": {
+    "es-MX": "La institución de la Eucaristía",
+    "es-ES": "La Institución de la Eucaristía",
+    "en-US": "The Institution of the Eucharist",
+    "la": "Eucharístiæ Institútio"
+   },
+   "readings": [
+    {
+     "book": "Matthew",
+     "ref": "Mt 26:26-29"
+    },
+    {
+     "book": "Mark",
+     "ref": "Mk 14:22-25"
+    },
+    {
+     "book": "Luke",
+     "ref": "Lk 22:14-20"
+    },
+    {
+     "book": "1",
+     "ref": "1 Cor 11:23-26"
+    },
+    {
+     "book": "John",
+     "ref": "Jn 13:1-15"
+    }
+   ],
+   "primary": "Mt 26:26-29"
+  },
+  {
+   "id": "sorrowful-1-agony-in-the-garden",
+   "set": "sorrowful",
+   "order": 1,
+   "titles": {
+    "es-MX": "La oración de Jesús en el Huerto",
+    "es-ES": "La Oración de Jesús en el Huerto",
+    "en-US": "The Agony in the Garden",
+    "la": "Agonía in Hortu"
+   },
+   "readings": [
+    {
+     "book": "Matthew",
+     "ref": "Mt 26:36-46"
+    },
+    {
+     "book": "Mark",
+     "ref": "Mk 14:32-42"
+    },
+    {
+     "book": "Luke",
+     "ref": "Lk 22:39-46"
+    }
+   ],
+   "primary": "Mt 26:36-46"
+  },
+  {
+   "id": "sorrowful-2-scourging-at-the-pillar",
+   "set": "sorrowful",
+   "order": 2,
+   "titles": {
+    "es-MX": "La flagelación del Señor",
+    "es-ES": "La Flagelación del Señor",
+    "en-US": "The Scourging at the Pillar",
+    "la": "Flagellátio"
+   },
+   "readings": [
+    {
+     "book": "Matthew",
+     "ref": "Mt 27:15-26"
+    },
+    {
+     "book": "Mark",
+     "ref": "Mk 15:6-15"
+    },
+    {
+     "book": "John",
+     "ref": "Jn 18:38-19:1"
+    },
+    {
+     "book": "Luke",
+     "ref": "Lk 23:13-25"
+    }
+   ],
+   "primary": "Mt 27:15-26"
+  },
+  {
+   "id": "sorrowful-3-crowning-with-thorns",
+   "set": "sorrowful",
+   "order": 3,
+   "titles": {
+    "es-MX": "Jesús es coronado de espinas",
+    "es-ES": "La Coronación de espinas",
+    "en-US": "The Crowning with Thorns",
+    "la": "Coronátio Spinis"
+   },
+   "readings": [
+    {
+     "book": "Matthew",
+     "ref": "Mt 27:27-31"
+    },
+    {
+     "book": "Mark",
+     "ref": "Mk 15:16-20"
+    },
+    {
+     "book": "John",
+     "ref": "Jn 19:2-5"
+    }
+   ],
+   "primary": "Mt 27:27-31"
+  },
+  {
+   "id": "sorrowful-4-carrying-of-the-cross",
+   "set": "sorrowful",
+   "order": 4,
+   "titles": {
+    "es-MX": "Jesús camina al Calvario con la cruz a cuestas",
+    "es-ES": "Jesús con la Cruz a cuestas camino del Calvario",
+    "en-US": "The Carrying of the Cross",
+    "la": "Baiulátio Crucis"
+   },
+   "readings": [
+    {
+     "book": "Luke",
+     "ref": "Lk 23:26-32"
+    },
+    {
+     "book": "Matthew",
+     "ref": "Mt 27:31-32"
+    },
+    {
+     "book": "Mark",
+     "ref": "Mk 15:20-22"
+    },
+    {
+     "book": "John",
+     "ref": "Jn 19:16-17"
+    }
+   ],
+   "primary": "Lk 23:26-32"
+  },
+  {
+   "id": "sorrowful-5-crucifixion",
+   "set": "sorrowful",
+   "order": 5,
+   "titles": {
+    "es-MX": "La crucifixión y muerte de nuestro Señor",
+    "es-ES": "La Crucifixión y Muerte de Nuestro Señor",
+    "en-US": "The Crucifixion and Death",
+    "la": "Crucifíxio et Mors"
+   },
+   "readings": [
+    {
+     "book": "Luke",
+     "ref": "Lk 23:33-49"
+    },
+    {
+     "book": "Matthew",
+     "ref": "Mt 27:33-54"
+    },
+    {
+     "book": "Mark",
+     "ref": "Mk 15:22-39"
+    },
+    {
+     "book": "John",
+     "ref": "Jn 19:17-30"
+    }
+   ],
+   "primary": "Lk 23:33-49"
+  },
+  {
+   "id": "glorious-1-resurrection",
+   "set": "glorious",
+   "order": 1,
+   "titles": {
+    "es-MX": "La Resurrección del Señor",
+    "es-ES": "La Resurrección del Hijo de Dios",
+    "en-US": "The Resurrection",
+    "la": "Resurréctio"
+   },
+   "readings": [
+    {
+     "book": "Luke",
+     "ref": "Lk 24:1-12"
+    },
+    {
+     "book": "Matthew",
+     "ref": "Mt 28:1-10"
+    },
+    {
+     "book": "Mark",
+     "ref": "Mk 16:1-8"
+    },
+    {
+     "book": "John",
+     "ref": "Jn 20:1-18"
+    }
+   ],
+   "primary": "Lk 24:1-12"
+  },
+  {
+   "id": "glorious-2-ascension",
+   "set": "glorious",
+   "order": 2,
+   "titles": {
+    "es-MX": "La Ascensión del Señor",
+    "es-ES": "La Ascensión del Señor a los Cielos",
+    "en-US": "The Ascension",
+    "la": "Ascénsio"
+   },
+   "readings": [
+    {
+     "book": "Acts",
+     "ref": "Acts 1:6-11"
+    },
+    {
+     "book": "Mark",
+     "ref": "Mk 16:15-20"
+    },
+    {
+     "book": "Luke",
+     "ref": "Lk 24:50-53"
+    }
+   ],
+   "primary": "Acts 1:6-11"
+  },
+  {
+   "id": "glorious-3-descent-of-the-holy-spirit",
+   "set": "glorious",
+   "order": 3,
+   "titles": {
+    "es-MX": "La venida del Espíritu Santo",
+    "es-ES": "La Venida del Espíritu Santo sobre los Apóstoles",
+    "en-US": "The Descent of the Holy Spirit",
+    "la": "Descénsus Spíritus Sancti"
+   },
+   "readings": [
+    {
+     "book": "Acts",
+     "ref": "Acts 2:1-11"
+    },
+    {
+     "book": "John",
+     "ref": "Jn 20:19-23"
+    }
+   ],
+   "primary": "Acts 2:1-11"
+  },
+  {
+   "id": "glorious-4-assumption",
+   "set": "glorious",
+   "order": 4,
+   "titles": {
+    "es-MX": "La Asunción de Nuestra Señora a los Cielos",
+    "es-ES": "La Asunción de Nuestra Señora a los Cielos",
+    "en-US": "The Assumption",
+    "la": "Assúmptio"
+   },
+   "readings": [
+    {
+     "book": "Luke",
+     "ref": "Lk 1:46-55"
+    }
+   ],
+   "primary": null
+  },
+  {
+   "id": "glorious-5-coronation",
+   "set": "glorious",
+   "order": 5,
+   "titles": {
+    "es-MX": "La Coronación de la Santísima Virgen",
+    "es-ES": "La Coronación de la Santísima Virgen como Reina de Cielos y Tierra",
+    "en-US": "The Coronation of Mary",
+    "la": "Coronátio in Cælo"
+   },
+   "readings": [
+    {
+     "book": "Rev",
+     "ref": "Rev 11:19-12:1"
+    }
+   ],
+   "primary": null
+  }
+ ]
+}

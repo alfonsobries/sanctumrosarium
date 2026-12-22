@@ -1,0 +1,608 @@
+{
+ "locale": "en-US",
+ "openingForms": [
+  "standard"
+ ],
+ "litany": [
+  {
+   "call": "Lord have mercy.",
+   "response": "Lord have mercy."
+  },
+  {
+   "call": "Christ have mercy.",
+   "response": "Christ have mercy."
+  },
+  {
+   "call": "Lord have mercy.",
+   "response": "Lord have mercy."
+  },
+  {
+   "call": "Christ hear us.",
+   "response": "Christ hear us."
+  },
+  {
+   "call": "Christ graciously hear us.",
+   "response": "Christ graciously hear us."
+  },
+  {
+   "call": "God, the Father of heaven,",
+   "response": "have mercy on us."
+  },
+  {
+   "call": "God the Son, Redeemer of the world,",
+   "response": "have mercy on us."
+  },
+  {
+   "call": "God the Holy Spirit,",
+   "response": "have mercy on us."
+  },
+  {
+   "call": "Holy Trinity, one God,",
+   "response": "have mercy on us."
+  },
+  {
+   "call": "Holy Mary",
+   "response": "pray for us."
+  },
+  {
+   "call": "Holy Mother of God",
+   "response": "pray for us."
+  },
+  {
+   "call": "Holy Virgin of virgins",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother of Christ",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother of the Church",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother of Mercy",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother of divine grace",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother of Hope",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother most pure",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother most chaste",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother inviolate",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother undefiled",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother most amiable",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother most admirable",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother of good counsel",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother of our Creator",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mother of our Saviour",
+   "response": "pray for us."
+  },
+  {
+   "call": "Virgin most prudent",
+   "response": "pray for us."
+  },
+  {
+   "call": "Virgin most venerable",
+   "response": "pray for us."
+  },
+  {
+   "call": "Virgin most renowned",
+   "response": "pray for us."
+  },
+  {
+   "call": "Virgin most powerful",
+   "response": "pray for us."
+  },
+  {
+   "call": "Virgin most merciful",
+   "response": "pray for us."
+  },
+  {
+   "call": "Virgin most faithful",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mirror of justice",
+   "response": "pray for us."
+  },
+  {
+   "call": "Seat of wisdom",
+   "response": "pray for us."
+  },
+  {
+   "call": "Cause of our joy",
+   "response": "pray for us."
+  },
+  {
+   "call": "Spiritual vessel",
+   "response": "pray for us."
+  },
+  {
+   "call": "Vessel of honour",
+   "response": "pray for us."
+  },
+  {
+   "call": "Singular vessel of devotion",
+   "response": "pray for us."
+  },
+  {
+   "call": "Mystical rose",
+   "response": "pray for us."
+  },
+  {
+   "call": "Tower of David",
+   "response": "pray for us."
+  },
+  {
+   "call": "Tower of ivory",
+   "response": "pray for us."
+  },
+  {
+   "call": "House of gold",
+   "response": "pray for us."
+  },
+  {
+   "call": "Ark of the covenant",
+   "response": "pray for us."
+  },
+  {
+   "call": "Gate of heaven",
+   "response": "pray for us."
+  },
+  {
+   "call": "Morning star",
+   "response": "pray for us."
+  },
+  {
+   "call": "Health of the sick",
+   "response": "pray for us."
+  },
+  {
+   "call": "Refuge of sinners",
+   "response": "pray for us."
+  },
+  {
+   "call": "Solace of Migrants",
+   "response": "pray for us."
+  },
+  {
+   "call": "Comfort of the afflicted",
+   "response": "pray for us."
+  },
+  {
+   "call": "Help of Christians",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen of Angels",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen of Patriarchs",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen of Prophets",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen of Apostles",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen of Martyrs",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen of Confessors",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen of Virgins",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen of all Saints",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen conceived without original sin",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen assumed into heaven",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen of the most holy Rosary",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen of families",
+   "response": "pray for us."
+  },
+  {
+   "call": "Queen of peace",
+   "response": "pray for us."
+  },
+  {
+   "call": "Lamb of God, who takes away the sins of the world,",
+   "response": "spare us, O Lord."
+  },
+  {
+   "call": "Lamb of God, who takes away the sins of the world,",
+   "response": "graciously hear us, O Lord."
+  },
+  {
+   "call": "Lamb of God, who takes away the sins of the world,",
+   "response": "have mercy on us."
+  }
+ ],
+ "prayers": [
+  {
+   "id": "sign-of-the-cross",
+   "category": "liturgy",
+   "title": "The Sign of the Cross",
+   "lines": [
+    "In the name of the Father",
+    "and of the Son",
+    "and of the Holy Spirit. Amen."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "Compendium of the Catechism of the Catholic Church (2005), Appendix A: Common Prayers",
+    "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+   }
+  },
+  {
+   "id": "o-god-come-to-my-aid",
+   "category": "liturgy",
+   "title": "O God, come to my aid",
+   "lines": [
+    "O God come to my aid;",
+    "O Lord, make haste to help me."
+   ],
+   "responseFrom": 1,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "The Holy Rosary - How to pray the Rosary?",
+    "url": "https://www.vatican.va/special/rosary/documents/misteri_en.html"
+   }
+  },
+  {
+   "id": "apostles-creed",
+   "category": "magisterium",
+   "title": "The Apostles' Creed",
+   "lines": [
+    "I believe in God,",
+    "the Father almighty,",
+    "Creator of heaven and earth,",
+    "and in Jesus Christ, his only Son, our Lord,",
+    "who was conceived by the Holy Spirit,",
+    "born of the Virgin Mary,",
+    "suffered under Pontius Pilate,",
+    "was crucified, died and was buried;",
+    "he descended into hell;",
+    "on the third day he rose again from the dead;",
+    "he ascended into heaven,",
+    "and is seated at the right hand of God the Father almighty;",
+    "from there he will come to judge the living and the dead.",
+    "I believe in the Holy Spirit,",
+    "the holy catholic Church,",
+    "the communion of saints,",
+    "the forgiveness of sins,",
+    "the resurrection of the body,",
+    "and life everlasting.",
+    "Amen."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "United States Conference of Catholic Bishops",
+    "title": "Apostles' Creed",
+    "url": "https://www.usccb.org/prayers/apostles-creed"
+   }
+  },
+  {
+   "id": "our-father",
+   "category": "liturgy",
+   "title": "Our Father",
+   "lines": [
+    "Our Father, who art in heaven,",
+    "hallowed be thy name;",
+    "thy kingdom come,",
+    "thy will be done",
+    "on earth as it is in heaven.",
+    "Give us this day our daily bread,",
+    "and forgive us our trespasses,",
+    "as we forgive those who trespass against us;",
+    "and lead us not into temptation,",
+    "but deliver us from evil.",
+    "Amen."
+   ],
+   "responseFrom": 5,
+   "source": {
+    "publisher": "United States Conference of Catholic Bishops",
+    "title": "Our Father",
+    "url": "https://www.usccb.org/prayers/our-father"
+   }
+  },
+  {
+   "id": "hail-mary",
+   "category": "pious-tradition",
+   "title": "Hail Mary",
+   "lines": [
+    "Hail, Mary, full of grace,",
+    "the Lord is with thee.",
+    "Blessed art thou among women",
+    "and blessed is the fruit of thy womb, Jesus.",
+    "Holy Mary, Mother of God,",
+    "pray for us sinners,",
+    "now and at the hour of our death.",
+    "Amen."
+   ],
+   "responseFrom": 4,
+   "source": {
+    "publisher": "United States Conference of Catholic Bishops",
+    "title": "Hail Mary",
+    "url": "https://www.usccb.org/prayers/hail-mary"
+   }
+  },
+  {
+   "id": "glory-be",
+   "category": "liturgy",
+   "title": "Glory Be",
+   "lines": [
+    "Glory be to the Father",
+    "and to the Son",
+    "and to the Holy Spirit,",
+    "as it was in the beginning",
+    "is now, and ever shall be",
+    "world without end.",
+    "Amen."
+   ],
+   "responseFrom": 3,
+   "source": {
+    "publisher": "United States Conference of Catholic Bishops",
+    "title": "Glory Be (Doxology)",
+    "url": "https://www.usccb.org/prayers/glory-be-doxology"
+   }
+  },
+  {
+   "id": "fatima-prayer",
+   "category": "pious-tradition",
+   "title": "Fatima Prayer",
+   "lines": [
+    "O my Jesus, forgive us our sins,",
+    "save us from the fires of hell;",
+    "lead all souls to Heaven,",
+    "especially those who have most need of your mercy."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "United States Conference of Catholic Bishops",
+    "title": "How to Pray the Rosary",
+    "url": "https://www.usccb.org/how-to-pray-the-rosary"
+   }
+  },
+  {
+   "id": "hail-holy-queen",
+   "category": "liturgy",
+   "title": "Hail, Holy Queen",
+   "lines": [
+    "Hail, Holy Queen, Mother of Mercy,",
+    "our life, our sweetness and our hope.",
+    "To thee do we cry,",
+    "poor banished children of Eve.",
+    "To thee do we send up our sighs,",
+    "mourning and weeping in this valley of tears.",
+    "Turn then, most gracious advocate,",
+    "thine eyes of mercy toward us,",
+    "and after this our exile",
+    "show unto us the blessed fruit of thy womb, Jesus.",
+    "O clement, O loving,",
+    "O sweet Virgin Mary."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "United States Conference of Catholic Bishops",
+    "title": "Hail, Holy Queen (Salve Regina)",
+    "url": "https://www.usccb.org/prayers/hail-holy-queen-salve-regina"
+   }
+  },
+  {
+   "id": "pray-for-us-holy-mother-of-god",
+   "category": "liturgy",
+   "title": "Pray for us",
+   "lines": [
+    "V. Pray for us, O holy Mother of God.",
+    "R. That we may be made worthy of the promises of Christ."
+   ],
+   "responseFrom": 1,
+   "source": {
+    "publisher": "United States Conference of Catholic Bishops",
+    "title": "How to Pray the Rosary",
+    "url": "https://www.usccb.org/how-to-pray-the-rosary"
+   }
+  },
+  {
+   "id": "rosary-closing-prayer",
+   "category": "liturgy",
+   "title": "Prayer concluding the Rosary",
+   "lines": [
+    "Let us pray:",
+    "O God, whose Only Begotten Son,",
+    "by his life, Death, and Resurrection,",
+    "has purchased for us the rewards of eternal life,",
+    "grant, we beseech thee,",
+    "that while meditating on these mysteries",
+    "of the most holy Rosary of the Blessed Virgin Mary,",
+    "we may imitate what they contain",
+    "and obtain what they promise,",
+    "through the same Christ our Lord.",
+    "Amen."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "United States Conference of Catholic Bishops",
+    "title": "How to Pray the Rosary",
+    "url": "https://www.usccb.org/how-to-pray-the-rosary"
+   }
+  },
+  {
+   "id": "grant-us-your-servants",
+   "category": "liturgy",
+   "title": "Grant, we beseech thee",
+   "lines": [
+    "Let us pray.",
+    "Grant, we beseech thee,",
+    "O Lord God,",
+    "that we, your servants,",
+    "may enjoy perpetual health of mind and body;",
+    "and by the glorious intercession of the Blessed Mary, ever Virgin,",
+    "may be delivered from present sorrow,",
+    "and obtain eternal joy.",
+    "Through Christ our Lord.",
+    "Amen."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "The Holy Rosary - The Litany of Loreto",
+    "url": "https://www.vatican.va/special/rosary/documents/litanie-lauretane_en.html"
+   }
+  },
+  {
+   "id": "litany-of-loreto",
+   "category": "pious-tradition",
+   "title": "Litany of Loreto",
+   "lines": [
+    "Lord have mercy. Lord have mercy.",
+    "Christ have mercy. Christ have mercy.",
+    "Lord have mercy. Lord have mercy.",
+    "Christ hear us. Christ hear us.",
+    "Christ graciously hear us. Christ graciously hear us.",
+    "God, the Father of heaven, have mercy on us.",
+    "God the Son, Redeemer of the world, have mercy on us.",
+    "God the Holy Spirit, have mercy on us.",
+    "Holy Trinity, one God, have mercy on us.",
+    "Holy Mary pray for us.",
+    "Holy Mother of God pray for us.",
+    "Holy Virgin of virgins pray for us.",
+    "Mother of Christ pray for us.",
+    "Mother of the Church pray for us.",
+    "Mother of Mercy pray for us.",
+    "Mother of divine grace pray for us.",
+    "Mother of Hope pray for us.",
+    "Mother most pure pray for us.",
+    "Mother most chaste pray for us.",
+    "Mother inviolate pray for us.",
+    "Mother undefiled pray for us.",
+    "Mother most amiable pray for us.",
+    "Mother most admirable pray for us.",
+    "Mother of good counsel pray for us.",
+    "Mother of our Creator pray for us.",
+    "Mother of our Saviour pray for us.",
+    "Virgin most prudent pray for us.",
+    "Virgin most venerable pray for us.",
+    "Virgin most renowned pray for us.",
+    "Virgin most powerful pray for us.",
+    "Virgin most merciful pray for us.",
+    "Virgin most faithful pray for us.",
+    "Mirror of justice pray for us.",
+    "Seat of wisdom pray for us.",
+    "Cause of our joy pray for us.",
+    "Spiritual vessel pray for us.",
+    "Vessel of honour pray for us.",
+    "Singular vessel of devotion pray for us.",
+    "Mystical rose pray for us.",
+    "Tower of David pray for us.",
+    "Tower of ivory pray for us.",
+    "House of gold pray for us.",
+    "Ark of the covenant pray for us.",
+    "Gate of heaven pray for us.",
+    "Morning star pray for us.",
+    "Health of the sick pray for us.",
+    "Refuge of sinners pray for us.",
+    "Solace of Migrants pray for us.",
+    "Comfort of the afflicted pray for us.",
+    "Help of Christians pray for us.",
+    "Queen of Angels pray for us.",
+    "Queen of Patriarchs pray for us.",
+    "Queen of Prophets pray for us.",
+    "Queen of Apostles pray for us.",
+    "Queen of Martyrs pray for us.",
+    "Queen of Confessors pray for us.",
+    "Queen of Virgins pray for us.",
+    "Queen of all Saints pray for us.",
+    "Queen conceived without original sin pray for us.",
+    "Queen assumed into heaven pray for us.",
+    "Queen of the most holy Rosary pray for us.",
+    "Queen of families pray for us.",
+    "Queen of peace pray for us.",
+    "Lamb of God, who takes away the sins of the world, spare us, O Lord.",
+    "Lamb of God, who takes away the sins of the world, graciously hear us, O Lord.",
+    "Lamb of God, who takes away the sins of the world, have mercy on us."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "The Holy Rosary - The Litany of Loreto",
+    "url": "https://www.vatican.va/special/rosary/documents/litanie-lauretane_en.html"
+   }
+  },
+  {
+   "id": "act-of-contrition",
+   "category": "pious-tradition",
+   "title": "Act of Contrition",
+   "lines": [
+    "O my God,",
+    "I am heartily sorry for having offended you,",
+    "and I detest all my sins because of your just punishments,",
+    "but most of all because they offend you, my God,",
+    "who are all good and deserving of all my love.",
+    "I firmly resolve, with the help of your grace,",
+    "to sin no more",
+    "and to avoid the near occasions of sin.",
+    "Amen."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "United States Conference of Catholic Bishops",
+    "title": "Act of Contrition",
+    "url": "https://www.usccb.org/prayers/act-contrition"
+   }
+  }
+ ]
+}

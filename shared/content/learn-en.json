@@ -1,0 +1,334 @@
+{
+ "language": "en",
+ "howToPray": {
+  "id": "how-to-pray",
+  "title": "How to pray the Rosary",
+  "source": {
+   "title": "John Paul II, Rosarium Virginis Mariae (2002)",
+   "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  "pages": [
+   {
+    "title": "What it is",
+    "body": "The Rosary is a Marian prayer centered on Christ (RVM 1). While simple prayers are repeated, you contemplate a mystery from the life of Jesus and Mary.",
+    "quote": {
+     "text": "To recite the Rosary is nothing other than to contemplate with Mary the face of Christ.",
+     "cite": "RVM 3"
+    },
+    "figure": "cross"
+   },
+   {
+    "title": "How it begins",
+    "body": "The most widespread way begins at the crucifix with the Sign of the Cross and the Creed; then an Our Father on the first large bead, three Hail Marys on the three small ones, and a Glory Be. There are other legitimate ways to begin (RVM 37).",
+    "quote": {
+     "text": "The first thing to note is the way the beads converge upon the Crucifix, which both opens and closes the unfolding sequence of prayer.",
+     "cite": "RVM 36"
+    },
+    "figure": "opening"
+   },
+   {
+    "title": "Each decade",
+    "body": "A mystery is announced and you keep a moment of silence. Then an Our Father on the large bead, ten Hail Marys, one per bead, and a Glory Be. Five times.",
+    "quote": {
+     "text": "After the announcement of the mystery and the proclamation of the word, it is fitting to pause and focus one's attention for a suitable period of time on the mystery concerned, before moving into vocal prayer.",
+     "cite": "RVM 31"
+    },
+    "figure": "decade"
+   },
+   {
+    "title": "The mysteries",
+    "body": "There are twenty mysteries in four sets: joyful, luminous, sorrowful and glorious. RVM 38 suggests a set for each day of the week, leaving you free to choose another. The app suggests today's.",
+    "quote": {
+     "text": "This weekly distribution has the effect of giving the different days of the week a certain spiritual \"colour\" [...].",
+     "cite": "RVM 38"
+    },
+    "figure": "sets"
+   },
+   {
+    "title": "Take your time",
+    "body": "What matters is not finishing quickly. Go slowly, picture the scene and let the words keep you company. If you lose your place, the beads on screen show where you are.",
+    "quote": {
+     "text": "By its nature the recitation of the Rosary calls for a quiet rhythm and a lingering pace.",
+     "cite": "Paul VI, Marialis Cultus 47, quoted in RVM 12"
+    }
+   }
+  ]
+ },
+ "promises": {
+  "intro": "The fifteen promises are a list of spiritual blessings that, according to tradition, the Virgin Mary offered to those who pray the Rosary devoutly. They were spread in the fifteenth century by Blessed Alan de la Roche, a Dominican who said he learned of them through a private revelation about Saint Dominic, and Rosary confraternities have promoted them ever since. The Church has not recognized them as authentic revelation: they are a pious tradition that does not belong to the deposit of faith, and every Catholic is free to accept them or not. They can be read as an encouragement to pray with faith and to meditate on the mysteries of Christ. No devotion by itself secures salvation, which is God's gift and asks for conversion and each person's free response.",
+  "promises": [
+   {
+    "n": 1,
+    "text": "Those who faithfully serve me by the recitation of the Rosary shall receive signal graces.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 2,
+    "text": "I promise my special protection and the greatest graces to all those who shall recite the Rosary.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 3,
+    "text": "The Rosary shall be a powerful armor against hell. It will destroy vice, decrease sin, and defeat heresies.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 4,
+    "text": "The recitation of the Rosary will cause virtue and good works to flourish. It will obtain for souls the abundant mercy of God. It will withdraw the hearts of men from the love of the world and its vanities, and will lift them to the desire of eternal things. Oh, that souls would sanctify themselves by this means.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 5,
+    "text": "The soul which recommends itself to me by the recitation of the Rosary shall not perish.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 6,
+    "text": "Those who recite my Rosary devoutly, applying themselves to the consideration of its sacred mysteries, shall never be conquered by misfortune. In his justice, God will not chastise them; nor shall they perish by an unprovided death, i.e., be unprepared for heaven. Sinners shall convert. The just shall persevere in grace and become worthy of eternal life.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 7,
+    "text": "Those who have a true devotion to the Rosary shall not die without the sacraments of the Church.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 8,
+    "text": "Those who faithfully recite the Rosary shall have, during their life and at their death, the light of God and the plenitude of his graces. At the moment of death, they shall participate in the merits of the saints in paradise.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 9,
+    "text": "I shall deliver from purgatory those who have been devoted to the Rosary.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 10,
+    "text": "The faithful children of the Rosary shall merit a high degree of glory in heaven.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 11,
+    "text": "By the recitation of the Rosary you shall obtain all that you ask of me.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 12,
+    "text": "Those who propagate the holy Rosary shall be aided by me in their necessities.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 13,
+    "text": "I have obtained from my Divine Son that all the advocates of the Rosary shall have for intercessors the entire celestial court during their life and at the hour of their death.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 14,
+    "text": "All who recite the Rosary are my beloved children and the brothers and sisters of my only Son, Jesus Christ.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   },
+   {
+    "n": 15,
+    "text": "Devotion for my Rosary is a great sign of predestination.",
+    "source": {
+     "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+     "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+     "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+     "accessed": "2026-10-07",
+     "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+    }
+   }
+  ],
+  "understanding": [
+   {
+    "topic": "private-revelation",
+    "text": "Private revelations, even those recognized by the Church, do not belong to the deposit of faith. Their role is to help people live Christ's Revelation, not to complete it.",
+    "source": [
+     {
+      "publisher": "Santa Sede (vatican.va), Libreria Editrice Vaticana",
+      "title": "Catecismo de la Iglesia Católica, n. 67",
+      "url": "https://www.vatican.va/archive/catechism_sp/p1s1c2a1_sp.html",
+      "accessed": "2026-10-07"
+     },
+     {
+      "publisher": "Holy See (vatican.va), Libreria Editrice Vaticana",
+      "title": "Catechism of the Catholic Church, n. 67",
+      "url": "https://www.vatican.va/archive/ENG0015/__PH.HTM",
+      "accessed": "2026-10-07"
+     }
+    ]
+   },
+   {
+    "topic": "freedom",
+    "text": "The promises fall within private revelation: each person is free to accept them or not.",
+    "source": {
+     "publisher": "The Catholic Weekly (Archdiocese of Sydney), Fr John Flader",
+     "title": "Q&A with Fr Flader: The power of Mary's Rosary (19 Feb 2021)",
+     "url": "https://catholicweekly.com.au/qa-with-fr-flader-the-power-of-marys-rosary/",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "topic": "not-necessary-for-salvation",
+    "text": "No private revelation is necessary for salvation or replaces the Catholic faith, the sacraments and communion with the Church.",
+    "source": {
+     "publisher": "EWTN",
+     "title": "Discernment of Private Revelations & Apparitions",
+     "url": "https://www.ewtn.com/catholicism/answers/discernment-of-private-revelation-apparition-21328",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "topic": "presumption",
+    "text": "No practice secures salvation automatically. Expecting glory without conversion is presumption, a sin against hope. The promises about death, purgatory or predestination are read in that light.",
+    "source": [
+     {
+      "publisher": "Santa Sede (vatican.va), Libreria Editrice Vaticana",
+      "title": "Catecismo de la Iglesia Católica, n. 2092",
+      "url": "https://www.vatican.va/archive/catechism_sp/p3s2c1a1_sp.html",
+      "accessed": "2026-10-07"
+     },
+     {
+      "publisher": "Holy See (vatican.va), Libreria Editrice Vaticana",
+      "title": "Catechism of the Catholic Church, n. 2092",
+      "url": "https://www.vatican.va/archive/ENG0015/__P7C.HTM",
+      "accessed": "2026-10-07"
+     }
+    ]
+   },
+   {
+    "topic": "free-response",
+    "text": "Grace asks for a free response from the one who prays.",
+    "source": {
+     "publisher": "The Catholic Weekly (Archdiocese of Sydney), Fr John Flader",
+     "title": "Q&A with Fr Flader: The power of Mary's Rosary (19 Feb 2021)",
+     "url": "https://catholicweekly.com.au/qa-with-fr-flader-the-power-of-marys-rosary/",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "topic": "conditions-in-the-text",
+    "text": "The text itself sets conditions: praying \"devoutly\", \"applying themselves to the consideration of its sacred mysteries\", having \"a true devotion\". The promises speak of someone who prays and meditates, not of the mere repetition of prayers.",
+    "source": [
+     {
+      "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+      "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+      "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+      "accessed": "2026-10-07",
+      "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+     },
+     {
+      "publisher": "ACI Prensa (EWTN News)",
+      "title": "Promesas de Nuestra Señora del Rosario",
+      "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+      "accessed": "2026-10-07"
+     }
+    ]
+   },
+   {
+    "topic": "imprimatur",
+    "text": "A Nihil Obstat and imprimatur or Imprimi Potest on a text of the promises mean it contains nothing contrary to the faith; they are not a judgment on the authenticity of the revelation.",
+    "source": {
+     "publisher": "Jimmy Akin (Senior Apologist, Catholic Answers), personal blog",
+     "title": "Are the 15 Promises of the Rosary Reliable? (13 Oct 2010)",
+     "url": "https://jimmyakin.com/2010/10/are-the-15-promises-of-the-rosary-reliable.html",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "topic": "purpose",
+    "text": "The Dominicans present them as an encouragement to meditate on the mysteries of Christ while praying the Rosary.",
+    "source": {
+     "publisher": "Dominican Friars, Province of St. Joseph (USA)",
+     "title": "The 15 Promises of the Rosary",
+     "url": "https://dominicanfriars.org/the-15-promises-of-the-rosary",
+     "accessed": "2026-10-07"
+    }
+   }
+  ]
+ }
+}
