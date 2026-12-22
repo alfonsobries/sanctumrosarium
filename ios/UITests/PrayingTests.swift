@@ -83,4 +83,27 @@ final class PrayingTests: XCTestCase {
     XCTAssertFalse(app.staticTexts["Avemaría · 4 de 10"].firstMatch.isHittable)
     XCTAssert(app.buttons["Pausa"].waitForExistence(timeout: 5))
   }
+
+  func testDeletingFromTheJournalAsksFirst() {
+    let app = open("-demo", "journal", "-now", "2026-12-22T18:00:00Z")
+    app.buttons.matching(NSPredicate(format: "label CONTAINS '21 de diciembre'")).firstMatch.tap()
+    let entry = app.staticTexts["Rosario completo"].firstMatch
+    XCTAssert(entry.waitForExistence(timeout: 5))
+    app.swipeUp()
+    app.buttons["Borrar"].firstMatch.tap()
+    app.buttons.matching(identifier: "Borrar").allElementsBoundByIndex.last?.tap()
+    XCTAssert(app.staticTexts["¿Borrar este registro?"].waitForExistence(timeout: 5))
+    app.buttons.matching(identifier: "Borrar").allElementsBoundByIndex.last?.tap()
+    XCTAssert(app.staticTexts["Ese día no hay nada anotado."].waitForExistence(timeout: 5))
+  }
+
+  func testAuxiliumIsReadAloudAndPauses() {
+    let app = open("-demo", "auxilium", "-auxilium", "true")
+    let listen = app.buttons["Escuchar"]
+    XCTAssert(listen.waitForExistence(timeout: 5))
+    listen.tap()
+    XCTAssert(app.buttons["Pausar"].waitForExistence(timeout: 10))
+    app.buttons["Pausar"].tap()
+    XCTAssert(listen.waitForExistence(timeout: 5))
+  }
 }
