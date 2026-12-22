@@ -4,7 +4,10 @@ import SwiftUI
 struct AuxiliumView: View {
   @Environment(AppModel.self) private var app
   @Environment(\.theme) private var theme
-  @State private var isReading = false
+  @Environment(\.accessibilityReduceMotion) private var reducesMotion
+  @State private var reading: UUID?
+
+  private var isReading: Bool { reading != nil && app.player.queue == reading }
 
   private var day: LocalDate { app.today }
   private var dayName: String { day.noon.formatted(.dateTime.weekday(.wide)) }
@@ -39,7 +42,7 @@ struct AuxiliumView: View {
       }
       .onChange(of: app.player.index) {
         if isReading {
-          withAnimation(.smooth) { proxy.scrollTo(app.player.index, anchor: .top) }
+          withAnimation(reducesMotion ? nil : .smooth) { proxy.scrollTo(app.player.index, anchor: .top) }
         }
       }
     }
@@ -92,10 +95,9 @@ struct AuxiliumView: View {
             gapAfter: Double(part.gapAfterMs) / 1000)
         })
     }
-    isReading = true
     app.player.onStep = nil
-    app.player.onEnd = { isReading = false }
-    app.player.start(
+    app.player.onEnd = { [player = app.player] in player.stop() }
+    reading = app.player.start(
       steps, at: index, rate: settings.rate,
       nowPlaying: RosaryNowPlaying(
         album: String(localized: .auxiliumToday), artist: String(localized: .auxiliumTitle), artworkURL: nil))

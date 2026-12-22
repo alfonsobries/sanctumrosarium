@@ -66,6 +66,16 @@ final class WatchSettings {
     openingForm = stored["openingForm"] as? String ?? "standard"
     haptics = UserDefaults.standard.object(forKey: Self.hapticsKey) as? Bool ?? true
     showsText = UserDefaults.standard.object(forKey: Self.showsTextKey) as? Bool ?? false
+    shareWithComplication()
+  }
+
+  /** The complication reads its own copy, which an earlier version of the app never wrote. */
+  private func shareWithComplication() {
+    let shared = UserDefaults(suiteName: "group.app.sanctamaria")
+    if shared?.object(forKey: "luminous") as? Bool != luminous {
+      shared?.set(luminous, forKey: "luminous")
+      WidgetCenter.shared.reloadAllTimelines()
+    }
   }
 
   /** Applies what the phone sent; unknown or mistyped keys keep their current value. */
@@ -73,10 +83,9 @@ final class WatchSettings {
     if let value = context["prayerLocale"] as? String, ContentStore.locales.contains(value) {
       prayerLocale = value
     }
-    if let value = context["luminous"] as? Bool, value != luminous {
+    if let value = context["luminous"] as? Bool {
       luminous = value
-      UserDefaults(suiteName: "group.app.sanctamaria")?.set(value, forKey: "luminous")
-      WidgetCenter.shared.reloadAllTimelines()
+      shareWithComplication()
     }
     if let value = context["fatimaPrayer"] as? Bool {
       fatimaPrayer = value

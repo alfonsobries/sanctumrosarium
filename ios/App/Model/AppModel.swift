@@ -19,6 +19,7 @@ final class AppModel {
       guard settings != oldValue else {
         return
       }
+      isStateUnread = false
       persist { try store.save(settings) }
       prayer?.settingsChanged(from: oldValue)
       reminders.sync(settings)
@@ -33,6 +34,10 @@ final class AppModel {
   var showsAuxilium = false
 
   private(set) var prayer: PrayerModel?
+  private(set) var today: LocalDate
+  /// What was chosen before is on disk but could not be read yet. Until it is, nothing that
+  /// follows from the settings may change: not the reminders, the watch nor the widgets.
+  @ObservationIgnored private var isStateUnread = false
   /// Changes each time the journal does, so the screens that read it read again.
   private(set) var journalRevision = 0 {
     didSet { syncWatch() }
@@ -56,6 +61,8 @@ final class AppModel {
     self.store = store
     openJournal = journal
     self.clock = clock
+    today = LocalDate(clock())
+    var isUnread = false
     var known: Settings
     do {
       known = try store.settings()
@@ -65,6 +72,7 @@ final class AppModel {
       // choose something, so the next launch reads the old file again.
       known = Settings()
       known.onboarded = true
+      isUnread = true
     }
     settings = known
     var saved: SavedSession?
@@ -72,15 +80,56 @@ final class AppModel {
       saved = try store.session()
     } catch {
       Self.log.error("The Rosary in progress could not be read: \(error)")
+      isUnread = true
     }
+    isStateUnread = isUnread
     reopenJournal()
+    take(saved)
+    syncReminders()
+  }
+
+  private func take(_ saved: SavedSession?) {
     if let saved, clock().timeIntervalSince(saved.plan.startedAt) < 12 * 60 * 60 {
       prayer = PrayerModel(saved, app: self)
     }
-    reminders.sync(settings)
   }
 
-  var today: LocalDate { LocalDate(clock()) }
+  /// Back in front of the person: another day may have begun, and what the system kept
+  /// locked can be read by now.
+  func becomeActive() {
+    refreshDay()
+    reopenJournal()
+    if isStateUnread {
+      do {
+        let known = try store.settings()
+        let saved = try store.session()
+        isStateUnread = false
+        settings = known
+        if prayer == nil {
+          take(saved)
+        }
+        syncWatch()
+        syncWidgets()
+      } catch {
+        Self.log.error("What was chosen before still cannot be read: \(error)")
+      }
+    }
+    syncReminders()
+  }
+
+  func refreshDay() {
+    let day = LocalDate(clock())
+    if day != today {
+      today = day
+      syncWatch()
+    }
+  }
+
+  private func syncReminders() {
+    if !isStateUnread {
+      reminders.sync(settings)
+    }
+  }
 
   var todaySet: MysterySet { .of(today, luminous: settings.luminous) }
 
@@ -115,6 +164,7 @@ final class AppModel {
       set: set, scope: scope, settings: settings, book: book(settings.prayerLocale),
       mysteries: content.mysteries(of: set), readingCounts: counts, now: clock())
     prayer?.leave()
+    player.stop()
     prayer = PrayerModel(SavedSession(plan: plan), app: self)
     save(prayer?.session)
     isPraying = true
@@ -133,6 +183,7 @@ final class AppModel {
 
   /// One decade: the next one of today's, so praying them apart completes the Rosary.
   func beginDecade() async {
+    refreshDay()
     let prayed = await entries(from: today, to: today).reduce(0) { $0 + $1.decades }
     await begin(todaySet, scope: .decade(prayed % 5 + 1))
   }
@@ -232,6 +283,7 @@ final class AppModel {
       guard let scope else {
         return await beginDecade()
       }
+      refreshDay()
       await begin(todaySet, scope: scope)
     }
     SystemRequests.resume = { [weak self] in
@@ -250,6 +302,9 @@ final class AppModel {
   }
 
   private func syncWidgets() {
+    guard !isStateUnread else {
+      return
+    }
     let state = WidgetState(luminous: settings.luminous, skin: settings.skin, prayerLocale: settings.prayerLocale)
     if state.save() {
       WidgetCenter.shared.reloadAllTimelines()
@@ -269,7 +324,7 @@ final class AppModel {
   /// Everything the watch needs to pray by itself. Readings turn as they are prayed, so it
   /// follows the journal as well as the settings.
   private func syncWatch() {
-    guard let watch else {
+    guard let watch, !isStateUnread else {
       return
     }
     watchSync?.cancel()
@@ -310,6 +365,12 @@ final class AppModel {
           if let entry {
             try await journal.save(fromWatch: entry)
             received = true
+            if !isPraying, let prayer, prayer.plan.id == entry.id {
+              if !prayer.catchUp(with: entry) {
+                self.prayer = nil
+              }
+              save(self.prayer?.session)
+            }
           }
           watch.acknowledge(id)
         } catch {
@@ -329,7 +390,10 @@ final class AppModel {
       return
     }
     switch url.host() ?? url.path() {
-    case "auxilium": showsAuxilium = true
+    case "auxilium":
+      showsLesson = false
+      tab = .pray
+      showsAuxilium = true
     case "pray":
       if prayer != nil {
         isPraying = true

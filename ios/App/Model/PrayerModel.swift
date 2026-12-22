@@ -16,6 +16,7 @@ final class PrayerModel {
   @ObservationIgnored private var savedDecades = -1
   @ObservationIgnored private var countingSince: Date?
   @ObservationIgnored private var isOnScreen = false
+  @ObservationIgnored private var audioQueue: UUID?
 
   init(_ session: SavedSession, app: AppModel) {
     self.app = app
@@ -33,7 +34,10 @@ final class PrayerModel {
   var isLast: Bool { position == steps.count - 1 }
   var decades: Int { steps.decadesCompleted(at: isFinished ? steps.count : position) }
 
-  var isListening: Bool { app.settings.mode == .listen && app.player.availability != .unavailable }
+  /// The voice loaded is this Rosary's, not that of another devotion.
+  private var hasAudio: Bool { audioQueue != nil && app.player.queue == audioQueue }
+
+  var isListening: Bool { app.settings.mode == .listen && hasAudio }
 
   /// Leaving now loses nothing worth asking about.
   var hasBarelyBegun: Bool { decades == 0 && position < 3 }
@@ -49,7 +53,7 @@ final class PrayerModel {
       return
     }
     move(to: target)
-    if app.settings.mode == .listen, app.player.availability == .ready {
+    if app.settings.mode == .listen, hasAudio {
       app.player.skip(to: target)
     }
   }
@@ -97,12 +101,26 @@ final class PrayerModel {
     app.save(nil as SavedSession?)
   }
 
+  /// Prayed further on the watch: this one goes on from there. False when it was completed.
+  func catchUp(with entry: JournalEntry) -> Bool {
+    guard entry.decades > decades else {
+      return true
+    }
+    let reached = steps.indices.first { steps.decadesCompleted(at: $0) >= entry.decades }
+    guard entry.completedAt == nil, let reached else {
+      return false
+    }
+    session.position = reached
+    session.activeSeconds = max(session.activeSeconds, Double(entry.durationSeconds))
+    return true
+  }
+
   // MARK: - On screen
 
   func appear() {
     isOnScreen = true
     countingSince = countingSince ?? app.clock()
-    if app.settings.mode == .listen, app.player.availability == .unavailable, !isFinished {
+    if app.settings.mode == .listen, !hasAudio, !isFinished {
       startAudio()
     }
     showActivity()
@@ -138,9 +156,13 @@ final class PrayerModel {
   }
 
   func leave() {
-    count()
-    countingSince = nil
-    recordProgress(force: true)
+    // Left over from an earlier launch and never opened in this one, there is nothing new to
+    // write, and the journal may know more: the watch went on, or the entry was deleted.
+    if countingSince != nil {
+      count()
+      countingSince = nil
+      recordProgress(force: true)
+    }
     app.player.stop()
     app.activity.end()
   }
@@ -221,7 +243,7 @@ final class PrayerModel {
       move(to: index)
     }
     app.player.onEnd = { [weak self] in self?.finish() }
-    app.player.start(
+    audioQueue = app.player.start(
       entries, at: position, rate: app.settings.rate,
       nowPlaying: RosaryNowPlaying(album: Copy.set(plan.set), artist: "Sanctum Rosarium", artworkURL: nil))
   }

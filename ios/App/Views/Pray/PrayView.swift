@@ -5,6 +5,7 @@ struct PrayView: View {
   @Environment(AppModel.self) private var app
   @Environment(\.theme) private var theme
   let prayer: PrayerModel
+  @Environment(\.accessibilityReduceMotion) private var reducesMotion
   @State private var asksToLeave = false
   @State private var page: Int?
 
@@ -52,7 +53,7 @@ struct PrayView: View {
         return
       }
       // A jump to another part goes straight there; turning dozens of pages would only distract.
-      withAnimation(abs(new - old) == 1 ? .smooth(duration: 0.3) : nil) { page = new }
+      withAnimation(abs(new - old) == 1 && !reducesMotion ? .smooth(duration: 0.3) : nil) { page = new }
     }
     .safeAreaBar(edge: .bottom) { ControlDock(prayer: prayer) }
     .accessibilityAction(.magicTap) { prayer.advance() }

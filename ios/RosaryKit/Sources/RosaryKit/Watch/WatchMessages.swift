@@ -79,8 +79,14 @@ extension Journal {
   /// passages read there; the ones read before, on the phone, stay in the entry.
   public func save(fromWatch entry: JournalEntry) throws {
     var entry = entry
-    if let earlier = try find(entry.id)?.readings {
-      entry.readings = earlier.merging(entry.readings ?? [:]) { $1 }
+    if let earlier = try find(entry.id) {
+      // It can arrive late, when the phone has already gone further.
+      guard earlier.decades <= entry.decades else {
+        return
+      }
+      if let readings = earlier.readings {
+        entry.readings = readings.merging(entry.readings ?? [:]) { $1 }
+      }
     }
     try save(entry)
   }

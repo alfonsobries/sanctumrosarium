@@ -111,6 +111,42 @@ private struct JournalCase: Decodable {
   }
 }
 
+@Suite struct UnreadableStateTests {
+  /// Before the first unlock the files are there and cannot be read.
+  @Test func aLockedFileIsNotAnEmptyOne() throws {
+    let device = try Device()
+    var chosen = Settings()
+    chosen.litany = true
+    try device.store.save(chosen)
+    try device.store.save(nil as SavedSession?)
+    let files = ["settings", "session"].map {
+      device.documents.appending(path: "native/\($0).json").path(percentEncoded: false)
+    }
+    for file in files {
+      try FileManager.default.setAttributes([.posixPermissions: 0], ofItemAtPath: file)
+    }
+    #expect(throws: (any Error).self) { try device.store.settings() }
+    #expect(throws: (any Error).self) { try device.store.session() }
+    for file in files {
+      try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file)
+    }
+    #expect(try device.store.settings() == chosen)
+  }
+
+  @Test func aLateMessageFromTheWatchDoesNotUndoThePhone() async throws {
+    let journal = try Journal(at: FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).db"))
+    let start = Date(timeIntervalSince1970: 1_790_000_000)
+    var entry = JournalEntry(
+      id: "one", kind: .rosary, mysterySet: .joyful, locale: .mexico, prayedOn: LocalDate(start), startedAt: start,
+      completedAt: start, decades: 5, durationSeconds: 1200, readings: nil)
+    try await journal.save(entry)
+    entry.decades = 2
+    entry.completedAt = nil
+    try await journal.save(fromWatch: entry)
+    #expect(try await journal.find("one")?.decades == 5)
+  }
+}
+
 @Suite struct SessionTests {
   private struct Case: Decodable {
     let stored: String

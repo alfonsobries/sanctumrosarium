@@ -67,7 +67,7 @@ public struct StateStore: Sendable {
   }
 
   public func settings() throws -> Settings {
-    if let settings: Settings = stored("settings") {
+    if let settings: Settings = try stored("settings") {
       return settings
     }
     let settings = try legacy?.read("settings", as: Settings.self) ?? Settings()
@@ -81,7 +81,7 @@ public struct StateStore: Sendable {
 
   public func session() throws -> SavedSession? {
     if FileManager.default.fileExists(atPath: file("session").path(percentEncoded: false)) {
-      let state: OptionalSession? = stored("session")
+      let state: OptionalSession? = try stored("session")
       return state?.session
     }
     let session = try legacy?.read("session", as: SavedSession.self)
@@ -102,10 +102,13 @@ public struct StateStore: Sendable {
     directory.appending(path: "\(name).json")
   }
 
-  private func stored<State: Decodable>(_ name: String) -> State? {
-    guard let data = try? Data(contentsOf: file(name)) else {
+  /// Nil when there is no file. Throws when there is one that cannot be read, as before the
+  /// first unlock: taking that for an empty one would end up replacing it.
+  private func stored<State: Decodable>(_ name: String) throws -> State? {
+    guard FileManager.default.fileExists(atPath: file(name).path(percentEncoded: false)) else {
       return nil
     }
+    let data = try Data(contentsOf: file(name))
     return try? Self.decoder.decode(State.self, from: data)
   }
 

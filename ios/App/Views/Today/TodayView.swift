@@ -7,7 +7,12 @@ struct TodayView: View {
   @Environment(\.horizontalSizeClass) private var width
   @State private var choosing: MysterySet?
   @State private var showsSettings = false
-  @State private var prayedDays: Set<LocalDate> = []
+  @State private var prayed: [LocalDate: Int] = [:]
+
+  private struct Query: Equatable {
+    let day: LocalDate
+    let revision: Int
+  }
 
   private var mysteries: [Mystery] { app.content.mysteries(of: app.todaySet) }
 
@@ -65,9 +70,16 @@ struct TodayView: View {
     }
     .sheet(item: $choosing) { set in Themed { BeginSheet(set: set) } }
     .sheet(isPresented: $showsSettings) { Themed { SettingsView() } }
-    .task(id: app.journalRevision) {
+    // Asked for from outside, the Rosary comes first: nothing may be in its way.
+    .onChange(of: app.isPraying) {
+      if app.isPraying {
+        choosing = nil
+        showsSettings = false
+      }
+    }
+    .task(id: Query(day: app.today, revision: app.journalRevision)) {
       let week = app.today.week
-      prayedDays = Set(await app.entries(from: week[0], to: week[6]).map(\.prayedOn))
+      prayed = await app.entries(from: week[0], to: week[6]).reduce(into: [:]) { $0[$1.prayedOn, default: 0] += $1.decades }
     }
   }
 
@@ -132,7 +144,8 @@ struct TodayView: View {
       Text(.homeWeek).text(.eyebrow)
       HStack(spacing: 0) {
         ForEach(app.today.week, id: \.self) { day in
-          let isPrayed = prayedDays.contains(day)
+          let decades = prayed[day]
+          let isPrayed = decades != nil
           VStack(spacing: 6) {
             Text(day.noon, format: .dateTime.weekday(.narrow)).text(.caption)
               .foregroundStyle(day == app.today ? theme.foreground : theme.muted)
@@ -143,7 +156,7 @@ struct TodayView: View {
           .frame(maxWidth: .infinity)
           .accessibilityElement()
           .accessibilityLabel(Text(day.noon, format: .dateTime.weekday(.wide).day()))
-          .accessibilityAddTraits(isPrayed ? .isSelected : [])
+          .accessibilityValue(decades.map { Text(.journalDecades($0)) } ?? Text(verbatim: ""))
         }
       }
     }

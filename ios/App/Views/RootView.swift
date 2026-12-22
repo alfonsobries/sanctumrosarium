@@ -49,6 +49,9 @@ struct RootView: View {
       Themed { LessonView() }
     }
     .preferredColorScheme(scheme)
+    .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)) { _ in
+      app.refreshDay()
+    }
     .onOpenURL { app.open($0) }
     .onAppear { app.reminders.onOpen = { app.open($0) } }
     .onChange(of: phase) {
@@ -56,8 +59,7 @@ struct RootView: View {
         app.prayer?.sceneBecameActive(phase == .active)
       }
       if phase == .active {
-        app.reopenJournal()
-        app.reminders.sync(app.settings)
+        app.becomeActive()
       }
     }
   }

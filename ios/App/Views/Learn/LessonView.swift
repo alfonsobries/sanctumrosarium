@@ -6,6 +6,7 @@ struct LessonView: View {
   @Environment(AppModel.self) private var app
   @Environment(\.theme) private var theme
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.accessibilityReduceMotion) private var reducesMotion
   @State private var page: Int? = 0
 
   var body: some View {
@@ -22,7 +23,7 @@ struct LessonView: View {
                 dismiss()
                 Task { await app.begin(app.todaySet) }
               } else {
-                withAnimation(.smooth) { page = index + 1 }
+                withAnimation(reducesMotion ? nil : .smooth) { page = index + 1 }
               }
             }
             if isLast {

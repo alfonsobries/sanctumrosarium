@@ -13,6 +13,8 @@ final class Player {
   private(set) var availability = Availability.unavailable
   private(set) var status = RosaryPlaybackStatus.idle
   private(set) var index = 0
+  /// Which queue is loaded. Whoever started it compares, to know the voice is still theirs.
+  private(set) var queue: UUID?
 
   /// Called when the voice moves on by itself, from the lock screen or from headphones.
   @ObservationIgnored var onStep: ((Int) -> Void)?
@@ -20,13 +22,18 @@ final class Player {
 
   @ObservationIgnored private let core = RosaryPlayerCore()
   @ObservationIgnored private var loading: Task<Void, Never>?
+  /// Where to begin, if the person moved on while the recordings were loading.
+  @ObservationIgnored private var target = 0
 
   var isPlaying: Bool { status == .playing }
 
   init() {
     core.onStepChange = { [weak self] index, _ in
-      self?.index = index
-      self?.onStep?(index)
+      guard let self, availability == .ready else {
+        return
+      }
+      self.index = index
+      onStep?(index)
     }
     core.onStatusChange = { [weak self] status, _ in
       self?.status = status
@@ -36,16 +43,25 @@ final class Player {
     }
   }
 
-  func start(_ steps: [RosaryStep], at index: Int, rate: Double, nowPlaying: RosaryNowPlaying) {
+  @discardableResult
+  func start(_ steps: [RosaryStep], at index: Int, rate: Double, nowPlaying: RosaryNowPlaying) -> UUID {
     loading?.cancel()
+    let id = UUID()
+    queue = id
     availability = .loading
+    target = index
+    self.index = index
     loading = Task {
       do {
-        try await core.load(
-          steps: steps, startIndex: index, rate: Float(rate), nowPlaying: nowPlaying, silence: Media.silence)
-        guard !Task.isCancelled else {
-          return
-        }
+        var loaded: Int
+        repeat {
+          loaded = target
+          try await core.load(
+            steps: steps, startIndex: loaded, rate: Float(rate), nowPlaying: nowPlaying, silence: Media.silence)
+          guard !Task.isCancelled else {
+            return
+          }
+        } while loaded != target
         availability = .ready
         core.play()
       } catch {
@@ -58,6 +74,7 @@ final class Player {
         stop()
       }
     }
+    return id
   }
 
   func stop() {
@@ -65,9 +82,19 @@ final class Player {
     loading = nil
     core.unload()
     availability = .unavailable
+    queue = nil
   }
 
   func toggle() { core.toggle() }
-  func skip(to index: Int) { core.skipTo(index) }
+
+  func skip(to index: Int) {
+    if availability == .loading {
+      target = index
+      self.index = index
+    } else {
+      core.skipTo(index)
+    }
+  }
+
   func setRate(_ rate: Double) { core.setRate(Float(rate)) }
 }
