@@ -3,10 +3,12 @@ package app.sanctamaria.core
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import app.sanctamaria.core.content.RosaryContent
+import app.sanctamaria.core.data.Appearance
 import app.sanctamaria.core.data.Journal
 import app.sanctamaria.core.data.JournalEntry
 import app.sanctamaria.core.data.JournalTotals
 import app.sanctamaria.core.data.LegacyFiles
+import app.sanctamaria.core.data.PrayMode
 import app.sanctamaria.core.data.Settings
 import app.sanctamaria.core.data.SkinId
 import app.sanctamaria.core.data.StateStore
@@ -25,6 +27,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertThrows
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 
@@ -292,5 +295,29 @@ class DataTest {
         journal.restore("one")
         assertEquals(1, journal.totals().rosaries)
         assertEquals(entry, journal.find("one"))
+    }
+
+    /** The files a real installation of the published app wrote. */
+    @Test
+    fun `everything the published app kept is still there`() {
+        val files = File(root, "published").also {
+            repository.resolve("shared/fixtures/published-app").copyRecursively(it)
+        }
+        val legacy = LegacyFiles(files)
+        val store = StateStore(files.resolve("state"), legacy, driver)
+
+        val settings = store.settings()
+        assertEquals(Appearance.DARK, settings.appearance)
+        assertEquals(PrayMode.LISTEN, settings.mode)
+        assertTrue(settings.onboarded)
+
+        val session = requireNotNull(store.session())
+        assertEquals(27, session.position)
+        assertEquals(2, session.plan.steps(content.mysteries(session.plan.set).map { it.id })[27].decade)
+
+        val day = LocalDate.of(2026, 12, 22)
+        val entries = Journal(driver.open(legacy.journal.path)).entries(day, day)
+        assertEquals(listOf("decade", "rosary"), entries.map { it.kind.id }.sorted())
+        assertEquals(listOf(1, 1), entries.map { it.decades })
     }
 }

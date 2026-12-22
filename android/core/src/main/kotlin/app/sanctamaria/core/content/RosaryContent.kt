@@ -85,6 +85,8 @@ public class RosaryContent(private val read: (String) -> String) {
 
     public val mysteries: List<Mystery> get() = file.mysteries
 
+    public fun mystery(id: String): Mystery? = mysteries.find { it.id == id }
+
     public fun mysteries(set: MysterySet): List<Mystery> = mysteries.filter { it.set == set }.sortedBy { it.order }
 
     public fun title(set: MysterySet, locale: PrayerLocale): String =
@@ -94,4 +96,9 @@ public class RosaryContent(private val read: (String) -> String) {
 
     public fun passages(locale: PrayerLocale): Map<String, Passage> =
         json.decodeFromString<PassagesFile>(read("passages-${locale.scriptureLanguage}.json")).passages
+
+    /** @param language `es` or `en`. */
+    public fun learn(language: String): LearnContent = json.decodeFromString(read("learn-$language.json"))
+
+    public fun auxilium(locale: PrayerLocale): Auxilium = Auxilium.parse(json, read("auxilium-${locale.id}.json"))
 }

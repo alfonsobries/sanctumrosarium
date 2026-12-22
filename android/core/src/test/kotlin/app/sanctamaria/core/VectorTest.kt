@@ -2,8 +2,11 @@ package app.sanctamaria.core
 
 import app.sanctamaria.core.audio.AudioManifest
 import app.sanctamaria.core.audio.QueueTiming
+import app.sanctamaria.core.audio.buildAuxiliumQueue
 import app.sanctamaria.core.audio.buildQueue
 import app.sanctamaria.core.content.RosaryContent
+import app.sanctamaria.core.data.SkinId
+import app.sanctamaria.core.design.Skin
 import app.sanctamaria.core.engine.Bead
 import app.sanctamaria.core.engine.BeadState
 import app.sanctamaria.core.engine.MysterySet
@@ -256,5 +259,38 @@ class VectorTest {
             }
             assertEquals(expected.steps, actual)
         }
+    }
+
+    @Serializable
+    private data class AuxiliumCase(val locale: PrayerLocale, val weekday: Int, val steps: List<String>)
+
+    @Test
+    fun `auxilium plays the same recordings`() {
+        val cases = vectors<List<AuxiliumCase>>("auxilium")
+        assertEquals(28, cases.size)
+        val sunday = LocalDate.of(2026, 12, 20)
+        for (case in cases) {
+            val queue = buildAuxiliumQueue(
+                content.auxilium(case.locale).sectionsOn(sunday.plusDays(case.weekday.toLong())),
+                manifest("auxilium-${case.locale.scriptureLanguage}"),
+                manifest(case.locale.id),
+                QueueTiming(pauseMs = 3000),
+            )
+            val steps = queue?.map { step ->
+                "${step.id} ${step.parts.joinToString(" ") { "${it.file}+${it.gapAfterMs}" }}"
+            }
+            assertEquals(case.steps, steps)
+        }
+    }
+
+    @Test
+    fun `reading material is complete`() {
+        for (language in listOf("es", "en")) {
+            val learn = content.learn(language)
+            assertEquals(5, learn.howToPray.pages.size)
+            assertEquals(15, learn.promises.promises.size)
+            assertEquals(emptyList<Any>(), learn.promises.understanding.filter { it.sources.isEmpty() })
+        }
+        SkinId.entries.forEach { assertEquals(it, Skin.of(it).id) }
     }
 }
