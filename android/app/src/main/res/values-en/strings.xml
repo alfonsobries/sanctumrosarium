@@ -145,6 +145,7 @@
     <string name="journal_delete">Delete</string>
     <string name="journal_delete_title">Delete this entry?</string>
     <string name="journal_cancel">Cancel</string>
+    <string name="journal_unavailable">Your journal could not be opened. What you prayed is still saved on this device.</string>
     <string name="settings_title">Settings</string>
     <string name="settings_prayer">Prayer</string>
     <string name="settings_language">Prayer language</string>

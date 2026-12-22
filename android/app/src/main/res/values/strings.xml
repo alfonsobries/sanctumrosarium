@@ -152,6 +152,7 @@
     <string name="journal_delete">Borrar</string>
     <string name="journal_delete_title">¿Borrar este registro?</string>
     <string name="journal_cancel">Cancelar</string>
+    <string name="journal_unavailable">No se pudo abrir tu diario. Lo que ya rezaste sigue guardado en este dispositivo.</string>
     <string name="settings_title">Ajustes</string>
     <string name="settings_prayer">Rezo</string>
     <string name="settings_language">Idioma de las oraciones</string>
