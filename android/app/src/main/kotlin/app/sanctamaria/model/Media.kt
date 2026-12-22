@@ -2,6 +2,7 @@ package app.sanctamaria.model
 
 import android.content.Context
 import android.net.Uri
+import androidx.core.net.toUri
 import app.sanctamaria.core.audio.AudioManifest
 import app.sanctamaria.core.design.Artwork
 import app.sanctamaria.core.engine.PrayerLocale
@@ -13,7 +14,7 @@ object Media {
 
     fun texture(name: String, dark: Boolean): String = "textures/$name-${if (dark) "dark" else "light"}.jpg"
 
-    fun uri(path: String): Uri = Uri.parse("asset:///$path")
+    fun uri(path: String): Uri = "asset:///$path".toUri()
 
     /** A folder of recordings with its manifest. */
     class Pack private constructor(private val folder: String, val manifest: AudioManifest) {

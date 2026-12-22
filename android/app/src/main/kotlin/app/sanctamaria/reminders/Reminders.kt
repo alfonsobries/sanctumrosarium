@@ -9,11 +9,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
+import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import app.sanctamaria.MainActivity
 import app.sanctamaria.R
 import app.sanctamaria.core.data.Settings
@@ -66,14 +67,14 @@ object Reminders {
     )
 
     fun show(context: Context, kind: Kind) {
-        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
-        if (android.os.Build.VERSION.SDK_INT >= 33 && granted != PackageManager.PERMISSION_GRANTED) {
+        val isAsked = Build.VERSION.SDK_INT >= 33
+        if (isAsked && context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             return
         }
         val name = context.getString(R.string.reminders_channel)
         context.getSystemService(NotificationManager::class.java)
             .createNotificationChannel(NotificationChannel(CHANNEL, name, NotificationManager.IMPORTANCE_DEFAULT))
-        val open = Intent(Intent.ACTION_VIEW, Uri.parse(kind.link), context, MainActivity::class.java)
+        val open = Intent(Intent.ACTION_VIEW, kind.link.toUri(), context, MainActivity::class.java)
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_reminder)
             .setColor(ContextCompat.getColor(context, R.color.reminder))

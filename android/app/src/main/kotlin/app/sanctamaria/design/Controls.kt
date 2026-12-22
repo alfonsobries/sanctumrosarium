@@ -74,10 +74,9 @@ fun isTextLarge(): Boolean = LocalDensity.current.fontScale >= 1.5f
 fun Symbol(
     @DrawableRes id: Int,
     label: String? = null,
-    modifier: Modifier = Modifier,
     size: Dp = 24.dp,
     tint: Color = LocalContentColor.current,
-) = Icon(painterResource(id), label, modifier.size(size), tint)
+) = Icon(painterResource(id), label, Modifier.size(size), tint)
 
 /** A small heading above a group. */
 @Composable

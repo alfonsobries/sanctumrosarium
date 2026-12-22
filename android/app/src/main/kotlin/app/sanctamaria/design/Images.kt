@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.core.graphics.scale
 import app.sanctamaria.core.design.Artwork
 import app.sanctamaria.model.Media
 import kotlin.math.roundToInt
@@ -103,7 +104,7 @@ private const val BLURRED = 12
 
 private fun Bitmap.reduced(): Bitmap {
     val factor = BLURRED.toFloat() / minOf(width, height)
-    return Bitmap.createScaledBitmap(this, (width * factor).roundToInt(), (height * factor).roundToInt(), true)
+    return scale((width * factor).roundToInt(), (height * factor).roundToInt())
 }
 
 /**

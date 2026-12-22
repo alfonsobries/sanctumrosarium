@@ -10,9 +10,11 @@ import androidx.media3.common.Player.COMMAND_SET_REPEAT_MODE
 import androidx.media3.common.Player.COMMAND_SET_SHUFFLE_MODE
 import androidx.media3.common.Player.COMMAND_SET_SPEED_AND_PITCH
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import app.sanctamaria.MainActivity
+import app.sanctamaria.R
 import app.sanctamaria.RosaryApplication
 
 /** Keeps the prayer sounding with the screen off, and puts it on the lock screen and in headphones. */
@@ -22,6 +24,7 @@ class PlaybackService : MediaSessionService() {
 
     override fun onCreate() {
         super.onCreate()
+        setMediaNotificationProvider(DefaultMediaNotificationProvider(this).apply { setSmallIcon(R.drawable.ic_reminder) })
         val open = Intent(this, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         session = MediaSession.Builder(this, (application as RosaryApplication).player.remote)

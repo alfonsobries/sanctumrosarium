@@ -32,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -128,7 +129,7 @@ private fun KeepAwake() {
 @Composable
 private fun Haptics(prayer: PrayerModel) {
     val haptics = LocalHapticFeedback.current
-    var felt by remember { mutableStateOf(prayer.position) }
+    var felt by remember { mutableIntStateOf(prayer.position) }
     LaunchedEffect(prayer.position, prayer.isFinished) {
         if (prayer.isFinished) {
             haptics.performHapticFeedback(HapticFeedbackType.Confirm)

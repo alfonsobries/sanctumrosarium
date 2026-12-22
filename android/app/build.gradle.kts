@@ -85,6 +85,8 @@ android {
         disable += listOf("GradleDependency", "AndroidGradlePluginVersion", "NewerVersionAvailable", "OldTargetApi")
         // The copy is shared with the iPhone, which uses strings this app does not.
         disable += "UnusedResources"
+        // It takes Spanish words for misspelled English.
+        disable += "Typos"
     }
 }
 

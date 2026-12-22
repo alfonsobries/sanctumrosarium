@@ -19,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -42,8 +43,9 @@ fun WelcomeScreen(onStart: (learns: Boolean) -> Unit) {
     val copy = LocalCopy.current
     val context = LocalContext.current
     val type = LocalTheme.current.type
+    val configuration = LocalConfiguration.current
     val device = remember {
-        val locale = context.resources.configuration.locales[0]
+        val locale = configuration.locales[0]
         when {
             model.interfaceLanguage(context) == "en" -> PrayerLocale.ENGLISH
             locale.country == "ES" -> PrayerLocale.SPAIN
