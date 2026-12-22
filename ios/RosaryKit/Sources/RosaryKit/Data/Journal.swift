@@ -45,6 +45,12 @@ public struct JournalTotals: Hashable, Sendable {
   public var rosaries = 0
   public var decades = 0
   public var days = 0
+
+  public init(rosaries: Int = 0, decades: Int = 0, days: Int = 0) {
+    self.days = days
+    self.rosaries = rosaries
+    self.decades = decades
+  }
 }
 
 /// The record of what was prayed. It lives only on this device; nothing leaves it.

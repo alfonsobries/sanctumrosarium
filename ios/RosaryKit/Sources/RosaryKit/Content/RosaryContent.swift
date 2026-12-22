@@ -94,6 +94,14 @@ public struct RosaryContent: Sendable {
     try JSONDecoder().decode(File.self, from: Data(contentsOf: directory.appending(path: "\(name).json")))
   }
 
+  func read<File: Decodable>(_ name: String) throws -> File {
+    try Self.read(name, in: directory)
+  }
+
+  public func mystery(_ id: String) -> Mystery? {
+    mysteries.first { $0.id == id }
+  }
+
   public func mysteries(of set: MysterySet) -> [Mystery] {
     mysteries.filter { $0.set == set }.sorted { $0.order < $1.order }
   }
@@ -103,11 +111,11 @@ public struct RosaryContent: Sendable {
   }
 
   public func prayers(in locale: PrayerLocale) throws -> PrayerBook {
-    try Self.read("prayers-\(locale.rawValue)", in: directory)
+    try read("prayers-\(locale.rawValue)")
   }
 
   public func passages(in locale: PrayerLocale) throws -> [String: Passage] {
-    let file: PassagesFile = try Self.read("passages-\(locale.scriptureLanguage)", in: directory)
+    let file: PassagesFile = try read("passages-\(locale.scriptureLanguage)")
     return file.passages
   }
 }

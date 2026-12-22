@@ -226,6 +226,39 @@ struct SectionCase: Decodable, Equatable {
     }
   }
 
+  @Test func auxiliumPlaysTheSameRecordings() throws {
+    struct Case: Decodable {
+      let locale: PrayerLocale
+      let weekday: Int
+      let steps: [String]
+    }
+    let cases: [Case] = try Shared.vectors("auxilium")
+    #expect(cases.count == 28)
+    for expected in cases {
+      let queue = try #require(
+        buildQueue(
+          sections: Shared.content.auxilium(in: expected.locale).sections(on: expected.weekday),
+          manifest: Shared.manifest("auxilium-\(expected.locale.scriptureLanguage)"),
+          rosary: Shared.manifest(expected.locale.rawValue), timing: QueueTiming(pauseSeconds: 3)))
+      let actual = queue.map { step in
+        "\(step.id) \(step.parts.map { "\($0.file ?? "-")+\($0.gapAfterMs)" }.joined(separator: " "))"
+      }
+      #expect(actual == expected.steps)
+    }
+  }
+
+  @Test func readingMaterialIsComplete() throws {
+    for language in ["es", "en"] {
+      let learn = try Shared.content.learn(language: language)
+      #expect(learn.howToPray.pages.count == 5)
+      #expect(learn.promises.promises.count == 15)
+      #expect(learn.promises.understanding.allSatisfy { !$0.sources.isEmpty })
+    }
+    for skin in SkinID.allCases {
+      #expect(Skin[skin].id == skin)
+    }
+  }
+
   @Test func midnightBelongsToThePersonsDay() throws {
     let instant = try Date("2027-01-01T05:30:00Z", strategy: .iso8601)
     let mexico = try #require(TimeZone(identifier: "America/Mexico_City"))
