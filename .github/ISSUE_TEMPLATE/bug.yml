@@ -6,14 +6,14 @@ body:
     id: platform
     attributes:
       label: Platform
-      options: [iPhone, Apple Watch, Android, Website]
+      options: [iPhone, iPad, Apple Watch, Android, Website]
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: App and OS version
-      placeholder: App 1.0.0, iOS 26.1
+      placeholder: App 2.0.0, iOS 26.1
   - type: textarea
     id: steps
     attributes:

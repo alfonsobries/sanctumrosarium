@@ -18,15 +18,17 @@ const sections: Record<Language, LegalSection[]> = {
     {
       heading: 'Lo que se guarda en tu dispositivo',
       paragraphs: [
-        'Tu diario de oración, tus ajustes y el rezo que dejaste a medias se guardan solo en tu teléfono. Nadie más, incluidos nosotros, puede verlos. Se borran si eliminas la app.',
+        'Tu diario de oración, tus ajustes y el rezo que dejaste a medias se guardan en tu teléfono, no en un servidor. Nosotros no podemos verlos. Se borran si eliminas la app.',
         'El Apple Watch recibe tus ajustes, el audio y lo que rezaste directamente de tu iPhone por la conexión entre ambos, sin pasar por internet.',
+        'Si tu teléfono hace copias de seguridad en iCloud o en Google, el diario y los ajustes van en ellas, para que no los pierdas al cambiar de teléfono. Esas copias son tuyas: se activan y se borran en los ajustes del teléfono.',
       ],
     },
     {
       heading: 'Conexiones a internet',
       paragraphs: [
         'Las oraciones, los textos del Evangelio, las imágenes y el audio vienen dentro de la app y funcionan sin conexión.',
-        'Para recibir mejoras sin pasar por la tienda, la app consulta al abrir si hay una actualización en los servidores de Expo (expo.dev), el servicio con el que se publica. Esa consulta envía solo datos técnicos: la versión de la app y del sistema, y un identificador aleatorio que la app crea al instalarse y que Expo usa para contar dispositivos. Ese identificador no está ligado a tu nombre ni a tu cuenta, y la consulta no incluye nada de lo que rezas.',
+        'La app no se conecta a ningún servidor. Las mejoras llegan por el App Store y Google Play.',
+        'Las versiones anteriores a la 2.0 consultan al abrir si hay una actualización en los servidores de Expo (expo.dev). Esa consulta envía solo datos técnicos: la versión de la app y del sistema, y un identificador aleatorio que no está ligado a tu nombre ni a tu cuenta. No incluye nada de lo que rezas, y termina al actualizar la app.',
         'Si en los ajustes de tu iPhone compartes análisis con los desarrolladores, Apple puede enviarnos informes de fallos anónimos. Eso lo controlas tú desde Ajustes.',
       ],
     },
@@ -59,15 +61,17 @@ const sections: Record<Language, LegalSection[]> = {
     {
       heading: 'What stays on your device',
       paragraphs: [
-        'Your prayer journal, your settings and a Rosary you left halfway are stored only on your phone. Nobody else, us included, can see them. They are deleted if you remove the app.',
+        'Your prayer journal, your settings and a Rosary you left halfway are stored on your phone, not on a server. We cannot see them. They are deleted if you remove the app.',
         'Your Apple Watch receives your settings, the audio and what you prayed straight from your iPhone over the connection between them, without going through the internet.',
+        'If your phone makes backups to iCloud or Google, the journal and the settings are in them, so you do not lose them when you change phones. Those backups are yours: you turn them on or delete them in the phone settings.',
       ],
     },
     {
       heading: 'Internet connections',
       paragraphs: [
         'The prayers, the Gospel passages, the images and the audio come inside the app and work offline.',
-        'To receive improvements without going through the store, the app checks on launch whether an update is available on the servers of Expo (expo.dev), the service it is published with. That check sends only technical data: the app and system version, and a random identifier the app creates when it is installed, which Expo uses to count devices. That identifier is not tied to your name or any account, and the check includes nothing about what you pray.',
+        'The app connects to no server. Improvements arrive through the App Store and Google Play.',
+        'Versions before 2.0 check on launch whether an update is available on the servers of Expo (expo.dev). That check sends only technical data: the app and system version, and a random identifier that is not tied to your name or any account. It includes nothing about what you pray, and it ends when you update the app.',
         'If you share analytics with developers in your iPhone settings, Apple may send us anonymous crash reports. You control that in Settings.',
       ],
     },
@@ -99,4 +103,5 @@ const sections: Record<Language, LegalSection[]> = {
   description={translate('privacy.description')}
   alternates={alternatesOf('privacy')}
   sections={sections[language]}
+  updated={translate('privacy.updated')}
 />

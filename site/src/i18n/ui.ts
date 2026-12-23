@@ -59,7 +59,7 @@ const es = {
   'feature.languages.body': 'Inglés, latín y español en sus formas de España y de México, con voz en los cuatro.',
   'home.privacy.title': 'Lo que rezas se queda contigo',
   'home.privacy.body':
-    'Sanctum Rosarium funciona sin cuenta y sin conexión. No tiene servidor ni analítica: tu diario vive solo en tu teléfono.',
+    'Sanctum Rosarium funciona sin cuenta y sin conexión. No tiene servidor ni analítica: tu diario se guarda en tu teléfono y, si la tienes activada, en tu propia copia de seguridad.',
   'home.learn.title': '¿Primera vez rezando el Rosario?',
   'home.learn.body':
     'Una guía paso a paso, con la corona dibujada cuenta por cuenta y cada oración completa.',
@@ -78,7 +78,7 @@ const es = {
     'No. Las oraciones, los textos del Evangelio y el audio vienen dentro de la app y funcionan sin conexión.',
   'faq.account.q': '¿Tengo que crear una cuenta?',
   'faq.account.a':
-    'No. La app no tiene cuentas ni servidor. Tu diario se guarda solo en tu teléfono y el Apple Watch lo recibe directamente de él.',
+    'No. La app no tiene cuentas ni servidor. Tu diario se guarda en tu teléfono y, si la tienes activada, en tu propia copia de seguridad; el Apple Watch lo recibe directamente de él.',
   'faq.android.q': '¿Hay versión para Android?',
   'faq.android.a': 'Sí. Sanctum Rosarium está en el App Store para iPhone y Apple Watch, y en Google Play para Android.',
   'faq.catholic.q': '¿De dónde salen las oraciones?',
@@ -219,6 +219,7 @@ const es = {
   'legal.updated': 'Última actualización: 8 de octubre de 2026',
   'footer.legal': 'Legal',
 
+  'privacy.updated': 'Última actualización: 22 de diciembre de 2026',
   'privacy.title': 'Aviso de privacidad',
   'privacy.description': 'Sanctum Rosarium no recopila datos: no tiene cuentas, servidor ni analítica. Lo que rezas se queda en tu teléfono y nadie más lo ve.',
 
@@ -300,7 +301,7 @@ const en: Record<Key, string> = {
   'feature.languages.body': 'English, Latin and Spanish as prayed in Spain and in Mexico, with a voice in all four.',
   'home.privacy.title': 'What you pray stays with you',
   'home.privacy.body':
-    'Sanctum Rosarium works with no account and no connection. It has no server and no analytics: your journal lives only on your phone.',
+    'Sanctum Rosarium works with no account and no connection. It has no server and no analytics: your journal is kept on your phone and, if you have it turned on, in your own backup.',
   'home.learn.title': 'Praying the Rosary for the first time?',
   'home.learn.body': 'A step-by-step guide, with the rosary drawn bead by bead and every prayer in full.',
   'home.learn.cta': 'Learn to pray it',
@@ -316,7 +317,7 @@ const en: Record<Key, string> = {
   'faq.offline.a': 'No. The prayers, the Gospel passages and the audio come inside the app and work offline.',
   'faq.account.q': 'Do I have to create an account?',
   'faq.account.a':
-    'No. The app has no accounts and no server. Your journal is stored only on your phone, and your Apple Watch receives it straight from there.',
+    'No. The app has no accounts and no server. Your journal is kept on your phone and, if you have it turned on, in your own backup; your Apple Watch receives it straight from there.',
   'faq.android.q': 'Is there an Android version?',
   'faq.android.a': 'Yes. Sanctum Rosarium is on the App Store for iPhone and Apple Watch, and on Google Play for Android.',
   'faq.catholic.q': 'Where do the prayers come from?',
@@ -457,6 +458,7 @@ const en: Record<Key, string> = {
   'legal.updated': 'Last updated: October 8, 2026',
   'footer.legal': 'Legal',
 
+  'privacy.updated': 'Last updated: December 22, 2026',
   'privacy.title': 'Privacy policy',
   'privacy.description': 'Sanctum Rosarium collects no data: it has no accounts, no server and no analytics. What you pray stays on your phone and nobody else sees it.',
 

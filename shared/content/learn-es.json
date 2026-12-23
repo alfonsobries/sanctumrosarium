@@ -1,0 +1,329 @@
+{
+ "language": "es",
+ "howToPray": {
+  "id": "how-to-pray",
+  "title": "Cómo se reza el Rosario",
+  "source": {
+   "title": "Juan Pablo II, Rosarium Virginis Mariae (2002)",
+   "url": "https://www.vatican.va/content/john-paul-ii/es/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  "pages": [
+   {
+    "title": "Qué es",
+    "body": "El Rosario es una oración mariana centrada en Cristo (RVM 1). Mientras se repiten oraciones sencillas, se contempla un misterio de la vida de Jesús y de María.",
+    "quote": {
+     "text": "Recitar el Rosario, en efecto, es en realidad contemplar con María el rostro de Cristo.",
+     "cite": "RVM 3"
+    },
+    "figure": "cross"
+   },
+   {
+    "title": "Cómo empieza",
+    "body": "La forma más extendida empieza en el crucifijo con la señal de la cruz y el Credo; después, en la primera cuenta grande, un Padrenuestro; en las tres pequeñas, tres Avemarías; y un Gloria. Hay otros modos legítimos de comenzar (RVM 37).",
+    "quote": {
+     "text": "[...] el rosario está centrado en el Crucifijo, que abre y cierra el proceso mismo de la oración.",
+     "cite": "RVM 36"
+    },
+    "figure": "opening"
+   },
+   {
+    "title": "Cada decena",
+    "body": "Se anuncia un misterio y se guarda un momento de silencio. Luego un Padrenuestro en la cuenta grande, diez Avemarías, una por cuenta, y un Gloria. Así cinco veces.",
+    "quote": {
+     "text": "Es conveniente que, después de enunciar el misterio y proclamar la Palabra, esperemos unos momentos antes de iniciar la oración vocal, para fijar la atención sobre el misterio meditado.",
+     "cite": "RVM 31"
+    },
+    "figure": "decade"
+   },
+   {
+    "title": "Los misterios",
+    "body": "Hay veinte misterios en cuatro grupos: gozosos, luminosos, dolorosos y gloriosos. RVM 38 sugiere un grupo para cada día de la semana, sin quitar la libertad de elegir otro. La app te propone el de hoy.",
+    "quote": {
+     "text": "Esta distribución semanal da a los días de la semana un cierto «color» espiritual, análogamente a lo que hace la Liturgia con las diversas fases del año litúrgico.",
+     "cite": "RVM 38"
+    },
+    "figure": "sets"
+   },
+   {
+    "title": "Sin prisa",
+    "body": "Lo importante no es terminar rápido. Ve despacio, piensa en la escena y deja que las palabras acompañen. Si te pierdes, las cuentas en la pantalla te dicen por dónde vas.",
+    "quote": {
+     "text": "Por su naturaleza el rezo del Rosario exige un ritmo tranquilo y un reflexivo remanso.",
+     "cite": "Pablo VI, Marialis cultus 47, citado en RVM 12"
+    }
+   }
+  ]
+ },
+ "promises": {
+  "intro": "Las quince promesas son una lista de bienes espirituales que, según la tradición, la Virgen María ofreció a quienes recen el Rosario con devoción. Las difundió en el siglo XV el beato Alano de la Rupe, un dominico que dijo haberlas conocido por una revelación privada sobre santo Domingo, y las cofradías del Rosario las han propagado desde entonces. La Iglesia no las ha reconocido como revelación auténtica: son una tradición piadosa que no pertenece al depósito de la fe, y cada católico es libre de acogerlas o no. Pueden leerse como un aliento para rezar con fe y meditar los misterios de Cristo. Ninguna devoción asegura por sí sola la salvación, que es don de Dios y pide la conversión y la respuesta libre de cada persona.",
+  "promises": [
+   {
+    "n": 1,
+    "text": "Quien rece constantemente mi Rosario, recibirá cualquier gracia que me pida.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 2,
+    "text": "Prometo mi especialísima protección y grandes beneficios a los que devotamente recen mi Rosario.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 3,
+    "text": "El Rosario es el escudo contra el infierno, destruye el vicio, libra de los pecados y abate las herejías.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 4,
+    "text": "El Rosario hace germinar las virtudes para que las almas consigan la misericordia divina. Sustituye en el corazón de los hombres el amor del mundo con el amor de Dios y los eleva a desear las cosas celestiales y eternas.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 5,
+    "text": "El alma que se me encomiende por el Rosario no perecerá.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 6,
+    "text": "El que con devoción rece mi Rosario, considerando sus sagrados misterios, no se verá oprimido por la desgracia, ni morirá de muerte desgraciada, se convertirá si es pecador, perseverará en gracia si es justo y, en todo caso será admitido a la vida eterna.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 7,
+    "text": "Los verdaderos devotos de mi Rosario no morirán sin los Sacramentos.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 8,
+    "text": "Todos los que rezan mi Rosario tendrán en vida y en muerte la luz y la plenitud de la gracia y serán partícipes de los méritos bienaventurados.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 9,
+    "text": "Libraré bien pronto del Purgatorio a las almas devotas a mi Rosario.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 10,
+    "text": "Los hijos de mi Rosario gozarán en el cielo de una gloria singular.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 11,
+    "text": "Todo cuanto se pida por medio del Rosario se alcanzará prontamente.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 12,
+    "text": "Socorreré en sus necesidades a los que propaguen mi Rosario.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 13,
+    "text": "He solicitado a mi Hijo la gracia de que todos los cofrades y devotos tengan en vida y en muerte como hermanos a todos los bienaventurados de la corte celestial.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 14,
+    "text": "Los que rezan Rosario son todos hijos míos muy amados y hermanos de mi Unigénito Jesús.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   },
+   {
+    "n": 15,
+    "text": "La devoción al Santo rosario es una señal manifiesta de predestinación de gloria.",
+    "source": {
+     "publisher": "ACI Prensa (EWTN News)",
+     "title": "Promesas de Nuestra Señora del Rosario",
+     "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+     "accessed": "2026-10-07"
+    }
+   }
+  ],
+  "understanding": [
+   {
+    "topic": "private-revelation",
+    "text": "Las revelaciones privadas, aun las reconocidas por la Iglesia, no pertenecen al depósito de la fe. Su papel es ayudar a vivir la Revelación de Cristo, no completarla.",
+    "sources": [
+     {
+      "publisher": "Santa Sede (vatican.va), Libreria Editrice Vaticana",
+      "title": "Catecismo de la Iglesia Católica, n. 67",
+      "url": "https://www.vatican.va/archive/catechism_sp/p1s1c2a1_sp.html",
+      "accessed": "2026-10-07"
+     },
+     {
+      "publisher": "Holy See (vatican.va), Libreria Editrice Vaticana",
+      "title": "Catechism of the Catholic Church, n. 67",
+      "url": "https://www.vatican.va/archive/ENG0015/__PH.HTM",
+      "accessed": "2026-10-07"
+     }
+    ]
+   },
+   {
+    "topic": "freedom",
+    "text": "Las promesas caen dentro de la revelación privada: cada persona es libre de aceptarlas o no.",
+    "sources": [
+     {
+      "publisher": "The Catholic Weekly (Archdiocese of Sydney), Fr John Flader",
+      "title": "Q&A with Fr Flader: The power of Mary's Rosary (19 Feb 2021)",
+      "url": "https://catholicweekly.com.au/qa-with-fr-flader-the-power-of-marys-rosary/",
+      "accessed": "2026-10-07"
+     }
+    ]
+   },
+   {
+    "topic": "not-necessary-for-salvation",
+    "text": "Ninguna revelación privada es necesaria para la salvación ni sustituye la fe católica, los sacramentos y la comunión con la Iglesia.",
+    "sources": [
+     {
+      "publisher": "EWTN",
+      "title": "Discernment of Private Revelations & Apparitions",
+      "url": "https://www.ewtn.com/catholicism/answers/discernment-of-private-revelation-apparition-21328",
+      "accessed": "2026-10-07"
+     }
+    ]
+   },
+   {
+    "topic": "presumption",
+    "text": "Ninguna práctica asegura la salvación de forma automática. Esperar la gloria sin conversión es presunción, un pecado contra la esperanza. Las promesas sobre la muerte, el purgatorio o la predestinación se leen a la luz de esto.",
+    "sources": [
+     {
+      "publisher": "Santa Sede (vatican.va), Libreria Editrice Vaticana",
+      "title": "Catecismo de la Iglesia Católica, n. 2092",
+      "url": "https://www.vatican.va/archive/catechism_sp/p3s2c1a1_sp.html",
+      "accessed": "2026-10-07"
+     },
+     {
+      "publisher": "Holy See (vatican.va), Libreria Editrice Vaticana",
+      "title": "Catechism of the Catholic Church, n. 2092",
+      "url": "https://www.vatican.va/archive/ENG0015/__P7C.HTM",
+      "accessed": "2026-10-07"
+     }
+    ]
+   },
+   {
+    "topic": "free-response",
+    "text": "La gracia pide una respuesta libre de quien reza.",
+    "sources": [
+     {
+      "publisher": "The Catholic Weekly (Archdiocese of Sydney), Fr John Flader",
+      "title": "Q&A with Fr Flader: The power of Mary's Rosary (19 Feb 2021)",
+      "url": "https://catholicweekly.com.au/qa-with-fr-flader-the-power-of-marys-rosary/",
+      "accessed": "2026-10-07"
+     }
+    ]
+   },
+   {
+    "topic": "conditions-in-the-text",
+    "text": "El propio texto pone condiciones: rezar \"con devoción\", \"considerando sus sagrados misterios\", tener \"verdadera\" devoción. Las promesas hablan de quien reza y medita, no del simple hecho de repetir oraciones.",
+    "sources": [
+     {
+      "publisher": "Rosary Center & Confraternity (Dominican Province of the Holy Name of Jesus, Western Province, USA)",
+      "title": "15 Promises of the Virgin Mary to those who pray the Rosary",
+      "url": "https://www.rosarycenter.org/15-promises-of-the-virgin-mary-to-those-who-pray-the-rosary",
+      "accessed": "2026-10-07",
+      "approval": "Nihil Obstat: Rev. Bryan Kromholtz, O.P., Censor Deputatus. Imprimi Potest: Very Rev. Mark C. Padrez, O.P., Provincial, Province of the Holy Name of Jesus"
+     },
+     {
+      "publisher": "ACI Prensa (EWTN News)",
+      "title": "Promesas de Nuestra Señora del Rosario",
+      "url": "https://www.aciprensa.com/recurso/530/promesas-de-nuestra-senora-del-rosario",
+      "accessed": "2026-10-07"
+     }
+    ]
+   },
+   {
+    "topic": "imprimatur",
+    "text": "El Nihil Obstat y el imprimatur o Imprimi Potest de un texto de las promesas indican que no contiene nada contrario a la fe; no son un juicio sobre la autenticidad de la revelación.",
+    "sources": [
+     {
+      "publisher": "Jimmy Akin (Senior Apologist, Catholic Answers), personal blog",
+      "title": "Are the 15 Promises of the Rosary Reliable? (13 Oct 2010)",
+      "url": "https://jimmyakin.com/2010/10/are-the-15-promises-of-the-rosary-reliable.html",
+      "accessed": "2026-10-07"
+     }
+    ]
+   },
+   {
+    "topic": "purpose",
+    "text": "Los dominicos las presentan como un aliento para meditar los misterios de Cristo al rezar el Rosario.",
+    "sources": [
+     {
+      "publisher": "Dominican Friars, Province of St. Joseph (USA)",
+      "title": "The 15 Promises of the Rosary",
+      "url": "https://dominicanfriars.org/the-15-promises-of-the-rosary",
+      "accessed": "2026-10-07"
+     }
+    ]
+   }
+  ]
+ }
+}

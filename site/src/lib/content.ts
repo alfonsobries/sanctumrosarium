@@ -17,7 +17,7 @@ import {
 } from '@sanctamaria/content';
 import { mysterySets, type MysterySet } from '@sanctamaria/rosary';
 
-import credits from '../../../app/assets/mysteries/credits.json';
+import credits from '../../../shared/mysteries/credits.json';
 import type { Language, PrayerPageId } from '../i18n/routes';
 
 export { mysterySets };
@@ -58,7 +58,7 @@ export function allMysteryList(): readonly Mystery[] {
 }
 
 // Public domain paintings from the app's classic set; credits.json records each source.
-const artworkFiles = import.meta.glob<{ default: ImageMetadata }>('../../../app/assets/mysteries/*.jpg', {
+const artworkFiles = import.meta.glob<{ default: ImageMetadata }>('../../../shared/mysteries/*.jpg', {
   eager: true,
 });
 
@@ -100,7 +100,7 @@ export type Artwork = { image: ImageMetadata; credit: Credit };
 
 export function artworkOf(mystery: Mystery): Artwork | null {
   const file = artworkByMystery[mystery.id];
-  const image = file === undefined ? undefined : artworkFiles[`../../../app/assets/mysteries/${file}.jpg`]?.default;
+  const image = file === undefined ? undefined : artworkFiles[`../../../shared/mysteries/${file}.jpg`]?.default;
   const credit = (credits as Credit[]).find((entry) => entry.id === file);
   return image === undefined || credit === undefined ? null : { image, credit };
 }

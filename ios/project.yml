@@ -1,0 +1,164 @@
+# Source of SanctumRosarium.xcodeproj: edit here and run `pnpm ios:project`.
+name: SanctumRosarium
+options:
+  bundleIdPrefix: app.sanctamaria
+  deploymentTarget:
+    iOS: '26.0'
+    watchOS: '26.0'
+  developmentLanguage: es
+  createIntermediateGroups: true
+  defaultSourceDirectoryType: syncedFolder
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    MARKETING_VERSION: '2.0.0'
+    CURRENT_PROJECT_VERSION: '100'
+    DEVELOPMENT_TEAM: TY2LB9Y7DK
+packages:
+  RosaryKit:
+    path: RosaryKit
+targets:
+  SanctumRosarium:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+      - path: ../shared/content
+        type: folder
+        buildPhase: resources
+      - path: ../shared/fonts
+        type: folder
+        buildPhase: resources
+      - path: ../shared/audio
+        type: folder
+        buildPhase: resources
+      - path: ../shared/mysteries
+        type: folder
+        buildPhase: resources
+      - path: ../shared/textures
+        type: folder
+        buildPhase: resources
+      - path: ../shared/app.icon
+        type: file.icon
+        buildPhase: resources
+    dependencies:
+      - package: RosaryKit
+      - target: SanctumRosariumWatch
+      - target: SanctumRosariumWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sanctamaria
+        PRODUCT_NAME: SanctumRosarium
+        TARGETED_DEVICE_FAMILY: '1,2'
+        ASSETCATALOG_COMPILER_APPICON_NAME: app
+        INFOPLIST_FILE: Info.plist
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+  SanctumRosariumWatch:
+    type: application
+    platform: watchOS
+    # Every watch that runs watchOS 26 also runs 11: this reaches whoever has not updated.
+    deploymentTarget: '11.0'
+    sources:
+      - path: Watch
+        excludes: [Info.plist, artwork, content]
+        type: group
+      - path: Watch/artwork
+        type: folder
+        buildPhase: resources
+      - path: Watch/content
+        type: folder
+        buildPhase: resources
+      - path: RosaryKit/Sources/RosaryKit/Audio/RosaryPlayerCore.swift
+        type: file
+      - path: RosaryKit/Sources/RosaryKit/Data/DecadeRule.swift
+        type: file
+      - path: ../shared/app.icon
+        type: file.icon
+        buildPhase: resources
+    dependencies:
+      - target: SanctumRosariumWatchWidgets
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: app.sanctamaria.watch
+        PRODUCT_NAME: SanctumRosariumWatch
+        INFOPLIST_FILE: Watch/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: app
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        SWIFT_EMIT_LOC_STRINGS: NO
+        TARGETED_DEVICE_FAMILY: '4'
+  SanctumRosariumWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+        excludes: [Info.plist]
+        type: group
+      - path: Shared
+      - path: App/Resources/Localizable.xcstrings
+        type: file
+        buildPhase: resources
+      - path: App/Resources/Assets.xcassets
+        type: file
+        buildPhase: resources
+    dependencies:
+      - package: RosaryKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sanctamaria.widgets
+        INFOPLIST_FILE: Widgets/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        TARGETED_DEVICE_FAMILY: '1,2'
+        ASSETCATALOG_COMPILER_APPICON_NAME: ''
+  SanctumRosariumWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: '11.0'
+    sources:
+      - path: WatchWidgets
+        excludes: [Info.plist]
+        type: group
+      - path: Watch/Localizable.xcstrings
+        type: file
+        buildPhase: resources
+      - path: Watch/Assets.xcassets
+        type: file
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sanctamaria.watch.widgets
+        INFOPLIST_FILE: WatchWidgets/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        ASSETCATALOG_COMPILER_APPICON_NAME: ''
+  SanctumRosariumUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: SanctumRosarium
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sanctamaria.uitests
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  SanctumRosarium:
+    build:
+      targets:
+        SanctumRosarium: all
+    test:
+      targets:
+        - SanctumRosariumUITests

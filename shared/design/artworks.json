@@ -1,0 +1,854 @@
+{
+  "classic": {
+    "joyful-1-annunciation": {
+      "file": "annunciation.jpg",
+      "color": "#c9aa97",
+      "title": "Annunciation (cell 3)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "joyful-2-visitation": {
+      "file": "visitation.jpg",
+      "color": "#302519",
+      "title": "Visitation (predella of the Cortona Annunciation)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "joyful-3-nativity": {
+      "file": "nativity.jpg",
+      "color": "#ac926f",
+      "title": "Nativity (cell 5)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "joyful-4-presentation": {
+      "file": "presentation.jpg",
+      "color": "#6e311a",
+      "title": "Presentation in the Temple (cell 10)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "joyful-5-finding-in-the-temple": {
+      "file": "finding-in-the-temple.jpg",
+      "color": "#ae8953",
+      "title": "Christ among the Doctors (Maestà, front predella)",
+      "artist": "Duccio di Buoninsegna",
+      "fill": "contain"
+    },
+    "luminous-1-baptism": {
+      "file": "baptism.jpg",
+      "color": "#8f6b53",
+      "title": "Baptism of Christ (cell 24)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "luminous-2-wedding-at-cana": {
+      "file": "wedding-at-cana.jpg",
+      "color": "#d2ac90",
+      "title": "Wedding at Cana (Maestà, back predella)",
+      "artist": "Duccio di Buoninsegna",
+      "fill": "contain"
+    },
+    "luminous-3-proclamation-of-the-kingdom": {
+      "file": "proclamation.jpg",
+      "color": "#b2a894",
+      "title": "Sermon on the Mount (cell 32)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "luminous-4-transfiguration": {
+      "file": "transfiguration.jpg",
+      "color": "#ead6ad",
+      "title": "Transfiguration (cell 6)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "luminous-5-institution-of-the-eucharist": {
+      "file": "institution-of-the-eucharist.jpg",
+      "color": "#886c57",
+      "title": "Communion of the Apostles (cell 35)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "sorrowful-1-agony-in-the-garden": {
+      "file": "agony-in-the-garden.jpg",
+      "color": "#8d6e57",
+      "title": "Agony in the Garden (cell 34)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "sorrowful-2-scourging-at-the-pillar": {
+      "file": "scourging.jpg",
+      "color": "#91502e",
+      "title": "Flagellation (Maestà, back)",
+      "artist": "Duccio di Buoninsegna",
+      "fill": "contain"
+    },
+    "sorrowful-3-crowning-with-thorns": {
+      "file": "crowning-with-thorns.jpg",
+      "color": "#d0b08d",
+      "title": "Mocking of Christ (cell 7)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "sorrowful-4-carrying-of-the-cross": {
+      "file": "carrying-the-cross.jpg",
+      "color": "#ab6c34",
+      "title": "Way to Calvary (Maestà, back)",
+      "artist": "Duccio di Buoninsegna",
+      "fill": "contain"
+    },
+    "sorrowful-5-crucifixion": {
+      "file": "crucifixion.jpg",
+      "color": "#736756",
+      "title": "Crucifixion with the Virgin, Mary Magdalene and St Dominic (cell 25)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "glorious-1-resurrection": {
+      "file": "resurrection.jpg",
+      "color": "#907051",
+      "title": "The Holy Women at the Tomb (cell 8)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "glorious-2-ascension": {
+      "file": "ascension.jpg",
+      "color": "#ad8a50",
+      "title": "Ascension (left wing of the Corsini Triptych)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "glorious-3-descent-of-the-holy-spirit": {
+      "file": "pentecost.jpg",
+      "color": "#a59a76",
+      "title": "Pentecost (right wing of the Corsini Triptych)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "glorious-4-assumption": {
+      "file": "assumption.jpg",
+      "color": "#b29056",
+      "title": "The Dormition and Assumption of the Virgin (detail: Assumption)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    },
+    "glorious-5-coronation": {
+      "file": "coronation-of-mary.jpg",
+      "color": "#cab395",
+      "title": "Coronation of the Virgin (cell 9)",
+      "artist": "Fra Angelico",
+      "fill": "contain"
+    }
+  },
+  "glass": {
+    "glorious-1-resurrection": {
+      "file": "glass/glorious-1-resurrection.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-2-ascension": {
+      "file": "glass/glorious-2-ascension.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-3-descent-of-the-holy-spirit": {
+      "file": "glass/glorious-3-descent-of-the-holy-spirit.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-4-assumption": {
+      "file": "glass/glorious-4-assumption.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-5-coronation": {
+      "file": "glass/glorious-5-coronation.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-1-annunciation": {
+      "file": "glass/joyful-1-annunciation.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-2-visitation": {
+      "file": "glass/joyful-2-visitation.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-3-nativity": {
+      "file": "glass/joyful-3-nativity.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-4-presentation": {
+      "file": "glass/joyful-4-presentation.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-5-finding-in-the-temple": {
+      "file": "glass/joyful-5-finding-in-the-temple.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-1-baptism": {
+      "file": "glass/luminous-1-baptism.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-2-wedding-at-cana": {
+      "file": "glass/luminous-2-wedding-at-cana.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-3-proclamation-of-the-kingdom": {
+      "file": "glass/luminous-3-proclamation-of-the-kingdom.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-4-transfiguration": {
+      "file": "glass/luminous-4-transfiguration.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-5-institution-of-the-eucharist": {
+      "file": "glass/luminous-5-institution-of-the-eucharist.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-1-agony-in-the-garden": {
+      "file": "glass/sorrowful-1-agony-in-the-garden.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-2-scourging-at-the-pillar": {
+      "file": "glass/sorrowful-2-scourging-at-the-pillar.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-3-crowning-with-thorns": {
+      "file": "glass/sorrowful-3-crowning-with-thorns.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-4-carrying-of-the-cross": {
+      "file": "glass/sorrowful-4-carrying-of-the-cross.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-5-crucifixion": {
+      "file": "glass/sorrowful-5-crucifixion.jpg",
+      "color": "#080808",
+      "title": "Stained glass (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    }
+  },
+  "guadalupana": {
+    "glorious-1-resurrection": {
+      "file": "guadalupana/glorious-1-resurrection.jpg",
+      "color": "#382818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-2-ascension": {
+      "file": "guadalupana/glorious-2-ascension.jpg",
+      "color": "#382818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-3-descent-of-the-holy-spirit": {
+      "file": "guadalupana/glorious-3-descent-of-the-holy-spirit.jpg",
+      "color": "#382818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-4-assumption": {
+      "file": "guadalupana/glorious-4-assumption.jpg",
+      "color": "#282818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-5-coronation": {
+      "file": "guadalupana/glorious-5-coronation.jpg",
+      "color": "#684828",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-1-annunciation": {
+      "file": "guadalupana/joyful-1-annunciation.jpg",
+      "color": "#382818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-2-visitation": {
+      "file": "guadalupana/joyful-2-visitation.jpg",
+      "color": "#382818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-3-nativity": {
+      "file": "guadalupana/joyful-3-nativity.jpg",
+      "color": "#281808",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-4-presentation": {
+      "file": "guadalupana/joyful-4-presentation.jpg",
+      "color": "#382818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-5-finding-in-the-temple": {
+      "file": "guadalupana/joyful-5-finding-in-the-temple.jpg",
+      "color": "#281808",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-1-baptism": {
+      "file": "guadalupana/luminous-1-baptism.jpg",
+      "color": "#282818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-2-wedding-at-cana": {
+      "file": "guadalupana/luminous-2-wedding-at-cana.jpg",
+      "color": "#282818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-3-proclamation-of-the-kingdom": {
+      "file": "guadalupana/luminous-3-proclamation-of-the-kingdom.jpg",
+      "color": "#382818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-4-transfiguration": {
+      "file": "guadalupana/luminous-4-transfiguration.jpg",
+      "color": "#382818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-5-institution-of-the-eucharist": {
+      "file": "guadalupana/luminous-5-institution-of-the-eucharist.jpg",
+      "color": "#281808",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-1-agony-in-the-garden": {
+      "file": "guadalupana/sorrowful-1-agony-in-the-garden.jpg",
+      "color": "#282818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-2-scourging-at-the-pillar": {
+      "file": "guadalupana/sorrowful-2-scourging-at-the-pillar.jpg",
+      "color": "#382818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-3-crowning-with-thorns": {
+      "file": "guadalupana/sorrowful-3-crowning-with-thorns.jpg",
+      "color": "#181818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-4-carrying-of-the-cross": {
+      "file": "guadalupana/sorrowful-4-carrying-of-the-cross.jpg",
+      "color": "#382818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-5-crucifixion": {
+      "file": "guadalupana/sorrowful-5-crucifixion.jpg",
+      "color": "#181818",
+      "title": "Guadalupan devotional painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    }
+  },
+  "trazo": {
+    "glorious-1-resurrection": {
+      "file": "trazo/glorious-1-resurrection.jpg",
+      "color": "#f8e8b8",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-2-ascension": {
+      "file": "trazo/glorious-2-ascension.jpg",
+      "color": "#f8d8a8",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-3-descent-of-the-holy-spirit": {
+      "file": "trazo/glorious-3-descent-of-the-holy-spirit.jpg",
+      "color": "#082838",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-4-assumption": {
+      "file": "trazo/glorious-4-assumption.jpg",
+      "color": "#f8d8a8",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-5-coronation": {
+      "file": "trazo/glorious-5-coronation.jpg",
+      "color": "#f8d8a8",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-1-annunciation": {
+      "file": "trazo/joyful-1-annunciation.jpg",
+      "color": "#987858",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-2-visitation": {
+      "file": "trazo/joyful-2-visitation.jpg",
+      "color": "#f8e8c8",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-3-nativity": {
+      "file": "trazo/joyful-3-nativity.jpg",
+      "color": "#082838",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-4-presentation": {
+      "file": "trazo/joyful-4-presentation.jpg",
+      "color": "#f8e8c8",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-5-finding-in-the-temple": {
+      "file": "trazo/joyful-5-finding-in-the-temple.jpg",
+      "color": "#585848",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-1-baptism": {
+      "file": "trazo/luminous-1-baptism.jpg",
+      "color": "#e8d8b8",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-2-wedding-at-cana": {
+      "file": "trazo/luminous-2-wedding-at-cana.jpg",
+      "color": "#f8e8c8",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-3-proclamation-of-the-kingdom": {
+      "file": "trazo/luminous-3-proclamation-of-the-kingdom.jpg",
+      "color": "#d8d8d8",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-4-transfiguration": {
+      "file": "trazo/luminous-4-transfiguration.jpg",
+      "color": "#f8e8d8",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-5-institution-of-the-eucharist": {
+      "file": "trazo/luminous-5-institution-of-the-eucharist.jpg",
+      "color": "#082838",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-1-agony-in-the-garden": {
+      "file": "trazo/sorrowful-1-agony-in-the-garden.jpg",
+      "color": "#081828",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-2-scourging-at-the-pillar": {
+      "file": "trazo/sorrowful-2-scourging-at-the-pillar.jpg",
+      "color": "#082838",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-3-crowning-with-thorns": {
+      "file": "trazo/sorrowful-3-crowning-with-thorns.jpg",
+      "color": "#082838",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-4-carrying-of-the-cross": {
+      "file": "trazo/sorrowful-4-carrying-of-the-cross.jpg",
+      "color": "#a8a898",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-5-crucifixion": {
+      "file": "trazo/sorrowful-5-crucifixion.jpg",
+      "color": "#282828",
+      "title": "Modern vector illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    }
+  },
+  "kids": {
+    "glorious-1-resurrection": {
+      "file": "kids/glorious-1-resurrection.jpg",
+      "color": "#f8d898",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-2-ascension": {
+      "file": "kids/glorious-2-ascension.jpg",
+      "color": "#f8d888",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-3-descent-of-the-holy-spirit": {
+      "file": "kids/glorious-3-descent-of-the-holy-spirit.jpg",
+      "color": "#684818",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-4-assumption": {
+      "file": "kids/glorious-4-assumption.jpg",
+      "color": "#f8d888",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-5-coronation": {
+      "file": "kids/glorious-5-coronation.jpg",
+      "color": "#d8b878",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-1-annunciation": {
+      "file": "kids/joyful-1-annunciation.jpg",
+      "color": "#987848",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-2-visitation": {
+      "file": "kids/joyful-2-visitation.jpg",
+      "color": "#983818",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-3-nativity": {
+      "file": "kids/joyful-3-nativity.jpg",
+      "color": "#382808",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-4-presentation": {
+      "file": "kids/joyful-4-presentation.jpg",
+      "color": "#b88828",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-5-finding-in-the-temple": {
+      "file": "kids/joyful-5-finding-in-the-temple.jpg",
+      "color": "#c89848",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-1-baptism": {
+      "file": "kids/luminous-1-baptism.jpg",
+      "color": "#f8d868",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-2-wedding-at-cana": {
+      "file": "kids/luminous-2-wedding-at-cana.jpg",
+      "color": "#987838",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-3-proclamation-of-the-kingdom": {
+      "file": "kids/luminous-3-proclamation-of-the-kingdom.jpg",
+      "color": "#f8e898",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-4-transfiguration": {
+      "file": "kids/luminous-4-transfiguration.jpg",
+      "color": "#f8d888",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-5-institution-of-the-eucharist": {
+      "file": "kids/luminous-5-institution-of-the-eucharist.jpg",
+      "color": "#986828",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-1-agony-in-the-garden": {
+      "file": "kids/sorrowful-1-agony-in-the-garden.jpg",
+      "color": "#383828",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-2-scourging-at-the-pillar": {
+      "file": "kids/sorrowful-2-scourging-at-the-pillar.jpg",
+      "color": "#a88848",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-3-crowning-with-thorns": {
+      "file": "kids/sorrowful-3-crowning-with-thorns.jpg",
+      "color": "#a88858",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-4-carrying-of-the-cross": {
+      "file": "kids/sorrowful-4-carrying-of-the-cross.jpg",
+      "color": "#785828",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-5-crucifixion": {
+      "file": "kids/sorrowful-5-crucifixion.jpg",
+      "color": "#484848",
+      "title": "Picture-book illustration (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    }
+  },
+  "maestros": {
+    "glorious-1-resurrection": {
+      "file": "maestros/glorious-1-resurrection.jpg",
+      "color": "#382818",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-2-ascension": {
+      "file": "maestros/glorious-2-ascension.jpg",
+      "color": "#181808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-3-descent-of-the-holy-spirit": {
+      "file": "maestros/glorious-3-descent-of-the-holy-spirit.jpg",
+      "color": "#281808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-4-assumption": {
+      "file": "maestros/glorious-4-assumption.jpg",
+      "color": "#282818",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "glorious-5-coronation": {
+      "file": "maestros/glorious-5-coronation.jpg",
+      "color": "#180808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-1-annunciation": {
+      "file": "maestros/joyful-1-annunciation.jpg",
+      "color": "#080808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-2-visitation": {
+      "file": "maestros/joyful-2-visitation.jpg",
+      "color": "#181818",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-3-nativity": {
+      "file": "maestros/joyful-3-nativity.jpg",
+      "color": "#180808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-4-presentation": {
+      "file": "maestros/joyful-4-presentation.jpg",
+      "color": "#281808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "joyful-5-finding-in-the-temple": {
+      "file": "maestros/joyful-5-finding-in-the-temple.jpg",
+      "color": "#080808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-1-baptism": {
+      "file": "maestros/luminous-1-baptism.jpg",
+      "color": "#181808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-2-wedding-at-cana": {
+      "file": "maestros/luminous-2-wedding-at-cana.jpg",
+      "color": "#080808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-3-proclamation-of-the-kingdom": {
+      "file": "maestros/luminous-3-proclamation-of-the-kingdom.jpg",
+      "color": "#080808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-4-transfiguration": {
+      "file": "maestros/luminous-4-transfiguration.jpg",
+      "color": "#281818",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "luminous-5-institution-of-the-eucharist": {
+      "file": "maestros/luminous-5-institution-of-the-eucharist.jpg",
+      "color": "#181818",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-1-agony-in-the-garden": {
+      "file": "maestros/sorrowful-1-agony-in-the-garden.jpg",
+      "color": "#180808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-2-scourging-at-the-pillar": {
+      "file": "maestros/sorrowful-2-scourging-at-the-pillar.jpg",
+      "color": "#181808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-3-crowning-with-thorns": {
+      "file": "maestros/sorrowful-3-crowning-with-thorns.jpg",
+      "color": "#080808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-4-carrying-of-the-cross": {
+      "file": "maestros/sorrowful-4-carrying-of-the-cross.jpg",
+      "color": "#181808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    },
+    "sorrowful-5-crucifixion": {
+      "file": "maestros/sorrowful-5-crucifixion.jpg",
+      "color": "#080808",
+      "title": "Old master painting (generated)",
+      "artist": "Sanctum Rosarium",
+      "fill": "cover"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+The app has been made anew, with more ways to pray:
+
+- Pray bead by bead from the lock screen.
+- A widget with today's mysteries and a button in Control Center.
+- Tell Siri "Pray the Rosary with Rosarium", or use Search to pray it whole, pray one decade or go on where you were.
+- On Apple Watch, today's mysteries on the watch face.
+- The journal records the decades you prayed, even when a Rosary is left halfway.
+- Screens designed for iPad and for praying with the phone on its side.
+
+Requires iOS 26.

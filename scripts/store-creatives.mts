@@ -9,8 +9,9 @@
  * Run: pnpm store:creatives  → store/apple/{es-MX,en-US}/{header,search}/01-*.png
  *                               store/google/{es-419,en-US}/images/featureGraphic/1.png
  *      pnpm store:creatives --guides  → the same with the safe areas outlined, in store/preview/
+ *      pnpm store:creatives search    → only that one (header, search or feature)
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -25,13 +26,19 @@ const folders: Record<Lang, string> = { es: 'es-MX', en: 'en-US' };
 
 const file = (path: string) => pathToFileURL(join(root, path)).href;
 const raw = (lang: Lang, name: string) => file(`store/raw/${lang}/${name}.png`);
-const painting = (name: string) => file(`app/assets/mysteries/original/${name}.jpg`);
+/** The full-size work when it is on this machine, or the copy the apps carry. */
+const painting = (name: string) => {
+  const original = `_design/originals/${name}.jpg`;
+  return file(existsSync(join(root, original)) ? original : `shared/mysteries/${name}.jpg`);
+};
 const fonts = {
   serif: file('site/node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2'),
-  serifItalic: file('site/node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2'),
+  serifItalic: file(
+    'site/node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2',
+  ),
   sans: file('site/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'),
 };
-const medallion = readFileSync(join(root, 'app/assets/brand/sanctumrosarium-logo.svg'), 'utf8')
+const medallion = readFileSync(join(root, 'shared/brand/sanctumrosarium-logo.svg'), 'utf8')
   .replace(/<title>.*?<\/title>/, '')
   .replace(/ color="[^"]*"/, '');
 
@@ -48,7 +55,12 @@ const copy = {
   },
 };
 
-type Creative = { name: 'header' | 'search' | 'feature'; width: number; height: number; safe: [number, number] };
+type Creative = {
+  name: 'header' | 'search' | 'feature';
+  width: number;
+  height: number;
+  safe: [number, number];
+};
 const creatives: Creative[] = [
   { name: 'header', width: 3840, height: 1646, safe: [1646, 661] },
   { name: 'search', width: 3840, height: 2560, safe: [2168, 1030] },
@@ -134,11 +146,15 @@ function search(c: Creative, lang: Lang): string {
 const browser = await chromium.launch();
 const temp = join(root, 'store/.render');
 mkdirSync(temp, { recursive: true });
-for (const c of creatives) {
+const wanted = creatives.filter((c) => process.argv.includes(c.name));
+for (const c of wanted.length > 0 ? wanted : creatives) {
   const tab = await browser.newPage({ viewport: { width: c.width, height: c.height }, deviceScaleFactor: 1 });
   for (const lang of ['es', 'en'] as const) {
     const html = join(temp, `${c.name}-${lang}.html`);
-    writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8"></head><body>${(c.name === 'search' ? search : header)(c, lang)}</body></html>`);
+    writeFileSync(
+      html,
+      `<!doctype html><html><head><meta charset="utf-8"></head><body>${(c.name === 'search' ? search : header)(c, lang)}</body></html>`,
+    );
     await tab.goto(pathToFileURL(html).href, { waitUntil: 'load' });
     await tab.evaluate(() => document.fonts.ready);
     const png = await tab.screenshot({ type: 'png' });
@@ -148,9 +164,17 @@ for (const c of creatives) {
         ? join(root, 'store/google', googleFolders[lang], 'images/featureGraphic')
         : join(root, 'store/apple', folders[lang], c.name);
     mkdirSync(dir, { recursive: true });
-    const target = join(dir, guides ? `${c.name}-${folders[lang]}.png` : c.name === 'feature' ? '1.png' : `01-${c.name}.png`);
+    const target = join(
+      dir,
+      guides ? `${c.name}-${folders[lang]}.png` : c.name === 'feature' ? '1.png' : `01-${c.name}.png`,
+    );
     // App Store creative assets must not carry an alpha channel.
-    await sharp(png).flatten({ background: '#0f1420' }).removeAlpha().toColorspace('srgb').png().toFile(target);
+    await sharp(png)
+      .flatten({ background: '#0f1420' })
+      .removeAlpha()
+      .toColorspace('srgb')
+      .png()
+      .toFile(target);
     console.log(`  ${target.replace(`${root}/`, '')}`);
   }
   await tab.close();
