@@ -3,10 +3,7 @@
   "apple": {
     "bundle_id": "app.sanctamaria",
     "app_id": "6803640796",
-    "devices": [
-      "iphone",
-      "ipad"
-    ],
+    "devices": ["iphone", "ipad"],
     "urls": {
       "support": "https://sanctumrosarium.app/support/",
       "marketing": "https://sanctumrosarium.app/",

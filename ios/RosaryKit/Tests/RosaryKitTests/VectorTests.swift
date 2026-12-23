@@ -16,7 +16,7 @@ enum Shared {
   static func manifest(_ name: String) throws -> AudioManifest {
     try JSONDecoder().decode(
       AudioManifest.self,
-      from: Data(contentsOf: root.appending(path: "app/assets/audio/\(name)/manifest.json")))
+      from: Data(contentsOf: root.appending(path: "shared/audio/\(name)/manifest.json")))
   }
 
   static func sequence(_ set: MysterySet, scope: Scope = .full, readings: Bool = true, _ options: RosaryOptions) -> [Step] {

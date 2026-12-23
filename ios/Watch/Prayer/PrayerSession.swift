@@ -442,7 +442,7 @@ final class PrayerSession: Identifiable {
 
   /**
    * The sections of a sequence in order; the closing sign of the cross belongs to the
-   * prayer before it. Mirrors sectionsOf in app/src/domains/prayer/sections.ts.
+   * prayer before it. Mirrors sectionsOf in packages/app-model.
    */
   private static func sections(of steps: [StepTemplate]) -> [Section] {
     var sections: [Section] = []

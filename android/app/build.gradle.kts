@@ -29,13 +29,12 @@ abstract class SharedAssets : DefaultTask() {
                 into("fonts")
                 include("*.ttf")
             }
-            from(root.dir("app/assets/audio")) { into("audio") }
-            from(root.dir("app/assets/mysteries")) {
+            from(root.dir("shared/audio")) { into("audio") }
+            from(root.dir("shared/mysteries")) {
                 into("mysteries")
                 include("**/*.jpg")
-                exclude("original/**")
             }
-            from(root.dir("app/assets/textures")) { into("textures") }
+            from(root.dir("shared/textures")) { into("textures") }
         }
     }
 }
@@ -116,9 +115,9 @@ androidComponents {
             sources.from(
                 shared.dir("shared/content"),
                 shared.dir("shared/fonts"),
-                shared.dir("app/assets/audio"),
-                shared.dir("app/assets/mysteries"),
-                shared.dir("app/assets/textures"),
+                shared.dir("shared/audio"),
+                shared.dir("shared/mysteries"),
+                shared.dir("shared/textures"),
             )
         }
         variant.sources.assets?.addGeneratedSourceDirectory(task, SharedAssets::output)

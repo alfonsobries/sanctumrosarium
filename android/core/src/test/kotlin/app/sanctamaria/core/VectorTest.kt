@@ -45,7 +45,7 @@ class VectorTest {
         Json.decodeFromString(repository.resolve("shared/vectors/$name.json").readText())
 
     private fun manifest(name: String): AudioManifest =
-        AudioManifest.parse(repository.resolve("app/assets/audio/$name/manifest.json").readText())
+        AudioManifest.parse(repository.resolve("shared/audio/$name/manifest.json").readText())
 
     private fun sequence(
         set: MysterySet,

@@ -39,16 +39,16 @@ import {
   type Step,
   type WeekOptions,
 } from '../packages/rosary/src/index';
-import { coverMysteries } from '../app/src/domains/audio/now-playing';
-import { readingSilenceMs } from '../app/src/domains/audio/queue';
-import { beadState } from '../app/src/domains/prayer/bead-state';
-import { rates } from '../app/src/domains/settings/settings';
+import { coverMysteries } from '../packages/app-model/src/covers';
+import { readingSilenceMs } from '../packages/app-model/src/queue';
+import { beadState } from '../packages/app-model/src/bead-state';
+import { rates } from '../packages/app-model/src/settings';
 import {
   audioKeyOf,
   everyOptionalPrayer,
   watchSequence,
   type WatchSequenceOptions,
-} from '../app/src/domains/watch/watch-pack';
+} from '../packages/app-model/src/watch-pack';
 
 const root = join(import.meta.dirname, '..');
 const outDir = join(root, 'ios/Watch/content');
@@ -61,11 +61,12 @@ const artworkDir = join(root, 'ios/Watch/artwork');
 const artworkSet: 'classic' | 'glass' | 'guadalupana' | 'trazo' | 'kids' = 'classic';
 const artworkSide = 300;
 
-/** Source image of each mystery in the classic set, read from the phone's artwork table. */
+/** Source image of each mystery in the classic set, as the phone uses it. */
 function classicArtwork(): Record<string, string> {
-  const table = readFileSync(join(root, 'app/src/domains/artwork/artworks.ts'), 'utf8');
-  const pattern = /'([a-z0-9-]+)': \{\s*source: require\('@\/assets\/mysteries\/([^']+)'\)/g;
-  return Object.fromEntries([...table.matchAll(pattern)].map((match) => [match[1], match[2]]));
+  const { classic } = JSON.parse(readFileSync(join(root, 'shared/design/artworks.json'), 'utf8')) as {
+    classic: Record<string, { file: string }>;
+  };
+  return Object.fromEntries(Object.entries(classic).map(([id, { file }]) => [id, file]));
 }
 
 /** One small square JPEG per mystery, named by mystery id, for the Now Playing cover. */
@@ -76,8 +77,8 @@ async function exportArtwork(): Promise<void> {
   const ids = mysterySets.flatMap((set) => mysteriesOf(set).map((mystery) => mystery.id));
   let bytes = 0;
   for (const id of ids) {
-    const own = join(root, 'app/assets/mysteries', artworkSet, `${id}.jpg`);
-    const fallback = classic[id] === undefined ? null : join(root, 'app/assets/mysteries', classic[id]);
+    const own = join(root, 'shared/mysteries', artworkSet, `${id}.jpg`);
+    const fallback = classic[id] === undefined ? null : join(root, 'shared/mysteries', classic[id]);
     const source = artworkSet !== 'classic' && existsSync(own) ? own : fallback;
     if (source === null) {
       throw new Error(`No artwork for ${id}`);

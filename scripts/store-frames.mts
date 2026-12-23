@@ -29,13 +29,15 @@ const googleFolders: Record<Lang, string> = { es: 'es-419', en: 'en-US' };
 const file = (path: string) => pathToFileURL(join(root, path)).href;
 const raw = (lang: Lang, name: string) =>
   file(`store/raw/${ipad ? 'ipad/' : android ? 'android/' : ''}${lang}/${name}.png`);
-const art = (name: string) => file(`app/assets/mysteries/${name}.jpg`);
+const art = (name: string) => file(`shared/mysteries/${name}.jpg`);
 const fonts = {
   serif: file('site/node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2'),
-  serifItalic: file('site/node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2'),
+  serifItalic: file(
+    'site/node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2',
+  ),
   sans: file('site/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'),
 };
-const medallion = readFileSync(join(root, 'app/assets/brand/sanctumrosarium-logo.svg'), 'utf8')
+const medallion = readFileSync(join(root, 'shared/brand/sanctumrosarium-logo.svg'), 'utf8')
   .replace(/<title>.*?<\/title>/, '')
   .replace(/ color="[^"]*"/, '');
 
@@ -82,7 +84,10 @@ const frames: Frame[] = [
     name: 'watch',
     ground: 'deep',
     kicker: { es: 'Apple Watch', en: 'Apple Watch' },
-    title: { es: 'El Rosario completo, <em>en tu muñeca</em>', en: 'The whole Rosary, <em>on your wrist</em>' },
+    title: {
+      es: 'El Rosario completo, <em>en tu muñeca</em>',
+      en: 'The whole Rosary, <em>on your wrist</em>',
+    },
     // The watch alone, as large as the frame allows, its band running off both edges.
     body: (lang) => `<div class="solo">${watch(raw(lang, 'watch-beads'), 1000, '', true)}</div>`,
   },
@@ -105,10 +110,21 @@ const frames: Frame[] = [
     name: 'styles',
     ground: 'ivory',
     kicker: { es: 'Claro y oscuro en cada uno', en: 'Light and dark in each' },
-    title: { es: 'Nueve estilos, de sencillo <em>a iluminado</em>', en: 'Nine styles, plain <em>to illuminated</em>' },
+    title: {
+      es: 'Nueve estilos, de sencillo <em>a iluminado</em>',
+      en: 'Nine styles, plain <em>to illuminated</em>',
+    },
     body: (lang) =>
-      device(raw(lang, 'announce-glass'), ipad ? 1240 : 760, `position:absolute;top:230px;left:50%;transform:translateX(${ipad ? -98 : -112}%);opacity:.95`) +
-      device(raw(lang, 'pray-dark'), ipad ? 1240 : 760, `position:absolute;top:230px;left:50%;transform:translateX(${ipad ? -2 : 12}%);opacity:.95`) +
+      device(
+        raw(lang, 'announce-glass'),
+        ipad ? 1240 : 760,
+        `position:absolute;top:230px;left:50%;transform:translateX(${ipad ? -98 : -112}%);opacity:.95`,
+      ) +
+      device(
+        raw(lang, 'pray-dark'),
+        ipad ? 1240 : 760,
+        `position:absolute;top:230px;left:50%;transform:translateX(${ipad ? -2 : 12}%);opacity:.95`,
+      ) +
       hero(raw(lang, 'announce'), 'z-index:2'),
   },
   {
@@ -137,7 +153,10 @@ const grounds = {
 
 function page(frame: Frame, lang: Lang, index: number): string {
   const g = grounds[frame.ground];
-  const painting = frame.painting === undefined ? '' : `<div class="painting" style="background-image:url('${art(frame.painting)}')"></div>`;
+  const painting =
+    frame.painting === undefined
+      ? ''
+      : `<div class="painting" style="background-image:url('${art(frame.painting)}')"></div>`;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
     @font-face { font-family: Garamond; src: url('${fonts.serif}') format('woff2'); font-weight: 400 800; }
     @font-face { font-family: Garamond; src: url('${fonts.serifItalic}') format('woff2'); font-style: italic; font-weight: 400 800; }
@@ -212,7 +231,13 @@ mkdirSync(temp, { recursive: true });
 for (const lang of ['es', 'en'] as const) {
   const out = android
     ? join(root, 'store/google', googleFolders[lang], 'images/phoneScreenshots')
-    : join(root, 'store/apple', folders[lang], 'screenshots', ipad ? 'APP_IPAD_PRO_3GEN_129' : 'APP_IPHONE_67');
+    : join(
+        root,
+        'store/apple',
+        folders[lang],
+        'screenshots',
+        ipad ? 'APP_IPAD_PRO_3GEN_129' : 'APP_IPHONE_67',
+      );
   mkdirSync(out, { recursive: true });
   const shots: string[] = [];
   // The watch frame shows the watch, which is neither the iPad nor the Android app.
@@ -223,7 +248,11 @@ for (const lang of ['es', 'en'] as const) {
     await tab.evaluate(() => document.fonts.ready);
     const png = await tab.screenshot({ type: 'png' });
     const target = join(out, `${String(index + 1).padStart(2, '0')}-${frame.name}.jpg`);
-    await sharp(png).flatten({ background: '#000' }).toColorspace('srgb').jpeg({ quality: 92, mozjpeg: true }).toFile(target);
+    await sharp(png)
+      .flatten({ background: '#000' })
+      .toColorspace('srgb')
+      .jpeg({ quality: 92, mozjpeg: true })
+      .toFile(target);
     shots.push(target);
     console.log(`  ${folders[lang]}/${String(index + 1).padStart(2, '0')}-${frame.name}.jpg`);
   }

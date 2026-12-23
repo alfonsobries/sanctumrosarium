@@ -9,38 +9,38 @@
 /* Begin PBXBuildFile section */
 		03E0B034560BE62DB371F685 /* WatchSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B0749666AE4623CC0725CEF /* WatchSettings.swift */; };
 		09456352C0EBFF7B661D02C7 /* SanctaMariaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CB2EF724AC0638297EC913D /* SanctaMariaApp.swift */; };
-		09700E7F673C42F6E5CFE2CF /* textures in Resources */ = {isa = PBXBuildFile; fileRef = ECA5582BECE07EBCCC594772 /* textures */; };
 		0FB7B7AC9B67AD04732CA5F7 /* Widgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEAB6048FB623029A3401B1D /* Widgets.swift */; };
 		1327DA30E07FAD35253F4710 /* RosaryKit in Frameworks */ = {isa = PBXBuildFile; productRef = 808BDD04F5599EA92493D0EB /* RosaryKit */; };
 		17C88BDE52047AEF540DD3BF /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B132CC54A264FB8D1A5CA76 /* HomeView.swift */; };
 		194335F91DC1AF51AB6D77E8 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0353985996A48A7C36CBFB06 /* Localizable.xcstrings */; };
-		210D08FDB767D9790AEC72C6 /* app.icon in Resources */ = {isa = PBXBuildFile; fileRef = D645BCD998F4E58974AB6F8B /* app.icon */; };
 		2135ED4019E22D56724C5A1C /* TodayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85501597A3F1FA88D60759B0 /* TodayStore.swift */; };
 		2C614D884CE5ED7F058B235F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 136BD3861592DDF995C3C438 /* Assets.xcassets */; };
-		2E91A9E3A645B8D326B071DE /* audio in Resources */ = {isa = PBXBuildFile; fileRef = 42AEA3283BF06111DBE49494 /* audio */; };
 		329118BD63E594388E276641 /* TodayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14274C25E1B0816AE2CD505 /* TodayWidget.swift */; };
+		3CA64280CA80C0F95B2990D7 /* textures in Resources */ = {isa = PBXBuildFile; fileRef = 2321417BA4A2783626D0F126 /* textures */; };
 		4DFDEB5A0389C1CDB049A4F2 /* RosaryKit in Frameworks */ = {isa = PBXBuildFile; productRef = 560B626C68488763E03E58CC /* RosaryKit */; };
 		4E5D7A07D5A1E4AF6C88D9A7 /* SanctumRosariumWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0029A3020874E5889B3A85A6 /* SanctumRosariumWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		58D73A243E2A8D4C569ACB90 /* RosaryPlayerCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44A1A80939CB734AB32D8360 /* RosaryPlayerCore.swift */; };
 		5E5A76D583B2D46214A02AAC /* PrayerLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFAABE48F7A6168941B28925 /* PrayerLiveActivity.swift */; };
 		67E127363D82474662BCE1AA /* BeadRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C605E1B0C88FD2C476A53C /* BeadRing.swift */; };
 		6D2893FDF33C622B0B0A6F79 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 962130F1B428AD9731F972A3 /* Localizable.xcstrings */; };
-		7452262B77218E26E734827B /* mysteries in Resources */ = {isa = PBXBuildFile; fileRef = 12D32159EC795B2523D550B9 /* mysteries */; };
 		876C290DFAA872B6E5652F7A /* PackStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3887C38763A75E4CCCD3DFD /* PackStore.swift */; };
 		8914BDAAA3DFDE3CE4F0F882 /* SanctumRosariumWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 274038FEBBA95831E79C3B67 /* SanctumRosariumWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		944F363F8389FD58DD6747D1 /* content in Resources */ = {isa = PBXBuildFile; fileRef = C6EB2375E7E2504CD9E540B2 /* content */; };
+		95F7C90191585266A1625A93 /* audio in Resources */ = {isa = PBXBuildFile; fileRef = 65D7025074F12ECCCAE01EFD /* audio */; };
 		A9ABAE5161D01D45E4FCA4D6 /* PhoneLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A530F4CB6D1321E6BF8D047 /* PhoneLink.swift */; };
 		A9B593E78B9FA410EA23AA75 /* SanctumRosariumWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C60EC3661E4CF6EB9EAF21F6 /* SanctumRosariumWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AD9FDE4A1B8AF090662D87E6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0353985996A48A7C36CBFB06 /* Localizable.xcstrings */; };
 		B31C7610D098B01EC170E5BC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 053D98A0B5ED84455CE800FD /* Assets.xcassets */; };
 		C0F5132273976CCC58FE0EEA /* WatchWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = D00000460B108B53E40B5CFB /* WatchWidgets.swift */; };
+		C7886169F6EFC7DC55D194ED /* app.icon in Resources */ = {isa = PBXBuildFile; fileRef = 1A129D4B5FE5FE15D520DAF4 /* app.icon */; };
+		CBA0B2D0BB97CF9D7A0C6B4C /* app.icon in Resources */ = {isa = PBXBuildFile; fileRef = 1A129D4B5FE5FE15D520DAF4 /* app.icon */; };
 		CCBC0E6698BC36A687158A37 /* content in Resources */ = {isa = PBXBuildFile; fileRef = B6B6B022118E3CDD92B9183D /* content */; };
 		CDEAAB9BA1549004EC953AD8 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = 4B044A549FD2B38CA6F1EAE7 /* fonts */; };
+		D3ECA8EE4EA996D8FA3043F0 /* mysteries in Resources */ = {isa = PBXBuildFile; fileRef = 0A391B0D1897E81D956D48BC /* mysteries */; };
 		ED4B24BAACCA7BBB4E405A17 /* PrayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E406A1EA80B41A603EB6FB2F /* PrayerView.swift */; };
 		F097790643D699F66FACA633 /* artwork in Resources */ = {isa = PBXBuildFile; fileRef = 196D1EE573EF809C77C5B504 /* artwork */; };
 		F232E60F9856349C82E7B81D /* RosaryContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67E1DA6847BFEBC9D1180E1E /* RosaryContent.swift */; };
 		F5DEFC249776B11168D32329 /* PrayerSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D430D4BB5528BC80722EECF4 /* PrayerSession.swift */; };
-		F5FC0989B680AD9270C35BEA /* app.icon in Resources */ = {isa = PBXBuildFile; fileRef = D645BCD998F4E58974AB6F8B /* app.icon */; };
 		F6F5BCE0CD15EBE393EB0958 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 136BD3861592DDF995C3C438 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -115,20 +115,21 @@
 		0029A3020874E5889B3A85A6 /* SanctumRosariumWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SanctumRosariumWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		0353985996A48A7C36CBFB06 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		053D98A0B5ED84455CE800FD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		12D32159EC795B2523D550B9 /* mysteries */ = {isa = PBXFileReference; lastKnownFileType = folder; name = mysteries; path = ../app/assets/mysteries; sourceTree = SOURCE_ROOT; };
+		0A391B0D1897E81D956D48BC /* mysteries */ = {isa = PBXFileReference; lastKnownFileType = folder; name = mysteries; path = ../shared/mysteries; sourceTree = SOURCE_ROOT; };
 		136BD3861592DDF995C3C438 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		15A4EA0C837A462889E4180A /* SanctumRosarium.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SanctumRosarium.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		196D1EE573EF809C77C5B504 /* artwork */ = {isa = PBXFileReference; lastKnownFileType = folder; name = artwork; path = Watch/artwork; sourceTree = SOURCE_ROOT; };
+		1A129D4B5FE5FE15D520DAF4 /* app.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = app.icon; sourceTree = "<group>"; };
+		2321417BA4A2783626D0F126 /* textures */ = {isa = PBXFileReference; lastKnownFileType = folder; name = textures; path = ../shared/textures; sourceTree = SOURCE_ROOT; };
 		274038FEBBA95831E79C3B67 /* SanctumRosariumWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SanctumRosariumWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		2CB2EF724AC0638297EC913D /* SanctaMariaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SanctaMariaApp.swift; sourceTree = "<group>"; };
 		34B93254C165310BFD614503 /* RosaryKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RosaryKit; path = RosaryKit; sourceTree = SOURCE_ROOT; };
-		42AEA3283BF06111DBE49494 /* audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = audio; path = ../app/assets/audio; sourceTree = SOURCE_ROOT; };
 		44A1A80939CB734AB32D8360 /* RosaryPlayerCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RosaryPlayerCore.swift; sourceTree = "<group>"; };
 		4B044A549FD2B38CA6F1EAE7 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = fonts; path = ../shared/fonts; sourceTree = SOURCE_ROOT; };
 		5B132CC54A264FB8D1A5CA76 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		65D7025074F12ECCCAE01EFD /* audio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = audio; path = ../shared/audio; sourceTree = SOURCE_ROOT; };
 		67E1DA6847BFEBC9D1180E1E /* RosaryContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RosaryContent.swift; sourceTree = "<group>"; };
 		85501597A3F1FA88D60759B0 /* TodayStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayStore.swift; sourceTree = "<group>"; };
-		90310AF7002E0DA7F6D366CA /* .gitignore */ = {isa = PBXFileReference; path = .gitignore; sourceTree = "<group>"; };
 		962130F1B428AD9731F972A3 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		9A530F4CB6D1321E6BF8D047 /* PhoneLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneLink.swift; sourceTree = "<group>"; };
 		9B0749666AE4623CC0725CEF /* WatchSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSettings.swift; sourceTree = "<group>"; };
@@ -141,9 +142,7 @@
 		C6EB2375E7E2504CD9E540B2 /* content */ = {isa = PBXFileReference; lastKnownFileType = folder; name = content; path = ../shared/content; sourceTree = SOURCE_ROOT; };
 		D00000460B108B53E40B5CFB /* WatchWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWidgets.swift; sourceTree = "<group>"; };
 		D430D4BB5528BC80722EECF4 /* PrayerSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerSession.swift; sourceTree = "<group>"; };
-		D645BCD998F4E58974AB6F8B /* app.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = app.icon; sourceTree = "<group>"; };
 		E406A1EA80B41A603EB6FB2F /* PrayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerView.swift; sourceTree = "<group>"; };
-		ECA5582BECE07EBCCC594772 /* textures */ = {isa = PBXFileReference; lastKnownFileType = folder; name = textures; path = ../app/assets/textures; sourceTree = SOURCE_ROOT; };
 		F3887C38763A75E4CCCD3DFD /* PackStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackStore.swift; sourceTree = "<group>"; };
 		FFAABE48F7A6168941B28925 /* PrayerLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerLiveActivity.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -218,8 +217,12 @@
 		2FB8A684A574F9D31A2F9206 /* shared */ = {
 			isa = PBXGroup;
 			children = (
+				1A129D4B5FE5FE15D520DAF4 /* app.icon */,
+				65D7025074F12ECCCAE01EFD /* audio */,
 				C6EB2375E7E2504CD9E540B2 /* content */,
 				4B044A549FD2B38CA6F1EAE7 /* fonts */,
+				0A391B0D1897E81D956D48BC /* mysteries */,
+				2321417BA4A2783626D0F126 /* textures */,
 			);
 			path = shared;
 			sourceTree = "<group>";
@@ -251,17 +254,6 @@
 				E406A1EA80B41A603EB6FB2F /* PrayerView.swift */,
 			);
 			path = Prayer;
-			sourceTree = "<group>";
-		};
-		4DA62C841AA9E855DC62C2BE /* assets */ = {
-			isa = PBXGroup;
-			children = (
-				D645BCD998F4E58974AB6F8B /* app.icon */,
-				42AEA3283BF06111DBE49494 /* audio */,
-				12D32159EC795B2523D550B9 /* mysteries */,
-				ECA5582BECE07EBCCC594772 /* textures */,
-			);
-			path = assets;
 			sourceTree = "<group>";
 		};
 		504954B3A0BF931C9920A493 /* WatchWidgets */ = {
@@ -299,19 +291,10 @@
 		8BB36B43D3A31FFFBC243787 /* feat-native-apps */ = {
 			isa = PBXGroup;
 			children = (
-				92F942898ECD04F7F6C52C2A /* app */,
 				2FB8A684A574F9D31A2F9206 /* shared */,
 			);
 			name = "feat-native-apps";
 			path = ..;
-			sourceTree = "<group>";
-		};
-		92F942898ECD04F7F6C52C2A /* app */ = {
-			isa = PBXGroup;
-			children = (
-				4DA62C841AA9E855DC62C2BE /* assets */,
-			);
-			path = app;
 			sourceTree = "<group>";
 		};
 		95333986B581EB7CF53BDE37 = {
@@ -354,7 +337,6 @@
 		BA2A18F52EEC228F10CC6124 /* Watch */ = {
 			isa = PBXGroup;
 			children = (
-				90310AF7002E0DA7F6D366CA /* .gitignore */,
 				196D1EE573EF809C77C5B504 /* artwork */,
 				136BD3861592DDF995C3C438 /* Assets.xcassets */,
 				B6B6B022118E3CDD92B9183D /* content */,
@@ -586,7 +568,7 @@
 			files = (
 				F6F5BCE0CD15EBE393EB0958 /* Assets.xcassets in Resources */,
 				194335F91DC1AF51AB6D77E8 /* Localizable.xcstrings in Resources */,
-				F5FC0989B680AD9270C35BEA /* app.icon in Resources */,
+				C7886169F6EFC7DC55D194ED /* app.icon in Resources */,
 				F097790643D699F66FACA633 /* artwork in Resources */,
 				CCBC0E6698BC36A687158A37 /* content in Resources */,
 			);
@@ -596,12 +578,12 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				210D08FDB767D9790AEC72C6 /* app.icon in Resources */,
-				2E91A9E3A645B8D326B071DE /* audio in Resources */,
+				CBA0B2D0BB97CF9D7A0C6B4C /* app.icon in Resources */,
+				95F7C90191585266A1625A93 /* audio in Resources */,
 				944F363F8389FD58DD6747D1 /* content in Resources */,
 				CDEAAB9BA1549004EC953AD8 /* fonts in Resources */,
-				7452262B77218E26E734827B /* mysteries in Resources */,
-				09700E7F673C42F6E5CFE2CF /* textures in Resources */,
+				D3ECA8EE4EA996D8FA3043F0 /* mysteries in Resources */,
+				3CA64280CA80C0F95B2990D7 /* textures in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

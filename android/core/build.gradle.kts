@@ -32,5 +32,5 @@ tasks.test {
     useJUnitPlatform()
     systemProperty("repository", repository.path)
     inputs.dir(repository.resolve("shared"))
-    inputs.files(fileTree(repository.resolve("app/assets/audio")) { include("*/manifest.json") })
+    inputs.files(fileTree(repository.resolve("shared/audio")) { include("*/manifest.json") })
 }

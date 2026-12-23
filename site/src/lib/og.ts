@@ -6,7 +6,7 @@ import { hasPrayerPage, prayerName } from './content';
 import { setTitle } from './sets';
 
 /**
- * A social card. `art` names a painting in app/assets/mysteries/original; without one the
+ * A social card. `art` names a painting in _design/originals; without one the
  * card shows the medallion.
  */
 export type OgCard = { name: string; language: Language; kicker: string; title: string; subtitle?: string; art?: string };

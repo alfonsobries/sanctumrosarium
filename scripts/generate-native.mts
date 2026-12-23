@@ -44,22 +44,22 @@ import {
   type RosaryOptions,
   type Step,
 } from '../packages/rosary/src/index';
-import { coverMysteries } from '../app/src/domains/audio/now-playing';
+import { coverMysteries } from '../packages/app-model/src/covers';
 import {
   buildQueue,
   readingSilenceMs,
   type AudioManifest,
   type ManifestTrack,
-} from '../app/src/domains/audio/queue';
-import { watchAudioPack, watchReadings } from '../app/src/domains/watch/watch-pack';
-import { buildAuxiliumQueue, type AuxiliumManifest } from '../app/src/domains/auxilium/queue';
-import { beadState, decadeFills } from '../app/src/domains/prayer/bead-state';
-import { guideFor } from '../app/src/domains/prayer/guide';
-import { sectionsOf } from '../app/src/domains/prayer/sections';
-import { journalEntryFor, planSession, stepsFor } from '../app/src/domains/prayer/session';
-import { Journal, type JournalEntry } from '../app/src/domains/journal/journal';
-import { memoryDatabase } from '../app/src/domains/journal/node-sql';
-import { defaultSettings, normalizeSettings } from '../app/src/domains/settings/settings';
+} from '../packages/app-model/src/queue';
+import { watchAudioPack, watchReadings } from '../packages/app-model/src/watch-pack';
+import { buildAuxiliumQueue, type AuxiliumManifest } from '../packages/app-model/src/auxilium-queue';
+import { beadState, decadeFills } from '../packages/app-model/src/bead-state';
+import { guideFor } from '../packages/app-model/src/guide';
+import { sectionsOf } from '../packages/app-model/src/sections';
+import { journalEntryFor, planSession, stepsFor } from '../packages/app-model/src/session';
+import { Journal, type JournalEntry } from '../packages/app-model/src/journal';
+import { memoryDatabase } from '../packages/app-model/src/node-sql';
+import { defaultSettings, normalizeSettings } from '../packages/app-model/src/settings';
 
 const root = join(import.meta.dirname, '..');
 const check = process.argv.includes('--check');
@@ -301,9 +301,9 @@ const scriptureOf: Record<Locale, string> = { 'es-MX': 'es', 'es-ES': 'es', 'en-
 emit(
   'vectors/queues.json',
   locales.flatMap((locale) => {
-    const manifest = readJson<AudioManifest>(`app/assets/audio/${locale}/manifest.json`);
+    const manifest = readJson<AudioManifest>(`shared/audio/${locale}/manifest.json`);
     const scripture = readJson<Pick<AudioManifest, 'tracks'>>(
-      `app/assets/audio/scripture-${scriptureOf[locale]}/manifest.json`,
+      `shared/audio/scripture-${scriptureOf[locale]}/manifest.json`,
     );
     const texts = passagesOf(scriptureOf[locale] as 'es' | 'en' | 'la');
     return [0, 1, 5].flatMap((pauseSeconds) =>
@@ -334,10 +334,8 @@ emit(
 emit(
   'vectors/auxilium.json',
   locales.flatMap((locale) => {
-    const manifest = readJson<AuxiliumManifest>(
-      `app/assets/audio/auxilium-${scriptureOf[locale]}/manifest.json`,
-    );
-    const rosary = readJson<AudioManifest>(`app/assets/audio/${locale}/manifest.json`);
+    const manifest = readJson<AuxiliumManifest>(`shared/audio/auxilium-${scriptureOf[locale]}/manifest.json`);
+    const rosary = readJson<AudioManifest>(`shared/audio/${locale}/manifest.json`);
     const timing = { pauseMs: 3000, responseGapMs: 450, afterAnnounceMs: 4000 };
     return [0, 1, 2, 3, 4, 5, 6].map((weekday) => ({
       locale,
@@ -354,9 +352,9 @@ const scriptureText = (locale: Locale) => (ref: string) => passage(ref, locale)?
 emit(
   'vectors/watch-packs.json',
   locales.flatMap((locale) => {
-    const manifest = readJson<AudioManifest>(`app/assets/audio/${locale}/manifest.json`);
+    const manifest = readJson<AudioManifest>(`shared/audio/${locale}/manifest.json`);
     const { tracks } = readJson<{ tracks: Record<string, ManifestTrack> }>(
-      `app/assets/audio/scripture-${scriptureOf[locale]}/manifest.json`,
+      `shared/audio/scripture-${scriptureOf[locale]}/manifest.json`,
     );
     const turns: (Record<string, number> | null)[] = [null, {}, { 'luminous-1-baptism': 1 }];
     return turns.map((counts) => {
