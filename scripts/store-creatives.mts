@@ -9,8 +9,9 @@
  * Run: pnpm store:creatives  → store/apple/{es-MX,en-US}/{header,search}/01-*.png
  *                               store/google/{es-419,en-US}/images/featureGraphic/1.png
  *      pnpm store:creatives --guides  → the same with the safe areas outlined, in store/preview/
+ *      pnpm store:creatives search    → only that one (header, search or feature)
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -25,7 +26,11 @@ const folders: Record<Lang, string> = { es: 'es-MX', en: 'en-US' };
 
 const file = (path: string) => pathToFileURL(join(root, path)).href;
 const raw = (lang: Lang, name: string) => file(`store/raw/${lang}/${name}.png`);
-const painting = (name: string) => file(`_design/originals/${name}.jpg`);
+/** The full-size work when it is on this machine, or the copy the apps carry. */
+const painting = (name: string) => {
+  const original = `_design/originals/${name}.jpg`;
+  return file(existsSync(join(root, original)) ? original : `shared/mysteries/${name}.jpg`);
+};
 const fonts = {
   serif: file('site/node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2'),
   serifItalic: file(
@@ -141,7 +146,8 @@ function search(c: Creative, lang: Lang): string {
 const browser = await chromium.launch();
 const temp = join(root, 'store/.render');
 mkdirSync(temp, { recursive: true });
-for (const c of creatives) {
+const wanted = creatives.filter((c) => process.argv.includes(c.name));
+for (const c of wanted.length > 0 ? wanted : creatives) {
   const tab = await browser.newPage({ viewport: { width: c.width, height: c.height }, deviceScaleFactor: 1 });
   for (const lang of ['es', 'en'] as const) {
     const html = join(temp, `${c.name}-${lang}.html`);

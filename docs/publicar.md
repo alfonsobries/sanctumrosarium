@@ -48,3 +48,19 @@ identificador debe tenerlo asignado en el portal de Apple Developer.
 
 - iOS: `ios/build/release/<versión>-<build>/app.ipa`, con el archivo de Xcode y sus símbolos al lado.
 - Android: `android/app/build/outputs/bundle/release/app-release.aab`.
+
+## Fichas de las tiendas
+
+Los textos y las imágenes viven en `store/`, por tienda e idioma. Las imágenes se rehacen con
+la app de depuración instalada en un simulador o emulador:
+
+```sh
+pnpm store:captures iphone "<simulador>"   # también ipad, watch, android y tablet
+pnpm store:frames --preview                # y con --ipad, --android o --tablet
+pnpm store:creatives search
+```
+
+- El reloj se captura con su iPhone encendido. Sus dos capturas, `watch-beads` y `watch-text`,
+  van sin marco en `APP_WATCH_SERIES_10`. El simulador puede dejar a la vista la marca de la
+  corona sobre el nombre del misterio: en ese caso se repite la captura.
+- `--preview` deja en `store/preview/` una hoja con toda la serie para revisarla de un vistazo.

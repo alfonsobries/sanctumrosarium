@@ -26,6 +26,7 @@
     "site": "pnpm --filter site dev",
     "site:build": "pnpm --filter site build",
     "site:test": "pnpm --filter site test",
+    "store:captures": "scripts/store-captures.sh",
     "store:frames": "tsx scripts/store-frames.mts",
     "store:creatives": "tsx scripts/store-creatives.mts"
   },
