@@ -2,7 +2,7 @@ La app está hecha de nuevo, con más formas de rezar:
 
 - Reza cuenta a cuenta desde la pantalla bloqueada.
 - Un widget con los misterios de hoy y un botón en el Centro de Control.
-- "Rezar el Rosario", "Solo una decena" y "Seguir el Rosario", con Siri o desde la búsqueda.
+- Dile a Siri "Reza el Rosario en Rosarium", o búscalo para rezar completo, solo una decena o seguir donde ibas.
 - En el Apple Watch, los misterios de hoy en la carátula.
 - El diario anota las decenas que rezaste, aunque el Rosario quede a medias.
 - Pantallas pensadas para el iPad y para rezar con el teléfono de lado.
