@@ -23,6 +23,13 @@ print(named[0]["udid"] if named else "")
 xcodebuild build -project SanctumRosarium.xcodeproj -scheme SanctumRosarium -destination "id=$id" \
     -derivedDataPath build/derived -quiet
 xcrun simctl bootstatus "$id" -b >/dev/null
-open -a Simulator --args -CurrentDeviceUDID "$id"
+# Its window comes from one app or the other, depending on the version of Xcode.
+apps="$(xcode-select -p)/../Applications"
+for viewer in "$apps/DeviceHub.app" "$(xcode-select -p)/Applications/Simulator.app"; do
+    if [ -d "$viewer" ]; then
+        open "$viewer"
+        break
+    fi
+done
 xcrun simctl install "$id" build/derived/Build/Products/Debug-iphonesimulator/SanctumRosarium.app
 xcrun simctl launch --terminate-running-process "$id" app.sanctamaria "$@"
