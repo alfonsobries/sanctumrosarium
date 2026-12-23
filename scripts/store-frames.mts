@@ -268,10 +268,12 @@ for (const lang of ['es', 'en'] as const) {
         );
   mkdirSync(out, { recursive: true });
   const shots: string[] = [];
-  // The watch frame is for the iPhone set: the others show only their own device.
-  for (const [index, frame] of frames
-    .filter((f) => !(ipad || android || duo) || f.name !== 'watch')
-    .entries()) {
+  // The watch frame is for the iPhone set: the others show only their own device. On an iPad the
+  // journal is a small calendar on an empty page.
+  const shown = frames.filter(
+    ({ name }) => (name !== 'watch' || !(ipad || android || duo)) && (name !== 'journal' || slate || !ipad),
+  );
+  for (const [index, frame] of shown.entries()) {
     const html = join(temp, `${lang}-${frame.name}.html`);
     writeFileSync(html, page(frame, lang, index));
     await tab.goto(pathToFileURL(html).href, { waitUntil: 'load' });
