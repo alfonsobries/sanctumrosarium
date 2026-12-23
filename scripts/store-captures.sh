@@ -71,6 +71,8 @@ android() {
   $adb $demo clock -e hhmm 0941 >/dev/null
   $adb $demo battery -e level 100 -e plugged false >/dev/null
   $adb $demo network -e mobile hide >/dev/null
+  # Apart from the line above: together, the bar shows two.
+  $adb $demo network -e wifi show -e level 4 -e fully true >/dev/null
   $adb $demo notifications -e visible false >/dev/null
   for lang in es en; do
     mkdir -p "$folder$lang"
