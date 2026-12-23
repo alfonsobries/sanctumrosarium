@@ -24,10 +24,10 @@ nonisolated struct TodayEntry: TimelineEntry {
 }
 
 nonisolated struct TodayProvider: TimelineProvider {
-  func placeholder(in context: Context) -> TodayEntry { entry(Date(), context) }
+  func placeholder(in context: Context) -> TodayEntry { entries([Date()], context)[0] }
 
   func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
-    completion(entry(Date(), context))
+    completion(entries([Date()], context)[0])
   }
 
   /// A week ahead, one entry per day: the calendar decides, so nothing else wakes it up.
@@ -35,22 +35,26 @@ nonisolated struct TodayProvider: TimelineProvider {
     let calendar = Calendar.current
     let start = calendar.startOfDay(for: Date())
     let days = (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
-    completion(Timeline(entries: days.map { entry($0, context) }, policy: .atEnd))
+    completion(Timeline(entries: entries(days, context), policy: .atEnd))
   }
 
-  private func entry(_ date: Date, _ context: Context) -> TodayEntry {
+  /// A widget is closed when it takes much memory: each image is read once, at the size shown.
+  private func entries(_ dates: [Date], _ context: Context) -> [TodayEntry] {
     let state = WidgetState.load()
-    let set = MysterySet.of(LocalDate(date), luminous: state.luminous)
-    let mysteries = (try? RosaryContent(directory: Media.content))?.mysteries(of: set) ?? []
+    let content = try? RosaryContent(directory: Media.content)
     let locale = Interface.readingLocale(state.prayerLocale)
     let skin = Skin[state.skin]
-    let isAccessory = [.accessoryRectangular, .accessoryInline, .accessoryCircular].contains(context.family)
-    let artwork = isAccessory ? nil : mysteries.first.flatMap { mystery in
-      skin.artwork.flatMap { Artwork.of(mystery.id, style: $0) }
+    let pixels = [.systemSmall: 480, .systemMedium: 420, .systemLarge: 700][context.family]
+    var images: [MysterySet: UIImage] = [:]
+    return dates.map { date in
+      let set = MysterySet.of(LocalDate(date), luminous: state.luminous)
+      let mysteries = content?.mysteries(of: set) ?? []
+      if images[set] == nil, let pixels, let style = skin.artwork, let first = mysteries.first {
+        images[set] = Artwork.of(first.id, style: style).flatMap { ImageStore.decode(Media.mystery($0), pixels: pixels) }
+      }
+      return TodayEntry(
+        date: date, set: set, titles: mysteries.map { $0.title(in: locale) }, skin: skin, image: images[set])
     }
-    return TodayEntry(
-      date: date, set: set, titles: mysteries.map { $0.title(in: locale) }, skin: skin,
-      image: artwork.flatMap { ImageStore.decode(Media.mystery($0), pixels: 700) })
   }
 }
 
