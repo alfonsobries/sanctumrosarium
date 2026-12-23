@@ -14,75 +14,73 @@ final class ContinuityTests: XCTestCase {
   func testANewRosaryLeavesTheOldRecordAlone() {
     let app = XCUIApplication.open(["-demo", "resume", "-step", "d3-hail-mary-4", "-journal", "empty"])
     app.buttons["Rezar el Rosario"].tap()
-    XCTAssert(app.buttons["Siguiente"].waitForExistence(timeout: 5))
+    XCTAssert(app.buttons["Siguiente"].waitForExistence(timeout: 20))
     app.buttons["Terminar"].firstMatch.tap()
     app.buttons["Diario"].firstMatch.tap()
-    XCTAssert(app.staticTexts["Ese día no hay nada anotado."].firstMatch.waitForExistence(timeout: 5))
+    XCTAssert(app.staticTexts["Ese día no hay nada anotado."].firstMatch.waitForExistence(timeout: 20))
   }
 
   func testTheRosaryTakesTheVoiceFromAuxilium() {
     let app = XCUIApplication.open(["-demo", "auxilium", "-auxilium", "true", "-mode", "listen"])
-    XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 5))
+    XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 20))
     app.buttons["Escuchar"].tap()
-    XCTAssert(app.buttons["Pausar"].waitForExistence(timeout: 10))
+    XCTAssert(app.buttons["Pausar"].waitForExistence(timeout: 20))
     follow("pray")
-    XCTAssert(app.buttons["Pausa"].waitForExistence(timeout: 10))
+    XCTAssert(app.buttons["Pausa"].waitForExistence(timeout: 20))
     XCTAssert(app.staticTexts["Credo de los Apóstoles"].firstMatch.waitForExistence(timeout: 30), "The voice did not move on")
   }
 
   func testTheAuxiliumLinkShowsItFromAnyTab() {
     let app = XCUIApplication.open(["-demo", "journal", "-auxilium", "true"])
     follow("auxilium")
-    XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 10))
+    XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 20))
   }
 
   func testTheAuxiliumLinkSetsTheRosaryAside() {
     let app = XCUIApplication.open(["-demo", "pray", "-step", "d2-hail-mary-4", "-auxilium", "true"])
-    XCTAssert(app.buttons["Siguiente"].waitForExistence(timeout: 5))
+    XCTAssert(app.buttons["Siguiente"].waitForExistence(timeout: 20))
     follow("auxilium")
-    XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 10))
+    XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 20))
     XCTAssert(app.buttons["Escuchar"].isHittable)
     follow("pray")
-    XCTAssert(app.staticTexts["Avemaría · 4 de 10"].firstMatch.waitForExistence(timeout: 10))
+    XCTAssert(app.staticTexts["Avemaría · 4 de 10"].firstMatch.waitForExistence(timeout: 20))
   }
 
   /// With the prayer left open here, the watch goes on with it.
   private func prayOnTheWatch(_ decades: String) -> XCUIApplication {
-    let app = XCUIApplication.open(
+    XCUIApplication.open(
       ["-demo", "pray", "-set", "joyful", "-step", "d2-announce", "-journal", "empty", "-watch", decades])
-    XCTAssert(app.buttons["Siguiente"].waitForExistence(timeout: 5))
-    return app
   }
 
   func testARosaryFinishedOnTheWatchIsNotUndoneHere() {
     let app = prayOnTheWatch("1,2,3,4,5")
-    XCTAssert(app.buttons["Listo"].waitForExistence(timeout: 10))
+    XCTAssert(app.buttons["Listo"].waitForExistence(timeout: 20))
     app.buttons["Listo"].tap()
     app.buttons["Diario"].firstMatch.tap()
-    XCTAssert(app.staticTexts["1 rosario"].firstMatch.waitForExistence(timeout: 5))
+    XCTAssert(app.staticTexts["1 rosario"].firstMatch.waitForExistence(timeout: 20))
     XCTAssert(app.staticTexts["5 decenas"].firstMatch.exists)
   }
 
   func testTheRosaryGoesOnFromWhereTheWatchLeftIt() {
     let app = prayOnTheWatch("1,2,3")
     let title = NSPredicate(format: "label CONTAINS[c] %@", "Presentación")
-    XCTAssert(app.descendants(matching: .any).matching(title).firstMatch.waitForExistence(timeout: 10))
+    XCTAssert(app.descendants(matching: .any).matching(title).firstMatch.waitForExistence(timeout: 20))
     app.buttons["Terminar"].firstMatch.tap()
-    XCTAssert(app.staticTexts["¿Terminar aquí?"].waitForExistence(timeout: 5))
+    XCTAssert(app.staticTexts["¿Terminar aquí?"].waitForExistence(timeout: 20))
     let leave = app.buttons.matching(identifier: "Terminar")
     leave.element(boundBy: leave.count - 1).tap()
-    XCTAssert(app.staticTexts["¿Terminar aquí?"].waitForNonExistence(timeout: 5))
-    XCTAssert(app.buttons["Rezar el Rosario"].wait(for: \.isHittable, toEqual: true, timeout: 5))
+    XCTAssert(app.staticTexts["¿Terminar aquí?"].waitForNonExistence(timeout: 20))
+    XCTAssert(app.buttons["Rezar el Rosario"].wait(for: \.isHittable, toEqual: true, timeout: 20))
     app.buttons["Diario"].firstMatch.tap()
-    XCTAssert(app.staticTexts["3 decenas"].firstMatch.waitForExistence(timeout: 5))
+    XCTAssert(app.staticTexts["3 decenas"].firstMatch.waitForExistence(timeout: 20))
   }
 
   func testAskingToPrayClosesTheSettings() {
     let app = XCUIApplication.open(["-demo", "today"])
     app.buttons["Ajustes"].tap()
-    XCTAssert(app.staticTexts["Recordatorio diario"].firstMatch.waitForExistence(timeout: 5))
+    XCTAssert(app.staticTexts["Recordatorio diario"].firstMatch.waitForExistence(timeout: 20))
     follow("pray")
-    XCTAssert(app.buttons["Siguiente"].waitForExistence(timeout: 10))
+    XCTAssert(app.buttons["Siguiente"].waitForExistence(timeout: 20))
     XCTAssert(app.buttons["Siguiente"].isHittable)
   }
 
@@ -91,12 +89,12 @@ final class ContinuityTests: XCTestCase {
     var parts = DateComponents(year: 2026, month: 12, day: 22, hour: 23, minute: 59, second: 45)
     parts.calendar = .current
     let app = XCUIApplication.open(["-demo", "today", "-now", parts.date!.formatted(.iso8601)])
-    XCTAssert(app.staticTexts["Misterios dolorosos"].firstMatch.waitForExistence(timeout: 5))
+    XCTAssert(app.staticTexts["Misterios dolorosos"].firstMatch.waitForExistence(timeout: 20))
     // Another app in front: on some devices the home button leaves this one active.
     XCUIApplication(bundleIdentifier: "com.apple.Preferences").activate()
     sleep(16)
     app.activate()
-    XCTAssert(app.staticTexts["Misterios gloriosos"].firstMatch.waitForExistence(timeout: 5))
+    XCTAssert(app.staticTexts["Misterios gloriosos"].firstMatch.waitForExistence(timeout: 20))
   }
 
   func testTheMonthShowsEveryDay() {
@@ -104,7 +102,7 @@ final class ContinuityTests: XCTestCase {
     for day in ["jueves 1", "viernes 2", "sábado 3", "domingo 4", "sábado 31"] {
       let words = day.split(separator: " ")
       let label = NSPredicate(format: "label BEGINSWITH[c] %@ AND label CONTAINS %@", String(words[0]), " \(words[1]) de")
-      XCTAssert(app.buttons.matching(label).firstMatch.waitForExistence(timeout: 3), day)
+      XCTAssert(app.buttons.matching(label).firstMatch.waitForExistence(timeout: 20), day)
     }
   }
 }

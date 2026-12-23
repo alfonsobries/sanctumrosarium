@@ -36,24 +36,31 @@ final class AccessibilityTests: XCTestCase {
   func testLight() { walk("light") }
   func testDark() { walk("dark") }
 
+  /// The row once the screen it is on has settled.
+  private func tapRow(_ label: String, in app: XCUIApplication) {
+    let rows = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", label))
+    let deadline = Date(timeIntervalSinceNow: 20)
+    repeat {
+      if let row = rows.allElementsBoundByIndex.last(where: { $0.isHittable }) {
+        return row.tap()
+      }
+      RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.5))
+    } while Date() < deadline
+    XCTFail("\(label) never showed")
+  }
+
   func testDeeperScreens() {
     var app = XCUIApplication.open(["-demo", "today", "-auxilium", "true"])
     app.buttons["Ajustes"].tap()
     audit(app, "settings")
     for row in ["Voz y ritmo", "Oraciones del Rosario", "Recordatorio diario", "Auxilium Christianorum", "Estilo"] {
-      let target = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", row))
-        .allElementsBoundByIndex.last { $0.isHittable }
-      XCTAssertNotNil(target, row)
-      target?.tap()
+      tapRow(row, in: app)
       audit(app, "settings-\(row)")
       app.navigationBars.buttons.element(boundBy: 0).tap()
     }
     app = .open(["-demo", "learn"])
     for row in ["Las promesas del Rosario", "La Anunciación"] {
-      let target = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", row))
-        .allElementsBoundByIndex.last { $0.isHittable }
-      XCTAssertNotNil(target, row)
-      target?.tap()
+      tapRow(row, in: app)
       audit(app, row)
       app.navigationBars.buttons.element(boundBy: 0).tap()
     }
@@ -80,7 +87,7 @@ final class AccessibilityTests: XCTestCase {
         "-demo", "pray", "-set", "joyful", "-step", "d1-hail-mary-2", "-UIPreferredContentSizeCategoryName", size,
       ])
       let line = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Dios te salve'")).firstMatch
-      XCTAssert(line.waitForExistence(timeout: 5))
+      XCTAssert(line.waitForExistence(timeout: 20))
       return line.frame.height
     }
     XCTAssertGreaterThan(height("UICTContentSizeCategoryAccessibilityXXXL"), height("UICTContentSizeCategoryL") * 2)

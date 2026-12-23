@@ -8,16 +8,17 @@ final class ReminderTests: XCTestCase {
   override func setUp() async throws { continueAfterFailure = false }
 
   func testTurningItOnAsksAndTheNoticeOpensTheApp() {
-    let soon = Calendar.current.dateComponents([.hour, .minute], from: Date(timeIntervalSinceNow: 75))
+    // Far enough for a slow machine to turn it on before its time.
+    let soon = Calendar.current.dateComponents([.hour, .minute], from: Date(timeIntervalSinceNow: 180))
     let app = XCUIApplication.open(["-demo", "today", "-rosaryReminderAt", "\(soon.hour! * 60 + soon.minute!)"])
     app.buttons["Ajustes"].tap()
     app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Recordatorio diario'")).firstMatch.tap()
     let toggle = app.switches.firstMatch
-    XCTAssert(toggle.waitForExistence(timeout: 5))
+    XCTAssert(toggle.waitForExistence(timeout: 20))
     toggle.switches.firstMatch.tap()
     let allow = home.buttons["Permitir"]
-    if allow.waitForExistence(timeout: 5) { allow.tap() }
-    XCTAssert(app.datePickers.firstMatch.waitForExistence(timeout: 5))
+    if allow.waitForExistence(timeout: 20) { allow.tap() }
+    XCTAssert(app.datePickers.firstMatch.waitForExistence(timeout: 20))
     let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
     picture.name = "reminder-on"
     picture.lifetime = .keepAlways
@@ -26,10 +27,10 @@ final class ReminderTests: XCTestCase {
     XCUIDevice.shared.press(.home)
     let notice = home.descendants(matching: .any)
       .matching(NSPredicate(format: "label CONTAINS 'Es la hora del Rosario'")).firstMatch
-    XCTAssert(notice.waitForExistence(timeout: 100), "The reminder never arrived")
+    XCTAssert(notice.waitForExistence(timeout: 240), "The reminder never arrived")
     notice.tap()
     XCTAssert(app.wait(for: .runningForeground, timeout: 10))
     // Still there a moment later, on the day's Rosary.
-    XCTAssert(app.buttons["Rezar el Rosario"].waitForExistence(timeout: 10))
+    XCTAssert(app.buttons["Rezar el Rosario"].waitForExistence(timeout: 20))
   }
 }

@@ -4,6 +4,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/../ios"
 id="$(../scripts/ios-simulator.sh "${1:-}")"
+result="$(mktemp -d)/screens.xcresult"
 xcodebuild test -project SanctumRosarium.xcodeproj -scheme SanctumRosarium -destination "id=$id" \
-    -derivedDataPath build/derived -quiet -skip-testing:SanctumRosariumUITests/TourTests \
-    -retry-tests-on-failure -test-iterations 2
+    -derivedDataPath build/derived -resultBundlePath "$result" -quiet \
+    -skip-testing:SanctumRosariumUITests/TourTests -retry-tests-on-failure -test-iterations 2 || {
+    echo "What failed:" >&2
+    xcrun xcresulttool get test-results summary --path "$result" | python3 -c '
+import json, sys
+for failure in json.load(sys.stdin).get("testFailures", []):
+    print(" ", failure.get("testName"), "-", failure.get("failureText"))
+' >&2
+    exit 1
+}

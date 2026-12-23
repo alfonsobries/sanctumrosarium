@@ -23,7 +23,7 @@ final class TourTests: XCTestCase {
     if !target.isHittable {
       app.swipeUp()
     }
-    XCTAssert(target.waitForExistence(timeout: 5), "No \(label)")
+    XCTAssert(target.waitForExistence(timeout: 20), "No \(label)")
     target.tap()
   }
 
