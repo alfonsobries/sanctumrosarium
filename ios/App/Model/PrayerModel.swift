@@ -119,7 +119,7 @@ final class PrayerModel {
     let before = session.decadesPrayed(in: steps)
     session.add(entry.prayed ?? DecadeRule.told(nil, count: entry.decades, known: before), in: steps)
     session.activeSeconds = max(session.activeSeconds, Double(entry.durationSeconds))
-    let justMoved = lastMove.map { app.clock().timeIntervalSince($0) < 120 } ?? false
+    let justMoved = app.isPraying && lastMove.map { app.clock().timeIntervalSince($0) < 120 } ?? false
     guard !app.player.isPlaying, !justMoved, !session.isMidDecade(in: steps) else {
       return
     }
