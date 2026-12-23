@@ -8,8 +8,12 @@ id="$(../scripts/ios-simulator.sh "${1:-}")"
 results="${RESULTS:-$(mktemp -d)}"
 mkdir -p "$results"
 result="$results/screens.xcresult"
-xcodebuild test -project SanctumRosarium.xcodeproj -scheme SanctumRosarium -destination "id=$id" \
-    -derivedDataPath build/derived -resultBundlePath "$result" -quiet \
+project=(-project SanctumRosarium.xcodeproj -scheme SanctumRosarium -destination "id=$id" -derivedDataPath build/derived)
+
+# On before the build: one that has just started takes minutes to answer, and that reads as a failure.
+xcrun simctl bootstatus "$id" -b >/dev/null
+xcodebuild build-for-testing "${project[@]}" -quiet
+xcodebuild test-without-building "${project[@]}" -resultBundlePath "$result" -quiet \
     -skip-testing:SanctumRosariumUITests/TourTests -retry-tests-on-failure -test-iterations 2 || {
     echo "What failed:" >&2
     xcrun xcresulttool get test-results summary --path "$result" | python3 -c '
