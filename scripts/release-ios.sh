@@ -7,6 +7,8 @@ need ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_PATH
 key="${ASC_KEY_PATH/#\~/$HOME}"
 [ -f "$key" ] || fail "The App Store Connect key is not at ASC_KEY_PATH"
 
+fresh ios
+
 out="ios/build/release/$version-$build"
 [ ! -e "$out" ] || fail "$out is there already: use another build number or remove it"
 mkdir -p "$out"
@@ -49,7 +51,8 @@ for part in "$app" "$app"/PlugIns/*.appex "$app"/Watch/*.app "$app"/Watch/*.app/
         fail "Signed for development: $part"
     fi
 done
-if strings - "$app/SanctumRosarium" | grep -q "demoEntries\|DemoLaunch"; then
+if strings - "$app/SanctumRosarium" | has "DemoLaunch|demoWatch"; then
     fail "It carries the demo mode"
 fi
+made ios
 echo "$ROOT/$out/app.ipa"

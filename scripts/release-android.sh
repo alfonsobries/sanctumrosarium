@@ -5,6 +5,8 @@
 load "${ROSARIUM_SIGNING:-$HOME/.config/aikit/sanctumrosarium-signing.env}"
 need ROSARIUM_UPLOAD_STORE ROSARIUM_UPLOAD_KEY ROSARIUM_UPLOAD_PASSWORD
 
+fresh android
+
 cd android
 ./gradlew -q :core:test :app:lintRelease :app:bundleRelease :app:assembleRelease \
     -Prosarium.version="$version" -Prosarium.build="$build"
@@ -26,7 +28,8 @@ signer="$("${keytool[@]}" -printcert -jarfile "$bundle" | print)"
 expected="$("${keytool[@]}" -list -v -keystore "$ROSARIUM_UPLOAD_STORE" -alias "$ROSARIUM_UPLOAD_KEY" \
     -storepass:env ROSARIUM_UPLOAD_PASSWORD | print)"
 [ -n "$expected" ] && [ "$signer" = "$expected" ] || fail "The bundle is not signed with the upload key"
-if unzip -p "$apk" 'classes*.dex' | LC_ALL=C grep -aq "demo-"; then
+if unzip -p "$apk" 'classes*.dex' | has "demo-|DemoLaunch"; then
     fail "It carries the demo mode"
 fi
+made android
 echo "$PWD/$bundle"
