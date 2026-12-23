@@ -71,6 +71,8 @@ final class ContinuityTests: XCTestCase {
     XCTAssert(app.staticTexts["¿Terminar aquí?"].waitForExistence(timeout: 5))
     let leave = app.buttons.matching(identifier: "Terminar")
     leave.element(boundBy: leave.count - 1).tap()
+    XCTAssert(app.staticTexts["¿Terminar aquí?"].waitForNonExistence(timeout: 5))
+    XCTAssert(app.buttons["Rezar el Rosario"].wait(for: \.isHittable, toEqual: true, timeout: 5))
     app.buttons["Diario"].firstMatch.tap()
     XCTAssert(app.staticTexts["3 decenas"].firstMatch.waitForExistence(timeout: 5))
   }
