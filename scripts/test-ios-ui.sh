@@ -1,7 +1,7 @@
 #!/bin/bash
 # Prays, leaves and comes back on a simulator, and audits every screen's accessibility.
 #   scripts/test-ios-ui.sh ["iPad Pro"]
-# With RESULTS=<folder>, the pictures and recordings of what failed stay in its `failures`.
+# With RESULTS=<folder>, a failed run leaves its pictures, recordings and log in its `failures`.
 set -euo pipefail
 cd "$(dirname "$0")/../ios"
 id="$(../scripts/ios-simulator.sh "${1:-}")"
@@ -17,6 +17,9 @@ import json, sys
 for failure in json.load(sys.stdin).get("testFailures", []):
     print(" ", failure.get("testName"), "-", failure.get("failureText"))
 ' >&2
-    xcrun xcresulttool export attachments --only-failures --path "$result" --output-path "$results/failures" >/dev/null
+    xcrun xcresulttool export attachments --path "$result" --output-path "$results/failures" >/dev/null
+    xcrun simctl spawn "$id" log show --last 60m --style compact --predicate \
+        'subsystem == "app.sanctamaria" OR (subsystem == "com.apple.UserNotifications" AND eventMessage CONTAINS "app.sanctamaria]")' \
+        >"$results/failures/notices.log" 2>/dev/null || true
     exit 1
 }
