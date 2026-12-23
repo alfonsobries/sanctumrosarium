@@ -70,10 +70,25 @@ final class Reminders: NSObject {
         content.sound = .default
         content.userInfo = ["url": reminder.url.absoluteString]
         let time = DateComponents(hour: reminder.minutes / 60, minute: reminder.minutes % 60)
-        try? await center.add(
+        await add(
           UNNotificationRequest(
             identifier: reminder.id, content: content,
             trigger: UNCalendarNotificationTrigger(dateMatching: time, repeats: true)))
+      }
+    }
+  }
+
+  /// Right after the permission is given for the first time, the system can still refuse the
+  /// request for a moment: without another try, the first notice would never come.
+  private func add(_ request: UNNotificationRequest) async {
+    for wait in [0.5, 1, 2, 4, 0] {
+      do {
+        return try await center.add(request)
+      } catch {
+        AppModel.log.error("The reminder \(request.identifier) was refused: \(error)")
+      }
+      guard wait > 0, (try? await Task.sleep(for: .seconds(wait))) != nil else {
+        return
       }
     }
   }
