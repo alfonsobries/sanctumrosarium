@@ -70,6 +70,7 @@ import app.sanctamaria.design.Muted
 import app.sanctamaria.design.Page
 import app.sanctamaria.design.Segments
 import app.sanctamaria.design.Symbol
+import app.sanctamaria.design.isTextLarge
 import app.sanctamaria.model.PrayerModel
 import kotlin.math.abs
 
@@ -171,7 +172,9 @@ private fun Praying(prayer: PrayerModel, onClose: () -> Unit) {
                         Text(
                             title(prayer, prayer.step),
                             style = theme.type.footnote.merge(theme.type.material.labelLarge),
-                            maxLines = 1,
+                            textAlign = TextAlign.Center,
+                            // Two lines fit in the bar until the system's text is very large.
+                            maxLines = if (isTextLarge()) 1 else 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
