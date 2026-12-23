@@ -108,13 +108,15 @@ struct HomeView: View {
 
   #if DEBUG
   /**
-   * For simulator captures: `-startPraying [step]` opens a session on launch and
-   * `-openSet <set>` opens that set's mysteries.
+   * For simulator captures: `-startPraying [step]` opens a session on launch,
+   * `-openSet <set>` that set's mysteries, and both together that set's session.
    */
   private func startForCapture(set: SetTemplate) {
     let arguments = ProcessInfo.processInfo.arguments
+    var set = set
     if let flag = arguments.firstIndex(of: "-openSet"), arguments.indices.contains(flag + 1), path.isEmpty {
       path = [arguments[flag + 1]]
+      set = ContentStore.shared.set(arguments[flag + 1])
     }
     guard session == nil, let flag = arguments.firstIndex(of: "-startPraying") else {
       return

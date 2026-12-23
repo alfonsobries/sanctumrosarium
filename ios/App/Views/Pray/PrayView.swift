@@ -4,6 +4,7 @@ import SwiftUI
 struct PrayView: View {
   @Environment(AppModel.self) private var app
   @Environment(\.theme) private var theme
+  @Environment(\.horizontalSizeClass) private var width
   let prayer: PrayerModel
   @Environment(\.accessibilityReduceMotion) private var reducesMotion
   @State private var asksToLeave = false
@@ -80,7 +81,7 @@ struct PrayView: View {
         }
       }
       // The bar offers one line unless it is told the width to wrap at.
-      .frame(idealWidth: 184, maxWidth: 184)
+      .frame(idealWidth: width == .regular ? 400 : 184, maxWidth: width == .regular ? 400 : 184)
       .dynamicTypeSize(...DynamicTypeSize.xLarge)
       .accessibilityElement(children: .combine)
       .accessibilityAddTraits(.isHeader)
