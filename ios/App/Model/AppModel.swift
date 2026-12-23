@@ -179,6 +179,20 @@ final class AppModel {
       let position = steps.firstIndex { $0.id == step } ?? 0
       prayer = PrayerModel(SavedSession(plan: plan, position: position), app: self)
     }
+
+    /// As if the watch had gone on with this Rosary and its message arrived now.
+    func demoWatch(_ prayed: Set<Int>) async {
+      guard let journal, let plan = prayer?.plan else {
+        return
+      }
+      var entry = JournalEntry(
+        id: plan.id, kind: .rosary, mysterySet: plan.set, locale: plan.locale, prayedOn: plan.prayedOn,
+        startedAt: plan.startedAt, completedAt: prayed.contains(5) ? clock() : nil, decades: prayed.count,
+        durationSeconds: 900, readings: nil)
+      entry.prayed = prayed
+      try? await receive(entry, in: journal)
+      journalRevision += 1
+    }
   #endif
 
   /// One decade: the next one of today's, so praying them apart completes the Rosary.
@@ -354,6 +368,19 @@ final class AppModel {
     }
   }
 
+  private func receive(_ entry: JournalEntry, in journal: Journal) async throws {
+    try await journal.save(fromWatch: entry)
+    guard let prayer, prayer.plan.id == entry.id else {
+      return
+    }
+    prayer.catchUp(with: entry)
+    // Finished there: on screen it says so, and otherwise nothing is left to resume.
+    if prayer.isFinished, !isPraying {
+      self.prayer = nil
+    }
+    save(prayer.isFinished ? nil : prayer.session)
+  }
+
   private func receiveFromWatch() {
     reopenJournal()
     guard let watch, let journal else {
@@ -364,16 +391,8 @@ final class AppModel {
       for (id, entry) in watch.pending() {
         do {
           if let entry {
-            try await journal.save(fromWatch: entry)
+            try await receive(entry, in: journal)
             received = true
-            if let prayer, prayer.plan.id == entry.id {
-              prayer.catchUp(with: entry)
-              // Finished there: on screen it says so, and otherwise nothing is left to resume.
-              if prayer.isFinished, !isPraying {
-                self.prayer = nil
-              }
-              save(prayer.isFinished ? nil : prayer.session)
-            }
           }
           watch.acknowledge(id)
         } catch {

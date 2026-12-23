@@ -36,6 +36,45 @@ final class ContinuityTests: XCTestCase {
     XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 10))
   }
 
+  func testTheAuxiliumLinkSetsTheRosaryAside() {
+    let app = XCUIApplication.open(["-demo", "pray", "-step", "d2-hail-mary-4", "-auxilium", "true"])
+    XCTAssert(app.buttons["Siguiente"].waitForExistence(timeout: 5))
+    follow("auxilium")
+    XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 10))
+    XCTAssert(app.buttons["Escuchar"].isHittable)
+    follow("pray")
+    XCTAssert(app.staticTexts["Avemaría · 4 de 10"].firstMatch.waitForExistence(timeout: 10))
+  }
+
+  /// With the prayer left open here, the watch goes on with it.
+  private func prayOnTheWatch(_ decades: String) -> XCUIApplication {
+    let app = XCUIApplication.open(
+      ["-demo", "pray", "-set", "joyful", "-step", "d2-announce", "-journal", "empty", "-watch", decades])
+    XCTAssert(app.buttons["Siguiente"].waitForExistence(timeout: 5))
+    return app
+  }
+
+  func testARosaryFinishedOnTheWatchIsNotUndoneHere() {
+    let app = prayOnTheWatch("1,2,3,4,5")
+    XCTAssert(app.buttons["Listo"].waitForExistence(timeout: 10))
+    app.buttons["Listo"].tap()
+    app.buttons["Diario"].firstMatch.tap()
+    XCTAssert(app.staticTexts["1 rosario"].firstMatch.waitForExistence(timeout: 5))
+    XCTAssert(app.staticTexts["5 decenas"].firstMatch.exists)
+  }
+
+  func testTheRosaryGoesOnFromWhereTheWatchLeftIt() {
+    let app = prayOnTheWatch("1,2,3")
+    let title = NSPredicate(format: "label CONTAINS[c] %@", "Presentación")
+    XCTAssert(app.descendants(matching: .any).matching(title).firstMatch.waitForExistence(timeout: 10))
+    app.buttons["Terminar"].firstMatch.tap()
+    XCTAssert(app.staticTexts["¿Terminar aquí?"].waitForExistence(timeout: 5))
+    let leave = app.buttons.matching(identifier: "Terminar")
+    leave.element(boundBy: leave.count - 1).tap()
+    app.buttons["Diario"].firstMatch.tap()
+    XCTAssert(app.staticTexts["3 decenas"].firstMatch.waitForExistence(timeout: 5))
+  }
+
   func testAskingToPrayClosesTheSettings() {
     let app = XCUIApplication.open(["-demo", "today"])
     app.buttons["Ajustes"].tap()

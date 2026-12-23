@@ -5,12 +5,15 @@ import android.content.Intent
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
 import androidx.core.net.toUri
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -97,6 +100,23 @@ class ContinuityTest {
         Thread.sleep(1000)
         compose.waitForIdle()
         assertEquals(target, onMain { app.model.prayer!!.position })
+    }
+
+    @Test
+    fun quickSwipesPastTheGloryBeCountTheDecade() {
+        open("demo" to "pray", "step" to "d1-hail-mary-9")
+        compose.waitForIdle()
+        val start = onMain { app.model.prayer!!.position }
+        // Each swipe catches the page before it has settled.
+        compose.mainClock.autoAdvance = false
+        repeat(5) {
+            compose.onNode(hasScrollToIndexAction()).performTouchInput { swipeLeft(durationMillis = 60) }
+            compose.mainClock.advanceTimeBy(100)
+        }
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        assertTrue(onMain { app.model.prayer!!.position } > start + 2)
+        assertEquals(1, onMain { app.model.prayer!!.decades })
     }
 
     @Test

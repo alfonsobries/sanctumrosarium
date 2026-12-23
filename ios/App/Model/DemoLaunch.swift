@@ -9,7 +9,8 @@
   /// The first value is the screen: welcome, today, learn, journal, pray, begin... The rest
   /// are settings by their stored name (`-prayerLocale la`, `-litany true`), `-now` for the
   /// clock, and `-journal empty` for someone who has never prayed. `-store name` keeps the
-  /// data between launches, to close the app midway and come back.
+  /// data between launches, to close the app midway and come back. `-watch 1,2` has the watch
+  /// report those decades of the Rosary in hand after a moment.
   struct DemoLaunch {
     private let values: [String: String]
 
@@ -57,6 +58,12 @@
         let set = values["set"].flatMap(MysterySet.init) ?? app.todaySet
         app.prepareDemo(set, scope: values["decade"].flatMap(Int.init).map(Scope.decade) ?? .full, step: values["step"])
         app.isPraying = values["demo"] == "pray"
+        if let watch = values["watch"] {
+          Task {
+            try? await Task.sleep(for: .seconds(4))
+            await app.demoWatch(Set(watch.split(separator: ",").compactMap { Int($0) }))
+          }
+        }
       default: break
       }
       return app
