@@ -8,7 +8,8 @@
 
 ## Checklist
 
-- [ ] `pnpm typecheck`, `pnpm test` and `pnpm --filter app test` pass
-- [ ] New or changed copy is in every locale
+- [ ] `pnpm typecheck`, `pnpm test` and `pnpm native:check` pass
+- [ ] `pnpm ios:test` and `pnpm android:test` pass, for the apps it touches
+- [ ] New or changed copy is in Spanish and English
 - [ ] New or changed prayer texts are in `content/` with their source
-- [ ] `runtimeVersion` raised if the native layer or the watch changed
+- [ ] Both apps have the change, or it says why one does not

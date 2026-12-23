@@ -1,0 +1,50 @@
+# Publicar
+
+Los paquetes de tienda se compilan y firman en una Mac. Los comandos no suben nada: dejan el
+archivo listo y revisado.
+
+```sh
+pnpm ios:release 2.0.0 100
+pnpm android:release 2.0.0 100
+```
+
+El primer valor es la versión y el segundo el número de build, que debe ser mayor que el
+último que tenga cada tienda. Los dos comandos exigen que no haya cambios sin guardar en git y
+se detienen si el paquete trae otra versión, el modo de demostración o una firma equivocada.
+
+## Llaves
+
+Viven fuera del repo, en archivos de variables de shell. Ninguna se sube a git.
+
+### Android
+
+`~/.config/aikit/sanctumrosarium-signing.env`, u otro archivo indicado en `ROSARIUM_SIGNING`:
+
+| Variable                   | Qué es                                  |
+| -------------------------- | --------------------------------------- |
+| `ROSARIUM_UPLOAD_STORE`    | Ruta del almacén con la clave de subida |
+| `ROSARIUM_UPLOAD_KEY`      | Nombre de la clave dentro del almacén   |
+| `ROSARIUM_UPLOAD_PASSWORD` | Contraseña del almacén y de la clave    |
+
+Google Play firma lo que la gente descarga; la clave de subida solo prueba quién lo envía. Si
+se pierde o cambia, se pide el cambio en Play Console, en la firma de la app, con el
+certificado de la clave nueva.
+
+### iPhone y Apple Watch
+
+`~/.config/aikit/app-stores.env`, u otro archivo indicado en `APP_STORE_CONNECT`:
+
+| Variable        | Qué es                                                   |
+| --------------- | -------------------------------------------------------- |
+| `ASC_KEY_ID`    | Identificador de la llave de equipo de App Store Connect |
+| `ASC_ISSUER_ID` | Identificador del emisor                                 |
+| `ASC_KEY_PATH`  | Ruta del archivo `.p8`                                   |
+
+Xcode crea con esa llave los certificados y perfiles que falten. Lo que no puede hacer es
+asignar el grupo `group.app.sanctamaria`, que comparten la app, el reloj y sus widgets: cada
+identificador debe tenerlo asignado en el portal de Apple Developer.
+
+## Qué deja cada comando
+
+- iOS: `ios/build/release/<versión>-<build>/app.ipa`, con el archivo de Xcode y sus símbolos al lado.
+- Android: `android/app/build/outputs/bundle/release/app-release.aab`.
