@@ -28,8 +28,6 @@ signer="$("${keytool[@]}" -printcert -jarfile "$bundle" | print)"
 expected="$("${keytool[@]}" -list -v -keystore "$ROSARIUM_UPLOAD_STORE" -alias "$ROSARIUM_UPLOAD_KEY" \
     -storepass:env ROSARIUM_UPLOAD_PASSWORD | print)"
 [ -n "$expected" ] && [ "$signer" = "$expected" ] || fail "The bundle is not signed with the upload key"
-if unzip -p "$apk" 'classes*.dex' | has "demo-|DemoLaunch"; then
-    fail "It carries the demo mode"
-fi
+unzip -p "$apk" 'classes*.dex' | without_demo
 made android
 echo "$PWD/$bundle"

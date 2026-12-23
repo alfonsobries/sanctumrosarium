@@ -18,6 +18,7 @@ build="${2:-}"
 # repeated one, but only after the upload.
 fresh() {
     local tag last=99
+    git fetch --quiet --tags origin || fail "The tags of earlier builds could not be read from the server"
     for tag in $(git tag --list "$1/*"); do
         [ "${tag##*-}" -le "$last" ] || last="${tag##*-}"
     done
@@ -28,10 +29,11 @@ made() {
     git tag "$1/$version-$build"
 }
 
-# Reads everything it is given: stopping at the first match would break the pipe, and with
-# pipefail that reads as no match.
-has() {
-    [ "$(LC_ALL=C grep -acE "$1" || true)" -gt 0 ]
+# Looks for the demo mode in what it is given. If that could not be read, it fails as well.
+without_demo() {
+    local found
+    found="$(LC_ALL=C grep -acE "DemoLaunch|demoWatch|startFromWatchFace|demo-")" || [ "$found" = 0 ] || fail "The package could not be read"
+    [ "$found" = 0 ] || fail "It carries the demo mode"
 }
 
 # Keys and passwords live outside the repository, in files of shell variables.

@@ -18,7 +18,7 @@ run() {
     local log="$out/$1.log"
     shift
     "$@" >"$log" 2>&1 || {
-        grep -E "error:" "$log" | sort -u | head -20 >&2
+        grep -E "error:" "$log" | sort -u | head -20 >&2 || true
         fail "It failed: $log"
     }
 }
@@ -51,8 +51,6 @@ for part in "$app" "$app"/PlugIns/*.appex "$app"/Watch/*.app "$app"/Watch/*.app/
         fail "Signed for development: $part"
     fi
 done
-if strings - "$app/SanctumRosarium" | has "DemoLaunch|demoWatch"; then
-    fail "It carries the demo mode"
-fi
+find "$app" -type f -perm -u+x -exec cat {} + | strings - | without_demo
 made ios
 echo "$ROOT/$out/app.ipa"

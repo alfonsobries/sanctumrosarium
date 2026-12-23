@@ -10,8 +10,8 @@ pnpm android:release 2.0.0 100
 
 El primer valor es la versión y el segundo el número de build. Cada paquete terminado deja una
 etiqueta de git (`ios/2.0.0-100`), y el siguiente debe llevar un número mayor. Al subirlo a la
-tienda, sube también la etiqueta con `git push origin <etiqueta>`. Los dos comandos exigen que no haya cambios sin guardar en git y
-se detienen si el paquete trae otra versión, el modo de demostración o una firma equivocada.
+tienda, sube también la etiqueta con `git push origin <etiqueta>`. Los dos comandos
+leen las etiquetas del servidor, exigen que no haya cambios sin guardar en git y se detienen si el paquete trae otra versión, el modo de demostración o una firma equivocada.
 
 ## Llaves
 
