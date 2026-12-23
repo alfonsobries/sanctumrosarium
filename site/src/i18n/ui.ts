@@ -219,6 +219,7 @@ const es = {
   'legal.updated': 'Última actualización: 8 de octubre de 2026',
   'footer.legal': 'Legal',
 
+  'privacy.updated': 'Última actualización: 22 de diciembre de 2026',
   'privacy.title': 'Aviso de privacidad',
   'privacy.description': 'Sanctum Rosarium no recopila datos: no tiene cuentas, servidor ni analítica. Lo que rezas se queda en tu teléfono y nadie más lo ve.',
 
@@ -457,6 +458,7 @@ const en: Record<Key, string> = {
   'legal.updated': 'Last updated: October 8, 2026',
   'footer.legal': 'Legal',
 
+  'privacy.updated': 'Last updated: December 22, 2026',
   'privacy.title': 'Privacy policy',
   'privacy.description': 'Sanctum Rosarium collects no data: it has no accounts, no server and no analytics. What you pray stays on your phone and nobody else sees it.',
 
