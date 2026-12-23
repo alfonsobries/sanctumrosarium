@@ -47,7 +47,7 @@ for part in "$app" "$app"/PlugIns/*.appex "$app"/Watch/*.app "$app"/Watch/*.app/
     [ "$(plutil -extract CFBundleVersion raw "$part/Info.plist")" = "$build" ] || fail "Another build: $part"
     entitlements="$(codesign -d --entitlements - --xml "$part" 2>/dev/null)"
     grep -q "group.app.sanctamaria" <<<"$entitlements" || fail "Without the shared group: $part"
-    if grep -A1 "get-task-allow" <<<"$entitlements" | grep -q "<true/>"; then
+    if tr -d "[:space:]" <<<"$entitlements" | grep -q "<key>get-task-allow</key><true/>"; then
         fail "Signed for development: $part"
     fi
 done
