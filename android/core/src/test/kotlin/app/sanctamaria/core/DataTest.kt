@@ -360,6 +360,14 @@ class DataTest {
         journal.restore("one")
         assertEquals(1, journal.totals().rosaries)
         assertEquals(entry, journal.find("one"))
+
+        // Saved again it stays removed; praying more of it brings it back.
+        journal.save(entry.copy(id = "two", decades = 2))
+        journal.remove("two")
+        journal.save(entry.copy(id = "two", decades = 2))
+        assertEquals(1, journal.entries(entry.prayedOn, entry.prayedOn).size)
+        journal.save(entry.copy(id = "two", decades = 3))
+        assertEquals(2, journal.entries(entry.prayedOn, entry.prayedOn).size)
     }
 
     /** The files a real installation of the published app wrote. */

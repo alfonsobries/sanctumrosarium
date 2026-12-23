@@ -99,6 +99,7 @@ final class AppModel {
   func becomeActive() {
     refreshDay()
     reopenJournal()
+    receiveFromWatch()
     if isStateUnread {
       do {
         let known = try store.settings()
@@ -185,11 +186,10 @@ final class AppModel {
       guard let journal, let plan = prayer?.plan else {
         return
       }
-      var entry = JournalEntry(
+      let entry = JournalEntry(
         id: plan.id, kind: .rosary, mysterySet: plan.set, locale: plan.locale, prayedOn: plan.prayedOn,
         startedAt: plan.startedAt, completedAt: prayed.contains(5) ? clock() : nil, decades: prayed.count,
-        durationSeconds: 900, readings: nil)
-      entry.prayed = prayed
+        durationSeconds: 900, readings: nil, prayed: prayed)
       try? await receive(entry, in: journal)
       journalRevision += 1
     }
@@ -220,6 +220,11 @@ final class AppModel {
   }
 
   func remove(_ entry: JournalEntry) {
+    // Deleted halfway, it is not offered to go on with either.
+    if prayer?.plan.id == entry.id, !isPraying {
+      prayer = nil
+      save(nil)
+    }
     write { try await $0.remove(entry.id) }
   }
 
@@ -345,16 +350,16 @@ final class AppModel {
     watchSync = Task {
       let counts = await read([:]) { try await $0.readingCounts() }
       let entries = await entries(from: today, to: today)
+      let removed = await read([]) { [today] in try await $0.removed(on: today) }
       guard !Task.isCancelled else {
         return
       }
       let locale = settings.prayerLocale
       let book = book(locale)
-      let prayed = prayer.map { [$0.plan.id: $0.session.decadesPrayed(in: $0.steps)] } ?? [:]
       let readings = WatchPack.readings(of: content.mysteries, gospel: settings.gospel, counts: counts)
       watch.send(
         settings: WatchMessages.settings(settings, book: book, readings: readings),
-        today: WatchMessages.today(today, entries: entries, prayed: prayed))
+        today: WatchMessages.today(today, entries: entries, removed: removed))
       let pack = Media.Pack.rosary(locale)
       let scripture = Media.Pack.scripture(locale)
       let plan = pack.flatMap {
@@ -369,7 +374,7 @@ final class AppModel {
   }
 
   private func receive(_ entry: JournalEntry, in journal: Journal) async throws {
-    try await journal.save(fromWatch: entry)
+    let entry = try await journal.save(entry)
     guard let prayer, prayer.plan.id == entry.id else {
       return
     }
@@ -388,13 +393,13 @@ final class AppModel {
     }
     Task {
       var received = false
-      for (id, entry) in watch.pending() {
+      for (key, entry) in watch.pending() {
         do {
           if let entry {
             try await receive(entry, in: journal)
             received = true
           }
-          watch.acknowledge(id)
+          watch.acknowledge(key)
         } catch {
           Self.log.error("A session from the watch could not be saved: \(error)")
         }
@@ -416,6 +421,9 @@ final class AppModel {
       // The Rosary in hand stays where it was, to be continued.
       if isPraying {
         prayer?.leave()
+        if prayer?.isFinished == true {
+          prayer = nil
+        }
         isPraying = false
       }
       showsLesson = false

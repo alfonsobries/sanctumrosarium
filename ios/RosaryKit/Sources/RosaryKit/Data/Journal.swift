@@ -17,12 +17,13 @@ public struct JournalEntry: Hashable, Identifiable, Sendable {
   public var durationSeconds: Int
   /// Passage read for each mystery, by mystery id.
   public var readings: [String: String]?
-  /// Which decades, when the watch tells. The journal keeps only how many.
+  /// Which decades. Nil when only how many is known, as in entries of earlier versions.
   public var prayed: Set<Int>?
 
   public init(
     id: String, kind: Kind, mysterySet: MysterySet, locale: PrayerLocale, prayedOn: LocalDate,
-    startedAt: Date, completedAt: Date?, decades: Int, durationSeconds: Int, readings: [String: String]?
+    startedAt: Date, completedAt: Date?, decades: Int, durationSeconds: Int, readings: [String: String]?,
+    prayed: Set<Int>? = nil
   ) {
     self.id = id
     self.kind = kind
@@ -34,6 +35,25 @@ public struct JournalEntry: Hashable, Identifiable, Sendable {
     self.decades = decades
     self.durationSeconds = durationSeconds
     self.readings = readings
+    self.prayed = prayed
+  }
+
+  /// The same session as two devices, or two moments, know it. Whatever either prayed counts,
+  /// in whichever order they arrive.
+  func adding(_ other: JournalEntry) -> JournalEntry {
+    var both = other
+    both.completedAt = other.completedAt ?? completedAt
+    both.durationSeconds = max(durationSeconds, other.durationSeconds)
+    both.readings = readings.map { $0.merging(other.readings ?? [:]) { $1 } } ?? other.readings
+    if prayed == nil, other.prayed == nil {
+      both.decades = max(decades, other.decades)
+    } else {
+      let known = prayed ?? DecadeRule.told(nil, count: decades, known: other.prayed ?? [])
+      let all = known.union(other.prayed ?? DecadeRule.told(nil, count: other.decades, known: known))
+      both.prayed = all
+      both.decades = all.count
+    }
+    return both
   }
 }
 
@@ -57,8 +77,8 @@ public struct JournalTotals: Hashable, Sendable {
 
 /// The record of what was prayed. It lives only on this device; nothing leaves it.
 ///
-/// The file is the one every published version has written, in the same place and with the
-/// same schema, so an update finds the journal where it was.
+/// The file is the one every published version has written, in the same place, so an update
+/// finds the journal where it was.
 public actor Journal {
   /// Statement `n` takes the schema from version `n` to `n + 1`. Never edit one that shipped.
   private static let migrations = [
@@ -80,7 +100,8 @@ public actor Journal {
     );
     CREATE INDEX prayers_prayed_on ON prayers (prayed_on);
     CREATE INDEX prayers_dirty ON prayers (dirty);
-    """
+    """,
+    "ALTER TABLE prayers ADD COLUMN prayed TEXT;",
   ]
 
   private let database: Database
@@ -101,19 +122,12 @@ public actor Journal {
     self.now = now
   }
 
-  /// Writes an entry, replacing an earlier state of the same session. What was prayed is
-  /// never taken away: a device that knows less, because the other went on, only adds.
-  public func save(_ entry: JournalEntry) throws {
-    var entry = entry
-    if let earlier = try find(entry.id) {
-      entry.completedAt = entry.completedAt ?? earlier.completedAt
-      if earlier.decades > entry.decades {
-        entry.decades = earlier.decades
-        entry.durationSeconds = max(entry.durationSeconds, earlier.durationSeconds)
-        entry.readings = (earlier.readings ?? [:]).merging(entry.readings ?? [:]) { $1 }
-        entry.readings = entry.readings?.isEmpty == true ? nil : entry.readings
-      }
-    }
+  /// Writes an entry, or adds to what is known of the same session: what was prayed is never
+  /// taken away. One that was removed stays removed, unless more was prayed of it since.
+  /// - Returns: the session as the journal now has it.
+  @discardableResult
+  public func save(_ entry: JournalEntry) throws -> JournalEntry {
+    let entry = try find(entry.id)?.adding(entry) ?? entry
     let readings = try entry.readings.map { readings in
       let encoder = JSONEncoder()
       encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
@@ -123,16 +137,19 @@ public actor Journal {
       """
       INSERT OR REPLACE INTO prayers
         (id, kind, mystery_set, locale, prayed_on, started_at, completed_at, decades,
-         duration_seconds, readings, client_updated_at, deleted_at, dirty)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 1)
+         duration_seconds, readings, client_updated_at, prayed, deleted_at, dirty)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, (SELECT deleted_at FROM prayers WHERE id = ? AND decades >= ?), 1)
       """,
       [
         .text(entry.id), .text(entry.kind.rawValue), .text(entry.mysterySet.rawValue),
         .text(entry.locale.rawValue), .text(entry.prayedOn.description), .text(Timestamp.format(entry.startedAt)),
         entry.completedAt.map { .text(Timestamp.format($0)) } ?? .null, .integer(entry.decades),
         .integer(entry.durationSeconds), readings.map { .text($0) } ?? .null, .text(Timestamp.format(now())),
+        entry.prayed.map { .text($0.sorted().map(String.init).joined(separator: ",")) } ?? .null, .text(entry.id),
+        .integer(entry.decades),
       ]
     )
+    return entry
   }
 
   /// Hides an entry without erasing it, so it can be brought back.
@@ -149,6 +166,13 @@ public actor Journal {
       "UPDATE prayers SET deleted_at = NULL, client_updated_at = ?, dirty = 1 WHERE id = ?",
       [.text(Timestamp.format(now())), .text(id)]
     )
+  }
+
+  /// The entries of a day that were removed, so the watch forgets them too.
+  public func removed(on day: LocalDate) throws -> [String] {
+    try database.query(
+      "SELECT id FROM prayers WHERE deleted_at IS NOT NULL AND prayed_on = ?", [.text(day.description)]
+    ).compactMap { $0["id"]?.text }
   }
 
   public func find(_ id: String) throws -> JournalEntry? {
@@ -228,7 +252,8 @@ public actor Journal {
     return JournalEntry(
       id: id, kind: kind, mysterySet: set, locale: locale, prayedOn: prayedOn, startedAt: startedAt,
       completedAt: row["completed_at"]?.text.flatMap(Timestamp.parse), decades: decades,
-      durationSeconds: row["duration_seconds"]?.integer ?? 0, readings: readings(row["readings"]?.text)
+      durationSeconds: row["duration_seconds"]?.integer ?? 0, readings: readings(row["readings"]?.text),
+      prayed: row["prayed"]?.text.map { Set($0.split(separator: ",").compactMap { Int($0) }) }
     )
   }
 }

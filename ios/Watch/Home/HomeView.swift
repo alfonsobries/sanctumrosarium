@@ -125,11 +125,11 @@ struct HomeView: View {
   /**
    * For simulator captures: `-startPraying [step]` opens a session on launch,
    * `-openSet <set>` that set's mysteries, and both together that set's session.
-   * `-fromFace` does what a tap on the watch face does.
+   * `-startFromWatchFace` does what a tap on the watch face does.
    */
   private func startForCapture(set: SetTemplate) {
     let arguments = ProcessInfo.processInfo.arguments
-    if arguments.contains("-fromFace") {
+    if arguments.contains("-startFromWatchFace") {
       return startFromFace()
     }
     var set = set

@@ -60,6 +60,16 @@ describe('Journal', () => {
     expect(await journal.between('2026-10-01', '2026-10-31')).toHaveLength(0);
   });
 
+  it('keeps a deleted entry deleted when it is saved again, and never takes decades away', async () => {
+    await journal.save(entry());
+    await journal.save(entry({ decades: 2, completedAt: null }));
+    expect(await journal.find('a')).toMatchObject({ decades: 5, completedAt: entry().completedAt });
+
+    await journal.remove('a');
+    await journal.save(entry());
+    expect(await journal.between('2026-10-01', '2026-10-31')).toHaveLength(0);
+  });
+
   it('counts readings per mystery for the Gospel rotation', async () => {
     await journal.save(entry());
     await journal.save(entry({ id: 'b' }));

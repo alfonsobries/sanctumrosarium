@@ -12,10 +12,14 @@ public nonisolated enum DecadeRule {
     return Set((start..<target).compactMap(ending))
   }
 
-  /// The decades another device says were prayed. One that tells only how many means the first ones.
-  public static func told(_ decades: [Int]?, count: Int) -> Set<Int> {
-    let known = Set(decades ?? []).intersection(1...5)
-    return known.count == count ? known : Set((1...5).prefix(max(0, count)))
+  /// The decades another device says were prayed. One that tells only how many means the ones
+  /// already known and then the first ones missing.
+  public static func told(_ decades: [Int]?, count: Int, known: Set<Int> = []) -> Set<Int> {
+    let told = Set(decades ?? []).intersection(1...5)
+    guard told.count != count else {
+      return told
+    }
+    return known.union((1...5).filter { !known.contains($0) }.prefix(max(0, count - known.count)))
   }
 
   /// The decade to go on with: the one after the last prayed, or the first one missing.

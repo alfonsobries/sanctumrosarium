@@ -20,12 +20,11 @@ public enum WatchMessages {
     ]
   }
 
-  /// - Parameter prayed: which decades, for the entries where it is known.
-  public static func today(
-    _ day: LocalDate, entries: [JournalEntry], prayed: [String: Set<Int>] = [:]
-  ) -> [String: Any] {
+  /// - Parameter removed: entries of the day deleted here, for the watch to forget.
+  public static func today(_ day: LocalDate, entries: [JournalEntry], removed: [String] = []) -> [String: Any] {
     [
       "date": day.description,
+      "removed": removed,
       "entries": entries.map { entry in
         var message: [String: Any] = [
           "id": entry.id,
@@ -38,7 +37,7 @@ public enum WatchMessages {
           "durationSeconds": entry.durationSeconds,
         ]
         message["completedAt"] = entry.completedAt.map(Timestamp.format)
-        message["prayed"] = prayed[entry.id]?.sorted()
+        message["prayed"] = entry.prayed?.sorted()
         return message
       },
     ]
@@ -72,30 +71,11 @@ public enum WatchMessages {
       }
       readings = heard
     }
-    var entry = JournalEntry(
+    // A watch that has not updated tells only how many.
+    let prayed = (message["prayed"] as? [Int]).map { Set($0).intersection(1...5) }
+    return JournalEntry(
       id: id, kind: kind, mysterySet: set, locale: locale, prayedOn: prayedOn, startedAt: startedAt,
-      completedAt: completedAt, decades: decades, durationSeconds: Int(seconds.rounded()), readings: readings)
-    if kind == .rosary {
-      entry.prayed = DecadeRule.told(message["prayed"] as? [Int], count: decades)
-    }
-    return entry
-  }
-}
-
-extension Journal {
-  /// Stores a session prayed on the watch. A Rosary continued there reports only the
-  /// passages read there; the ones read before, on the phone, stay in the entry.
-  public func save(fromWatch entry: JournalEntry) throws {
-    var entry = entry
-    if let earlier = try find(entry.id) {
-      // It can arrive late, when the phone has already gone further.
-      guard earlier.decades <= entry.decades else {
-        return
-      }
-      if let readings = earlier.readings {
-        entry.readings = readings.merging(entry.readings ?? [:]) { $1 }
-      }
-    }
-    try save(entry)
+      completedAt: completedAt, decades: decades, durationSeconds: Int(seconds.rounded()), readings: readings,
+      prayed: prayed?.count == decades ? prayed : nil)
   }
 }

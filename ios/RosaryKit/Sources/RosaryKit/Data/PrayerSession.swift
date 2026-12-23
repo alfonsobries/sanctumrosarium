@@ -114,9 +114,17 @@ public struct SavedSession: Codable, Hashable, Sendable {
     prayedDecades = decadesPrayed(in: steps).union(decades)
   }
 
-  /// Goes on right after the last decade prayed.
+  /// In the middle of a decade that is not counted yet: moving away would lose it.
+  public func isMidDecade(in steps: [Step]) -> Bool {
+    let step = steps[position]
+    return !step.isAnnouncement && step.decade.map { !decadesPrayed(in: steps).contains($0) } ?? false
+  }
+
+  /// Goes on with the decade the watch would also go on with, or after the last one.
   public mutating func goOn(in steps: [Step]) {
-    if let last = decadesPrayed(in: steps).max(), let end = steps.indices.last(where: { steps.decadeEnding(at: $0) == last }) {
+    if let next = DecadeRule.next(after: decadesPrayed(in: steps)) {
+      position = steps.firstIndex { $0.isAnnouncement && $0.decade == next } ?? position
+    } else if let end = steps.lastIndex(where: { $0.decade != nil }) {
       position = min(end + 1, steps.count - 1)
     }
   }
@@ -147,7 +155,8 @@ public struct SavedSession: Codable, Hashable, Sendable {
       completedAt: isFinished ? now : nil,
       decades: prayed.count,
       durationSeconds: max(0, Int(activeSeconds.rounded())),
-      readings: heard.isEmpty ? nil : heard
+      readings: heard.isEmpty ? nil : heard,
+      prayed: prayed
     )
   }
 }

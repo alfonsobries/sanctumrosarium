@@ -60,7 +60,8 @@ public class Journal(private val connection: SQLiteConnection, private val now: 
 
     /**
      * Writes an entry, replacing an earlier state of the same session. What was prayed is never
-     * taken away: a session that went back, or that knows less, only adds.
+     * taken away: a session that went back, or that knows less, only adds. One that was removed
+     * stays removed, unless more was prayed of it since.
      */
     public fun save(entry: JournalEntry) {
         val earlier = find(entry.id) ?: return write(entry)
@@ -84,7 +85,8 @@ public class Journal(private val connection: SQLiteConnection, private val now: 
             INSERT OR REPLACE INTO prayers
               (id, kind, mystery_set, locale, prayed_on, started_at, completed_at, decades,
                duration_seconds, readings, client_updated_at, deleted_at, dirty)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 1)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 
+              (SELECT deleted_at FROM prayers WHERE id = ? AND decades >= ?), 1)
             """,
             entry.id,
             entry.kind.id,
@@ -97,6 +99,8 @@ public class Journal(private val connection: SQLiteConnection, private val now: 
             entry.durationSeconds,
             entry.readings?.let { Json.encodeToString(it) },
             Timestamp.format(now()),
+            entry.id,
+            entry.decades,
         )
     }
 

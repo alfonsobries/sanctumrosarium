@@ -9,7 +9,8 @@ import WatchConnectivity
 /// has, and sending is a reconciliation that can run any time. Sessions prayed on the watch
 /// are kept here until they are in the journal, so none is lost if the app closes.
 nonisolated final class WatchLink: NSObject, @unchecked Sendable {
-  /// Stored by every version: sessions received and not yet in the journal.
+  /// Stored by every version: messages received and not yet in the journal. Each keeps its own
+  /// key, so one that arrives while an earlier one is being saved is not lost with it.
   private static let pendingKey = "watch-bridge.pending"
 
   private struct File {
@@ -73,13 +74,13 @@ nonisolated final class WatchLink: NSObject, @unchecked Sendable {
     }
   }
 
-  /// Sessions the watch sent that are not in the journal yet, valid or not.
+  /// Messages from the watch that are not in the journal yet, valid or not.
   func pending() -> [String: JournalEntry?] {
     queue.sync { stored.mapValues(WatchMessages.entry) }
   }
 
-  func acknowledge(_ id: String) {
-    queue.async { self.stored[id] = nil }
+  func acknowledge(_ key: String) {
+    queue.async { self.stored[key] = nil }
   }
 
   private var stored: [String: [String: Any]] {
@@ -207,7 +208,7 @@ nonisolated extension WatchLink: WCSessionDelegate {
       return
     }
     let box = Received(entry: entry)
-    queue.sync { stored[id] = box.entry }
+    queue.sync { stored["\(id) \(UUID().uuidString)"] = box.entry }
     onEntries()
   }
 

@@ -223,7 +223,14 @@ class AppModel(
 
     fun record(entry: JournalEntry) = write { it.save(entry) }
 
-    fun remove(entry: JournalEntry) = write { it.remove(entry.id) }
+    fun remove(entry: JournalEntry) {
+        // Deleted halfway, it is not offered to go on with either.
+        if (prayer?.plan?.id == entry.id) {
+            prayer = null
+            save(null as SavedSession?)
+        }
+        write { it.remove(entry.id) }
+    }
 
     suspend fun entries(from: LocalDate, to: LocalDate): List<JournalEntry> =
         read(emptyList()) { it.entries(from, to) }

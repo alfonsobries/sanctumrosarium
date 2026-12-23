@@ -126,11 +126,21 @@ export class Journal {
     }
   }
 
+  /** Adds to what is known. One that was removed stays removed, unless more was prayed since. */
   async save(entry: Omit<JournalEntry, 'clientUpdatedAt' | 'deletedAt'>): Promise<JournalEntry> {
+    const earlier = await this.find(entry.id);
+    const behind = earlier !== null && earlier.decades > entry.decades;
     const saved: JournalEntry = {
       ...entry,
+      completedAt: entry.completedAt ?? earlier?.completedAt ?? null,
+      decades: behind ? earlier.decades : entry.decades,
+      durationSeconds: behind
+        ? Math.max(earlier.durationSeconds, entry.durationSeconds)
+        : entry.durationSeconds,
+      readings:
+        behind && earlier.readings !== null ? { ...earlier.readings, ...entry.readings } : entry.readings,
       clientUpdatedAt: this.now().toISOString(),
-      deletedAt: null,
+      deletedAt: earlier !== null && earlier.decades >= entry.decades ? earlier.deletedAt : null,
     };
     await this.db.runAsync(upsert, [...params(saved), 1]);
     return saved;

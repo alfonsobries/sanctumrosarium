@@ -16,6 +16,7 @@ final class PrayerModel {
   @ObservationIgnored private var savedDecades = -1
   @ObservationIgnored private var countingSince: Date?
   @ObservationIgnored private var isOnScreen = false
+  @ObservationIgnored private var lastMove: Date?
   @ObservationIgnored private var audioQueue: UUID?
 
   init(_ session: SavedSession, app: AppModel) {
@@ -86,6 +87,7 @@ final class PrayerModel {
 
   private func move(to target: Int, turning: Bool = false) {
     count()
+    lastMove = app.clock()
     session.move(to: target, in: steps, turning: turning)
     app.save(session)
     recordProgress()
@@ -107,15 +109,18 @@ final class PrayerModel {
   }
 
   /// Prayed on the watch too: what was prayed there counts here, and this one goes on from
-  /// there. Not while the voice is praying here, which nothing should move.
+  /// there. Not while the voice is praying here, just after moving, nor halfway through a decade
+  /// that nobody finished: nothing should move someone who is praying.
+  /// - Parameter entry: the session as the journal has it, with what both prayed.
   func catchUp(with entry: JournalEntry) {
     guard !isFinished else {
       return
     }
     let before = session.decadesPrayed(in: steps)
-    session.add(entry.prayed ?? [], in: steps)
+    session.add(entry.prayed ?? DecadeRule.told(nil, count: entry.decades, known: before), in: steps)
     session.activeSeconds = max(session.activeSeconds, Double(entry.durationSeconds))
-    guard !app.player.isPlaying else {
+    let justMoved = lastMove.map { app.clock().timeIntervalSince($0) < 120 } ?? false
+    guard !app.player.isPlaying, !justMoved, !session.isMidDecade(in: steps) else {
       return
     }
     if entry.completedAt != nil {

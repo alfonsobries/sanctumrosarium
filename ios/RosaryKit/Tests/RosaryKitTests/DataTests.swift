@@ -155,7 +155,7 @@ private struct JournalCase: Decodable {
     try await journal.save(entry)
     entry.decades = 2
     entry.completedAt = nil
-    try await journal.save(fromWatch: entry)
+    try await journal.save(entry)
     #expect(try await journal.find("one")?.decades == 5)
   }
 }
@@ -320,6 +320,58 @@ private struct JournalCase: Decodable {
     #expect(try await journal.find("one") == entry)
   }
 
+  private func rosary(_ prayed: Set<Int>, completed: Bool = false, seconds: Int = 300) -> JournalEntry {
+    JournalEntry(
+      id: "one", kind: .rosary, mysterySet: .joyful, locale: .latin, prayedOn: LocalDate("2026-12-22")!,
+      startedAt: ended, completedAt: completed ? ended : nil, decades: prayed.count, durationSeconds: seconds,
+      readings: nil, prayed: prayed)
+  }
+
+  @Test func aRemovedEntryStaysRemovedUnlessMoreIsPrayed() async throws {
+    let journal = try Journal(at: Device().legacy.journal)
+    let day = LocalDate("2026-12-22")!
+    try await journal.save(rosary([1, 2]))
+    try await journal.remove("one")
+    try await journal.save(rosary([1, 2]))
+    try await journal.save(rosary([1], completed: true))
+    #expect(try await journal.totals() == JournalTotals())
+    #expect(try await journal.removed(on: day) == ["one"])
+    // Gone on with on the watch after deleting it here: that prayer is not lost.
+    try await journal.save(rosary([1, 2, 3, 4, 5], completed: true))
+    #expect(try await journal.totals().rosaries == 1)
+    #expect(try await journal.removed(on: day).isEmpty)
+  }
+
+  @Test func whatEachDevicePrayedAddsUpInAnyOrder() async throws {
+    let parts = [rosary([1]), rosary([1, 2, 3], seconds: 900), rosary([1, 4, 5], completed: true, seconds: 700)]
+    for order in [[0, 1, 2], [0, 2, 1], [2, 1, 0], [1, 2, 0, 1]] {
+      let journal = try Journal(at: Device().legacy.journal)
+      for index in order {
+        try await journal.save(parts[index])
+      }
+      let stored = try #require(try await journal.find("one"))
+      #expect(stored.prayed == [1, 2, 3, 4, 5] && stored.decades == 5)
+      #expect(stored.completedAt != nil && stored.durationSeconds == 900)
+    }
+  }
+
+  @Test func aWatchThatTellsOnlyHowManyAddsNothingNotPrayed() async throws {
+    let journal = try Journal(at: Device().legacy.journal)
+    try await journal.save(rosary([3]))
+    var old = rosary([1])
+    old.prayed = nil
+    #expect(try await journal.save(old).decades == 1)
+    old.decades = 2
+    #expect(try await journal.save(old).decades == 2)
+
+    // The entry of an earlier version, and then the same session telling which.
+    let updated = try Journal(at: Device().legacy.journal)
+    old.decades = 1
+    try await updated.save(old)
+    #expect(try await updated.save(rosary([3])).prayed == [3])
+    #expect(try await updated.save(rosary([3, 4])).prayed == [3, 4])
+  }
+
   @Test func everyMillisecondSurvivesARewrite() {
     for millisecond in 0..<1000 {
       let digits = String(1000 + millisecond).dropFirst()
@@ -368,7 +420,7 @@ private struct JournalCase: Decodable {
     begun.decades = 1
     begun.readings = ["joyful-1-annunciation": "Lk 1:26-38"]
     try await journal.save(begun)
-    try await journal.save(fromWatch: #require(WatchMessages.entry(message)))
+    try await journal.save(#require(WatchMessages.entry(message)))
     let stored = try #require(try await journal.find("w1"))
     #expect(stored.decades == 3 && stored.completedAt == nil)
     #expect(stored.readings?.count == 2)
@@ -379,7 +431,7 @@ private struct JournalCase: Decodable {
     defer { try? FileManager.default.removeItem(at: url) }
     let journal = try Journal(at: url)
     let finished = message.merging(["decades": 5, "completedAt": "2026-12-22T03:20:00.000Z"]) { $1 }
-    try await journal.save(fromWatch: #require(WatchMessages.entry(finished)))
+    try await journal.save(#require(WatchMessages.entry(finished)))
     var behind = try #require(WatchMessages.entry(message))
     behind.decades = 1
     behind.readings = nil
@@ -393,12 +445,16 @@ private struct JournalCase: Decodable {
     let some = try #require(WatchMessages.entry(message.merging(["prayed": [1, 3, 4]]) { $1 }))
     #expect(some.prayed == [1, 3, 4])
     // A watch that has not updated tells only how many.
-    #expect(try #require(WatchMessages.entry(message)).prayed == [1, 2, 3])
+    #expect(try #require(WatchMessages.entry(message)).prayed == nil)
+    #expect(DecadeRule.told(nil, count: 3) == [1, 2, 3])
+    #expect(DecadeRule.told(nil, count: 1, known: [3]) == [3])
+    #expect(DecadeRule.told(nil, count: 2, known: [3]) == [1, 3])
     #expect(DecadeRule.next(after: [3]) == 4)
     #expect(DecadeRule.next(after: [2, 5]) == 1)
     #expect(DecadeRule.next(after: [1, 2, 3, 4, 5]) == nil)
 
-    let today = WatchMessages.today(some.prayedOn, entries: [some], prayed: ["w1": [1, 3, 4]])
+    let today = WatchMessages.today(some.prayedOn, entries: [some], removed: ["gone"])
+    #expect(today["removed"] as? [String] == ["gone"])
     let sent = try #require((today["entries"] as? [[String: Any]])?.first)
     #expect(sent["prayed"] as? [Int] == [1, 3, 4])
     #expect(PropertyListSerialization.propertyList(today, isValidFor: .binary))
