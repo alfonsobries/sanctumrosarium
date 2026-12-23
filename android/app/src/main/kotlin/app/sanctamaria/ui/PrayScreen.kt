@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -147,7 +147,8 @@ private fun Haptics(prayer: PrayerModel) {
 private fun Praying(prayer: PrayerModel, onClose: () -> Unit) {
     val theme = LocalTheme.current
     val copy = LocalCopy.current
-    val pager = rememberPagerState(prayer.position) { prayer.steps.size }
+    // Not saved with the screen: the voice may have moved on while there was none.
+    val pager = remember(prayer) { PagerState(prayer.position) { prayer.steps.size } }
     LaunchedEffect(pager) { snapshotFlow { pager.settledPage }.collect(prayer::goTo) }
     LaunchedEffect(prayer.position) {
         val target = prayer.position

@@ -34,19 +34,20 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -128,10 +129,10 @@ private fun TodayTab(navigator: Navigator, onChoose: (MysterySet) -> Unit) {
     val today = model.today
     val set = model.todaySet
     val mysteries = remember(set) { model.content.mysteries(set) }
-    var prayed: Set<LocalDate> by remember { mutableStateOf(emptySet()) }
+    var prayed: Map<LocalDate, Int> by remember { mutableStateOf(emptyMap()) }
     val monday = today.minusDays(today.dayOfWeek.value - 1L)
     LaunchedEffect(model.journalRevision, today) {
-        prayed = model.entries(monday, monday.plusDays(6)).mapTo(HashSet()) { it.prayedOn }
+        prayed = model.entries(monday, monday.plusDays(6)).groupingBy { it.prayedOn }.fold(0) { sum, entry -> sum + entry.decades }
     }
 
     Screen(
@@ -152,7 +153,7 @@ private fun TodayTab(navigator: Navigator, onChoose: (MysterySet) -> Unit) {
                     }
                 }
                 val resume: @Composable () -> Unit = {
-                    model.prayer?.let { prayer ->
+                    model.prayer?.takeUnless { it.isFinished }?.let { prayer ->
                         LinkCard(
                             R.drawable.ic_rosary,
                             stringResource(R.string.home_resume),
@@ -261,7 +262,7 @@ private fun Actions(navigator: Navigator, onChoose: (MysterySet) -> Unit) {
 }
 
 @Composable
-private fun Week(monday: LocalDate, today: LocalDate, prayed: Set<LocalDate>) {
+private fun Week(monday: LocalDate, today: LocalDate, prayed: Map<LocalDate, Int>) {
     val theme = LocalTheme.current
     val copy = LocalCopy.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -269,12 +270,14 @@ private fun Week(monday: LocalDate, today: LocalDate, prayed: Set<LocalDate>) {
         Row(Modifier.fillMaxWidth()) {
             for (offset in 0L..6L) {
                 val day = monday.plusDays(offset)
-                val isPrayed = day in prayed
+                val decades = prayed[day]
+                val isPrayed = decades != null
+                val state = decades?.let { pluralStringResource(R.plurals.journal_decades, it, it) }
                 val label = copy.date(day, "EEEEd")
                 Column(
                     Modifier.weight(1f).clearAndSetSemantics {
                         contentDescription = label
-                        selected = isPrayed
+                        state?.let { stateDescription = it }
                     },
                     Arrangement.spacedBy(6.dp),
                     Alignment.CenterHorizontally,

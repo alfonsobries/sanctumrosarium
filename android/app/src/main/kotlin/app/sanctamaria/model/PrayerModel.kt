@@ -4,7 +4,6 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import app.sanctamaria.audio.Player
 import app.sanctamaria.audio.PlayerPart
 import app.sanctamaria.audio.PlayerStep
 import app.sanctamaria.core.audio.QueueTiming
@@ -37,6 +36,7 @@ class PrayerModel(saved: SavedSession, private val app: AppModel) {
     private var savedDecades = -1
     private var countingSince: Instant? = null
     private var isOnScreen = false
+    private var audioQueue: Any? = null
 
     val plan: SessionPlan get() = session.plan
     val position: Int get() = session.position
@@ -44,8 +44,10 @@ class PrayerModel(saved: SavedSession, private val app: AppModel) {
     val isLast: Boolean get() = position == steps.lastIndex
     val decades: Int get() = steps.decadesCompleted(if (isFinished) steps.size else position)
 
-    val isListening: Boolean
-        get() = app.settings.mode == PrayMode.LISTEN && app.player.availability != Player.Availability.UNAVAILABLE
+    /** The voice loaded is this Rosary's, not that of another devotion. */
+    private val hasAudio: Boolean get() = app.player.queue.let { it != null && it === audioQueue }
+
+    val isListening: Boolean get() = app.settings.mode == PrayMode.LISTEN && hasAudio
 
     /** Leaving now loses nothing worth asking about. */
     val hasBarelyBegun: Boolean get() = decades == 0 && position < 3
@@ -96,10 +98,11 @@ class PrayerModel(saved: SavedSession, private val app: AppModel) {
     // region On screen
 
     fun appear() {
+        // First what went before, by what it was: time away without the voice is not prayer.
+        count()
         isOnScreen = true
         countingSince = countingSince ?: app.now()
-        val isSilent = app.player.availability == Player.Availability.UNAVAILABLE
-        if (app.settings.mode == PrayMode.LISTEN && isSilent && !isFinished) {
+        if (app.settings.mode == PrayMode.LISTEN && !hasAudio && !isFinished) {
             startAudio()
         }
     }
@@ -111,9 +114,14 @@ class PrayerModel(saved: SavedSession, private val app: AppModel) {
     }
 
     fun leave() {
-        count()
-        countingSince = null
-        recordProgress(force = true)
+        // Left over from an earlier launch and never opened in this one, there is nothing new
+        // to write, and the entry may have been deleted since.
+        if (countingSince != null) {
+            count()
+            countingSince = null
+            recordProgress(force = true)
+            app.save(session.takeUnless { isFinished })
+        }
         app.player.stop()
     }
 
@@ -194,6 +202,6 @@ class PrayerModel(saved: SavedSession, private val app: AppModel) {
             }
         }
         app.player.onEnd = ::finish
-        app.player.start(entries, position, app.settings.rate, copy.set(plan.set), "Sanctum Rosarium")
+        audioQueue = app.player.start(entries, position, app.settings.rate, copy.set(plan.set), "Sanctum Rosarium")
     }
 }

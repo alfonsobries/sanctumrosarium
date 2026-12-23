@@ -41,7 +41,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import app.sanctamaria.R
-import app.sanctamaria.audio.Player
 import app.sanctamaria.audio.PlayerPart
 import app.sanctamaria.audio.PlayerStep
 import app.sanctamaria.core.audio.QueueTiming
@@ -63,18 +62,25 @@ fun AuxiliumScreen(navigator: Navigator) {
     val theme = LocalTheme.current
     val context = LocalContext.current
     val player = model.player
-    val today = remember { model.today }
     val locale = model.settings.prayerLocale
-    val sections = remember(locale) { model.auxilium(locale).sectionsOn(today) }
+    var reading: Any? by remember { mutableStateOf(null) }
+    val isReading = player.queue.let { it != null && it === reading }
+    var today by remember { mutableStateOf(model.today) }
+    LaunchedEffect(model.today, isReading) {
+        // Past midnight, the prayers being read are finished first.
+        if (!isReading) {
+            today = model.today
+        }
+    }
+    val sections = remember(locale, today) { model.auxilium(locale).sectionsOn(today) }
     val list = rememberLazyListState()
-    var isReading by remember { mutableStateOf(false) }
     val dayTitle = copy.capitalized(stringResource(R.string.auxilium_day_title, copy.weekday(today)))
     fun title(section: Auxilium.Section) = copy.auxiliumSection(section.id) ?: dayTitle
     val album = stringResource(R.string.auxilium_today)
     val artist = stringResource(R.string.auxilium_title)
 
     fun read(index: Int) {
-        if (isReading && player.availability != Player.Availability.UNAVAILABLE) {
+        if (isReading) {
             return player.skipTo(index)
         }
         val pack = Media.Pack.auxilium(context, locale) ?: return
@@ -92,18 +98,14 @@ fun AuxiliumScreen(navigator: Navigator) {
                 artwork = null,
             )
         }
-        isReading = true
         player.onStep = null
-        player.onEnd = {
-            isReading = false
-            player.stop()
-        }
-        player.start(steps, index, model.settings.rate, album, artist)
+        player.onEnd = player::stop
+        reading = player.start(steps, index, model.settings.rate, album, artist)
     }
 
     DisposableEffect(Unit) {
         onDispose {
-            if (isReading) {
+            if (player.queue != null && player.queue === reading) {
                 player.stop()
             }
         }

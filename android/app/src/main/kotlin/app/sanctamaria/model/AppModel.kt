@@ -64,7 +64,8 @@ class AppModel(
     var requested: Route? by mutableStateOf(null)
 
     val player get() = app.player
-    val today: LocalDate get() = now().atZone(ZoneId.systemDefault()).toLocalDate()
+    var today: LocalDate by mutableStateOf(date())
+        private set
     val todaySet: MysterySet get() = mysterySetFor(today, settings.luminous)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -72,6 +73,12 @@ class AppModel(
     /** One at a time and in order, away from the main thread. */
     private val disk = Dispatchers.IO.limitedParallelism(1)
     private var journal: Journal? = null
+
+    /**
+     * What was chosen before is on disk but could not be read. Until it is, or until the person
+     * chooses something, nothing that follows from the settings changes: not the reminders.
+     */
+    private var isStateUnread = false
     private val books = HashMap<PrayerLocale, PrayerBook>()
     private val passages = HashMap<String, Map<String, Passage>>()
 
@@ -82,6 +89,7 @@ class AppModel(
             Log.e(TAG, "Settings could not be read", error)
             // Someone who already prayed here, not a new arrival. Nothing is written until they
             // choose something, so the next launch reads the old file again.
+            isStateUnread = true
             Settings(onboarded = true)
         }
         val saved = try {
@@ -97,6 +105,28 @@ class AppModel(
         reopenJournal()
     }
 
+    private fun date(): LocalDate = now().atZone(ZoneId.systemDefault()).toLocalDate()
+
+    /** Another day may have begun with the app open or behind others. */
+    fun refreshDay() {
+        today = date()
+    }
+
+    /** Back in front of the person: what could not be read before may be readable by now. */
+    fun becomeActive() {
+        refreshDay()
+        reopenJournal()
+        if (isStateUnread) {
+            try {
+                settings = store.settings()
+                isStateUnread = false
+            } catch (error: Exception) {
+                Log.e(TAG, "Settings still cannot be read", error)
+            }
+        }
+        syncReminders()
+    }
+
     fun update(change: Settings.() -> Settings) {
         val old = settings
         val new = old.change()
@@ -104,6 +134,7 @@ class AppModel(
             return
         }
         settings = new
+        isStateUnread = false
         val isWidgetOld = new.skin != old.skin || new.luminous != old.luminous || new.prayerLocale != old.prayerLocale
         persist {
             store.save(new)
@@ -117,7 +148,7 @@ class AppModel(
     }
 
     fun syncReminders() {
-        if (remindersEnabled) {
+        if (remindersEnabled && !isStateUnread) {
             Reminders.sync(app, settings)
         }
     }
@@ -161,6 +192,7 @@ class AppModel(
             now = now(),
         )
         prayer?.leave()
+        player.stop()
         val session = SavedSession(plan)
         prayer = PrayerModel(session, this)
         save(session)
@@ -168,6 +200,7 @@ class AppModel(
 
     /** One decade: the next one of today's, so praying them apart completes the Rosary. */
     suspend fun beginDecade() {
+        refreshDay()
         val prayed = entries(today, today).sumOf { it.decades }
         begin(todaySet, Scope.Decade(prayed % 5 + 1))
     }

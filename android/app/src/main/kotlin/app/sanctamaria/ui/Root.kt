@@ -1,6 +1,10 @@
 package app.sanctamaria.ui
 
 import android.app.UiModeManager
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -9,6 +13,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.Crossfade
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -20,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
@@ -42,6 +48,8 @@ val LocalCopy = staticCompositionLocalOf<Copy> { error("There is no copy here") 
 
 /** Moves between screens and begins prayers. */
 class Navigator(private val model: AppModel, private val stack: NavBackStack<NavKey>, private val scope: CoroutineScope) {
+    val isPraying: Boolean get() = stack.last() == Route.Pray
+
     fun open(route: Route) {
         if (stack.last() != route) {
             stack.add(route)
@@ -80,12 +88,30 @@ fun Root(model: AppModel) = key(model) {
     val copy = remember(configuration) { Copy(context, model) }
     SystemAppearance(model.settings.appearance)
     LifecycleResumeEffect(model) {
-        model.reopenJournal()
-        model.syncReminders()
+        model.becomeActive()
         onPauseOrDispose {}
     }
+    DayChanges(model)
     RosaryTheme(model.settings) {
         CompositionLocalProvider(LocalModel provides model, LocalCopy provides copy) { Screens() }
+    }
+}
+
+/** Midnight, or another time zone, with the app in sight. */
+@Composable
+private fun DayChanges(model: AppModel) {
+    val context = LocalContext.current
+    DisposableEffect(context, model) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) = model.refreshDay()
+        }
+        val changes = IntentFilter().apply {
+            addAction(Intent.ACTION_DATE_CHANGED)
+            addAction(Intent.ACTION_TIME_CHANGED)
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
+        }
+        ContextCompat.registerReceiver(context, receiver, changes, ContextCompat.RECEIVER_NOT_EXPORTED)
+        onDispose { context.unregisterReceiver(receiver) }
     }
 }
 
@@ -103,12 +129,18 @@ private fun Screens() {
         model.requested = null
         when (route) {
             is Route.Tab -> {
+                // Its reminder says it is time to pray, and that is already happening.
+                if (route.name == HomeTab.PRAY.id && navigator.isPraying) {
+                    return@LaunchedEffect
+                }
                 navigator.home()
                 tab = HomeTab.entries.find { it.id == route.name } ?: HomeTab.PRAY
             }
             is Route.Begin -> choosing = MysterySet.entries.find { it.id == route.set }
             Route.Pray -> if (model.prayer != null) navigator.open(route) else navigator.begin(model.todaySet)
             else -> {
+                // The Rosary waits where it is: no voice goes on without its controls.
+                model.prayer?.leave()
                 navigator.home()
                 navigator.open(route)
             }

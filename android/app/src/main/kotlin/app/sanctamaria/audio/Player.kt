@@ -60,6 +60,10 @@ class Player(private val context: Context) {
     var index by mutableIntStateOf(0)
         private set
 
+    /** Which queue is loaded. Whoever started it compares, to know the voice is still theirs. */
+    var queue: Any? by mutableStateOf(null)
+        private set
+
     /** Called when the voice moves on by itself, from the lock screen or from headphones. */
     var onStep: ((Int) -> Unit)? = null
     var onEnd: (() -> Unit)? = null
@@ -85,6 +89,9 @@ class Player(private val context: Context) {
     val remote: MediaPlayer by lazy {
         object : ForwardingPlayer(player) {
             override fun play() = this@Player.play()
+
+            /** Dismissing the notification only pauses: the screen can still go on from here. */
+            override fun stop() = player.pause()
             override fun seekToNext() = skip(1)
             override fun seekToNextMediaItem() = skip(1)
             override fun seekToPrevious() = skip(-1)
@@ -94,7 +101,7 @@ class Player(private val context: Context) {
         }
     }
 
-    fun start(steps: List<PlayerStep>, at: Int, rate: Double, album: String, artist: String) {
+    fun start(steps: List<PlayerStep>, at: Int, rate: Double, album: String, artist: String): Any {
         // A bound controller creates the service; Media3 then keeps it in the foreground while it plays.
         if (controller == null) {
             val token = SessionToken(context, ComponentName(context, PlaybackService::class.java))
@@ -107,6 +114,7 @@ class Player(private val context: Context) {
         setRate(rate)
         player.prepare()
         player.play()
+        return Any().also { queue = it }
     }
 
     fun stop() {
@@ -117,6 +125,7 @@ class Player(private val context: Context) {
         player.stop()
         player.clearMediaItems()
         status = Status.IDLE
+        queue = null
         controller?.let(MediaController::releaseFuture)
         controller = null
         context.stopService(Intent(context, PlaybackService::class.java))
@@ -144,6 +153,9 @@ class Player(private val context: Context) {
         // Meant to play but silenced by another app: only asking again takes the audio back.
         if (player.playbackSuppressionReason != MediaPlayer.PLAYBACK_SUPPRESSION_REASON_NONE) {
             player.pause()
+        }
+        if (player.playbackState == MediaPlayer.STATE_IDLE) {
+            player.prepare()
         }
         player.play()
     }

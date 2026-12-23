@@ -1,6 +1,7 @@
 package app.sanctamaria.reminders
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -44,6 +45,8 @@ object Reminders {
         return if (today.isAfter(from)) today else today.plusDays(1)
     }
 
+    // The permission lint asks for exists from version 31 on, where the exact form is not used.
+    @SuppressLint("MissingPermission")
     fun sync(context: Context, settings: Settings) {
         val alarms = context.getSystemService(AlarmManager::class.java)
         for (kind in Kind.entries) {
@@ -53,7 +56,12 @@ object Reminders {
                 alarms.cancel(ring)
             } else {
                 val at = next(minutes, ZonedDateTime.now()).toInstant().toEpochMilli()
-                alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, ring)
+                // To the minute where that needs no permission; later versions give it a margin.
+                if (Build.VERSION.SDK_INT < 31) {
+                    alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, ring)
+                } else {
+                    alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, ring)
+                }
             }
         }
     }
