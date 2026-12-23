@@ -47,9 +47,52 @@ final class ContinuityTests: XCTestCase {
   }
 
   /// With the prayer left open here, the watch goes on with it.
-  private func prayOnTheWatch(_ decades: String) -> XCUIApplication {
-    XCUIApplication.open(
-      ["-demo", "pray", "-set", "joyful", "-step", "d2-announce", "-journal", "empty", "-watch", decades])
+  private func prayOnTheWatch(_ decades: String, from step: String = "d2-announce") -> XCUIApplication {
+    XCUIApplication.open(["-demo", "pray", "-set", "joyful", "-step", step, "-journal", "empty", "-watch", decades])
+  }
+
+  func testAMessageFromTheWatchDoesNotMoveWhoIsPraying() {
+    let app = prayOnTheWatch("1,2,4", from: "d3-hail-mary-8")
+    let place = app.staticTexts["Avemaría · 8 de 10"].firstMatch
+    XCTAssert(place.waitForExistence(timeout: 20))
+    sleep(3)
+    XCTAssert(place.exists)
+    app.buttons["Siguiente"].tap()
+    XCTAssert(app.staticTexts["Avemaría · 9 de 10"].firstMatch.waitForExistence(timeout: 20))
+  }
+
+  func testAFinishedRosaryIsNotOfferedAgain() {
+    let app = XCUIApplication.open(["-demo", "pray", "-decade", "1", "-step", "d1-glory-be", "-auxilium", "true"])
+    while app.buttons["Siguiente"].firstMatch.exists { app.buttons["Siguiente"].firstMatch.tap() }
+    XCTAssert(app.buttons["Listo"].waitForExistence(timeout: 20))
+    follow("auxilium")
+    XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 20))
+    app.navigationBars.buttons.element(boundBy: 0).tap()
+    XCTAssert(app.buttons["Rezar el Rosario"].waitForExistence(timeout: 20))
+    XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Seguir donde te quedaste'")).firstMatch.exists)
+  }
+
+  func testARosaryDeletedHalfwayIsNotOfferedAgain() {
+    let app = XCUIApplication.open(["-demo", "pray", "-step", "d2-glory-be", "-auxilium", "true", "-journal", "empty"])
+    for _ in 0..<2 { app.buttons["Siguiente"].tap() }
+    follow("auxilium")
+    XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 20))
+    app.navigationBars.buttons.element(boundBy: 0).tap()
+    let goOn = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Seguir donde te quedaste'")).firstMatch
+    XCTAssert(goOn.waitForExistence(timeout: 20))
+    app.buttons["Diario"].firstMatch.tap()
+    let remove = app.buttons.matching(identifier: "Borrar")
+    XCTAssert(remove.firstMatch.waitForExistence(timeout: 20))
+    // The entry's menu, and then its only choice.
+    remove.firstMatch.tap()
+    sleep(1)
+    remove.allElementsBoundByIndex.last?.tap()
+    XCTAssert(app.staticTexts["¿Borrar este registro?"].waitForExistence(timeout: 20))
+    remove.allElementsBoundByIndex.last?.tap()
+    XCTAssert(app.staticTexts["Ese día no hay nada anotado."].firstMatch.waitForExistence(timeout: 20))
+    app.buttons["Rezar"].firstMatch.tap()
+    XCTAssert(app.buttons["Rezar el Rosario"].waitForExistence(timeout: 20))
+    XCTAssertFalse(goOn.exists)
   }
 
   func testARosaryFinishedOnTheWatchIsNotUndoneHere() {
