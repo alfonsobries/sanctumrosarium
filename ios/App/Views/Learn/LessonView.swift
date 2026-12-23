@@ -50,6 +50,7 @@ struct LessonView: View {
             }
             .accessibilityElement()
             .accessibilityLabel(Text(.learnLessonOf(index + 1, lesson.pages.count)))
+            .accessibilityIdentifier("progress")
           }
         }
       }

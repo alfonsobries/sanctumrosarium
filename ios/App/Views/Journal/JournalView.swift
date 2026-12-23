@@ -5,6 +5,7 @@ struct JournalView: View {
   @Environment(AppModel.self) private var app
   @Environment(\.theme) private var theme
   @Environment(\.horizontalSizeClass) private var width
+  @Environment(\.accessibilityReduceMotion) private var reducesMotion
   @State private var month: LocalDate?
   @State private var selected: LocalDate?
   @State private var entries: [JournalEntry] = []
@@ -135,7 +136,7 @@ struct JournalView: View {
       Menu {
         Button(.journalDelete, systemImage: "trash", role: .destructive) { removing = entry }
       } label: {
-        Image(systemName: "ellipsis").foregroundStyle(theme.muted).frame(width: 36, height: 44).contentShape(.rect)
+        Image(systemName: "ellipsis").foregroundStyle(theme.muted).frame(width: 44, height: 44).contentShape(.rect)
       }
       .accessibilityLabel(Text(.journalDelete))
     }
@@ -165,6 +166,6 @@ struct JournalView: View {
   }
 
   private func shift(_ delta: Int) {
-    withAnimation(.snappy) { month = neighbour(delta) }
+    withAnimation(reducesMotion ? nil : .snappy) { month = neighbour(delta) }
   }
 }

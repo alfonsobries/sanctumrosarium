@@ -58,11 +58,11 @@ let skinTable: [SkinID: Skin] = [
       muted: 0x6B655C,
       faint: 0xA39D93,
       border: 0xDDD7CC,
-      accent: 0x8E6E2F,
+      accent: 0x85652F,
       accentForeground: 0xFFFFFF,
       rubric: 0xA33A2E,
       bead: 0xD9D3C8,
-      beadDone: 0x8E6E2F
+      beadDone: 0x85652F
     ),
     dark: Palette(
       background: 0x0F0E0C,
@@ -166,10 +166,10 @@ let skinTable: [SkinID: Skin] = [
       surface: 0xE6D8BA,
       surfaceRaised: 0xF6EDD8,
       foreground: 0x2A1F14,
-      muted: 0x6E5B44,
+      muted: 0x685841,
       faint: 0x9C8A6E,
       border: 0xCDB991,
-      accent: 0x86621A,
+      accent: 0x74541A,
       accentForeground: 0xFFF8E8,
       rubric: 0x9E2A1E,
       bead: 0xD3C29E,
@@ -317,11 +317,11 @@ let skinTable: [SkinID: Skin] = [
       muted: 0x5F5778,
       faint: 0xA39CB8,
       border: 0xF0DCBC,
-      accent: 0x2E6FB7,
+      accent: 0x2E6DB3,
       accentForeground: 0xFFFFFF,
       rubric: 0xB83A4B,
       bead: 0xEED9B6,
-      beadDone: 0x2E6FB7
+      beadDone: 0x2E6DB3
     ),
     dark: Palette(
       background: 0x161A2E,

@@ -15,15 +15,19 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-describe.each(Object.values(skins))('skin $id', (skin) => {
+/** The darkest tone of the light parchment and the lightest of the dark one, which text also sits on. */
+const parchment = { light: '#E7D2A4', dark: '#201911' };
+
+describe.each(skins.skins)('skin $id', (skin) => {
   it.each(['light', 'dark'] as const)('%s text passes WCAG AA on every surface', (scheme) => {
     const p = skin[scheme];
-    for (const surface of [p.background, p.surface, p['surface-raised']]) {
+    const texture = 'texture' in skin ? [parchment[scheme]] : [];
+    for (const surface of [p.background, p.surface, p['surface-raised'], ...texture]) {
       expect(contrast(p.foreground, surface)).toBeGreaterThanOrEqual(7);
       expect(contrast(p.muted, surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(p.accent, surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(p.rubric, surface)).toBeGreaterThanOrEqual(4.5);
     }
     expect(contrast(p['accent-foreground'], p.accent)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(p.rubric, p.background)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(p.accent, p.background)).toBeGreaterThanOrEqual(3);
   });
 });

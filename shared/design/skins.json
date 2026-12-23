@@ -57,11 +57,11 @@
         "muted": "#6B655C",
         "faint": "#A39D93",
         "border": "#DDD7CC",
-        "accent": "#8E6E2F",
+        "accent": "#85652F",
         "accent-foreground": "#FFFFFF",
         "rubric": "#A33A2E",
         "bead": "#D9D3C8",
-        "bead-done": "#8E6E2F"
+        "bead-done": "#85652F"
       },
       "dark": {
         "background": "#0F0E0C",
@@ -175,10 +175,10 @@
         "surface": "#E6D8BA",
         "surface-raised": "#F6EDD8",
         "foreground": "#2A1F14",
-        "muted": "#6E5B44",
+        "muted": "#685841",
         "faint": "#9C8A6E",
         "border": "#CDB991",
-        "accent": "#86621A",
+        "accent": "#74541A",
         "accent-foreground": "#FFF8E8",
         "rubric": "#9E2A1E",
         "bead": "#D3C29E",
@@ -335,11 +335,11 @@
         "muted": "#5F5778",
         "faint": "#A39CB8",
         "border": "#F0DCBC",
-        "accent": "#2E6FB7",
+        "accent": "#2E6DB3",
         "accent-foreground": "#FFFFFF",
         "rubric": "#B83A4B",
         "bead": "#EED9B6",
-        "bead-done": "#2E6FB7"
+        "bead-done": "#2E6DB3"
       },
       "dark": {
         "background": "#161A2E",

@@ -27,6 +27,7 @@ struct AuxiliumView: View {
             VStack(alignment: .leading, spacing: 12) {
               Button { read(sections, from: index) } label: {
                 Text(title(section)).text(.eyebrow).foregroundStyle(isCurrent ? theme.accent : theme.rubric)
+                  .frame(minHeight: 44, alignment: .leading).contentShape(.rect)
               }
               .buttonStyle(.plain)
               ForEach(section.blocks.indices, id: \.self) { AuxiliumBlock(block: section.blocks[$0], locale: locale) }
