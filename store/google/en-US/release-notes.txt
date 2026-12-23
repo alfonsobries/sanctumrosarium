@@ -1,1 +1,5 @@
-A new setting to pray without the Luminous Mysteries, with the earlier weekly order: joyful on Thursday, glorious on Saturday. Also new artwork and fixes.
+The app has been made anew, lighter and faster:
+- A widget with today's mysteries.
+- Screens designed for tablets and for praying with the phone on its side.
+- The journal records the decades you prayed, even when a Rosary is left halfway.
+- Text and buttons that are easier to read and tap.
