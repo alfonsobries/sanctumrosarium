@@ -25,7 +25,8 @@ final class ReminderTests: XCTestCase {
     picture.lifetime = .keepAlways
     add(picture)
 
-    XCUIDevice.shared.press(.home)
+    // Another app in front: on some devices the home button leaves this one active.
+    XCUIApplication(bundleIdentifier: "com.apple.Preferences").activate()
     let notice = home.descendants(matching: .any)
       .matching(NSPredicate(format: "label CONTAINS 'Es la hora del Rosario'")).firstMatch
     XCTAssert(notice.waitForExistence(timeout: 240), "The reminder never arrived")

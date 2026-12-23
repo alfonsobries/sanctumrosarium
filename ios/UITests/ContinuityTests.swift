@@ -67,7 +67,7 @@ final class ContinuityTests: XCTestCase {
     XCTAssert(app.buttons["Listo"].waitForExistence(timeout: 20))
     follow("auxilium")
     XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 20))
-    app.navigationBars.buttons.element(boundBy: 0).tap()
+    app.buttons["BackButton"].firstMatch.tap()
     XCTAssert(app.buttons["Rezar el Rosario"].waitForExistence(timeout: 20))
     XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Seguir donde te quedaste'")).firstMatch.exists)
   }
@@ -77,7 +77,7 @@ final class ContinuityTests: XCTestCase {
     for _ in 0..<2 { app.buttons["Siguiente"].tap() }
     follow("auxilium")
     XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 20))
-    app.navigationBars.buttons.element(boundBy: 0).tap()
+    app.buttons["BackButton"].firstMatch.tap()
     let goOn = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Seguir donde te quedaste'")).firstMatch
     XCTAssert(goOn.waitForExistence(timeout: 20))
     app.buttons["Diario"].firstMatch.tap()
