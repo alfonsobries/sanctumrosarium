@@ -51,7 +51,8 @@ final class ContinuityTests: XCTestCase {
     parts.calendar = .current
     let app = XCUIApplication.open(["-demo", "today", "-now", parts.date!.formatted(.iso8601)])
     XCTAssert(app.staticTexts["Misterios dolorosos"].firstMatch.waitForExistence(timeout: 5))
-    XCUIDevice.shared.press(.home)
+    // Another app in front: on some devices the home button leaves this one active.
+    XCUIApplication(bundleIdentifier: "com.apple.Preferences").activate()
     sleep(16)
     app.activate()
     XCTAssert(app.staticTexts["Misterios gloriosos"].firstMatch.waitForExistence(timeout: 5))
