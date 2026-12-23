@@ -133,6 +133,19 @@ private struct JournalCase: Decodable {
     #expect(try device.store.settings() == chosen)
   }
 
+  @Test func damagedSettingsAreNotReplacedByTheDefaults() throws {
+    let device = try Device()
+    try device.store.save(Settings())
+    try device.store.save(nil as SavedSession?)
+    let file = device.documents.appending(path: "native/settings.json")
+    let damaged = Data("{\"litany\": tr".utf8)
+    try damaged.write(to: file)
+    try damaged.write(to: device.documents.appending(path: "native/session.json"))
+    #expect(throws: DecodingError.self) { try device.store.settings() }
+    #expect(try Data(contentsOf: file) == damaged)
+    #expect(try device.store.session() == nil)
+  }
+
   @Test func aLateMessageFromTheWatchDoesNotUndoThePhone() async throws {
     let journal = try Journal(at: FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).db"))
     let start = Date(timeIntervalSince1970: 1_790_000_000)
