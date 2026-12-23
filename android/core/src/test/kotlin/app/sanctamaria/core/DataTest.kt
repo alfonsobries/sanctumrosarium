@@ -113,6 +113,21 @@ class DataTest {
         assertFalse(device.native.resolve("settings.json").exists())
     }
 
+    @Test
+    fun `a damaged file is never replaced by reading it`() {
+        val damaged = "{\"skin\":\"gla"
+        for (device in listOf(Device(), Device("settings" to """{"state":{"litany":true},"version":1}"""))) {
+            device.native.mkdirs()
+            for (name in listOf("settings.json", "session.json")) {
+                device.native.resolve(name).writeText(damaged)
+            }
+            assertThrows(Exception::class.java) { device.store.settings() }
+            assertThrows(Exception::class.java) { device.store.session() }
+            assertEquals(damaged, device.native.resolve("settings.json").readText())
+            assertEquals(damaged, device.native.resolve("session.json").readText())
+        }
+    }
+
     @Serializable
     data class EntryCase(
         val id: String,

@@ -76,8 +76,12 @@ public class StateStore(
 
     private fun file(name: String) = directory.resolve("$name.json")
 
+    /**
+     * Null when there is no file. Throws when there is one that cannot be read: taking it for
+     * a missing one would end up replacing it.
+     */
     private fun stored(name: String): JsonElement? =
-        runCatching { json.parseToJsonElement(file(name).readText()) }.getOrNull()
+        file(name).takeIf { it.exists() }?.let { json.parseToJsonElement(it.readText()) }
 
     private fun write(name: String, text: String) {
         directory.mkdirs()
