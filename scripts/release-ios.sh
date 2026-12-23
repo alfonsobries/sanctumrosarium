@@ -35,7 +35,9 @@ plutil -insert manageAppVersionAndBuildNumber -bool false "$plist"
 run export xcodebuild -exportArchive -archivePath "$out/SanctumRosarium.xcarchive" \
     -exportOptionsPlist "$plist" -exportPath "$out" "${auth[@]}"
 
-ditto -xk "$out/SanctumRosarium.ipa" "$out/contents"
+# Xcode names it after the app's display name.
+mv "$out"/*.ipa "$out/app.ipa"
+ditto -xk "$out/app.ipa" "$out/contents"
 app="$out/contents/Payload/SanctumRosarium.app"
 for part in "$app" "$app"/PlugIns/*.appex "$app"/Watch/*.app "$app"/Watch/*.app/PlugIns/*.appex; do
     codesign --verify --strict "$part" || fail "Bad signature: $part"
@@ -47,4 +49,7 @@ for part in "$app" "$app"/PlugIns/*.appex "$app"/Watch/*.app "$app"/Watch/*.app/
         fail "Signed for development: $part"
     fi
 done
-echo "$ROOT/$out/SanctumRosarium.ipa"
+if strings - "$app/SanctumRosarium" | grep -q "demoEntries\|DemoLaunch"; then
+    fail "It carries the demo mode"
+fi
+echo "$ROOT/$out/app.ipa"
