@@ -100,9 +100,9 @@ pnpm ios "iPhone 17" -demo pray -set sorrowful -step d3-hail-mary-4 -appearance 
 pnpm android --es demo pray --es set sorrowful --es step d3-hail-mary-4 --es appearance dark
 ```
 
-The tests that use the screen are in `ios/UITests` (run them from Xcode) and
-`android/app/src/androidTest` (`./gradlew :app:connectedDebugAndroidTest`, which removes the
-app and its data from the device when it ends).
+The tests that use the screen are in `ios/UITests` (`pnpm ios:test:ui`) and
+`android/app/src/androidTest` (`pnpm android:test:ui`, which removes the app and its data from
+the device when it ends: use an emulator). CI runs both.
 
 The audio is regenerated with `pnpm audio:generate` (needs an ElevenLabs API key) and the
 icons with `pnpm icons:generate`. Store builds are described, in Spanish, in

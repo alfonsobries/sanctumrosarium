@@ -44,6 +44,7 @@ App para rezar el Santo Rosario, católica y de código abierto. Qué es y para 
 - `pnpm ios` / `pnpm android` - compila y abre en el simulador / emulador, sin llaves
 - `pnpm test`, `pnpm typecheck`, `pnpm native:check` - motor, contenido, reglas y generados
 - `pnpm ios:test` / `pnpm android:test` - lógica de cada app
+- `pnpm ios:test:ui` / `pnpm android:test:ui` - pruebas de pantalla, en simulador o emulador
 - `pnpm watch:content` - regenera lo que lleva el reloj
 - `pnpm site` / `pnpm site:test` - sitio en desarrollo / compila y prueba contraste, enlaces y metadatos
 - `pnpm --filter site og` - regenera las imágenes para redes de `site/public/og`
