@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Rosarium</string>
+    <string name="app_name" translatable="false">Sanctum Rosarium</string>
     <!-- Which language the interface resolved to, for reading material that is not a resource. -->
     <string name="interface_language">es</string>
     <string name="back">Atrás</string>

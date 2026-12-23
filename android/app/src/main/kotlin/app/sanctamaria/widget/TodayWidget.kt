@@ -10,6 +10,9 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Log
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -63,6 +66,8 @@ import app.sanctamaria.model.stateStore
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 
 private class Today(val title: String, val mysteries: List<String>, val skin: Skin, val image: Bitmap?)
@@ -72,8 +77,13 @@ class TodayWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Responsive(setOf(SMALL, WIDE, LARGE))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val today = withContext(Dispatchers.IO) { read(context) }
-        provideContent { Content(context, today) }
+        val first = withContext(Dispatchers.IO) { read(context) }
+        provideContent {
+            // Glance keeps a drawn widget alive for a while and only recomposes it when updated.
+            val update by updates.collectAsState()
+            val today by produceState(first, update) { value = withContext(Dispatchers.IO) { read(context) } }
+            Content(context, today)
+        }
     }
 
     private fun read(context: Context): Today {
@@ -109,6 +119,9 @@ class TodayWidget : GlanceAppWidget() {
     }
 
     companion object {
+        /** Changes with each update asked for, so what is shown is read again. */
+        val updates = MutableStateFlow(0)
+
         val SMALL = DpSize(110.dp, 110.dp)
         val WIDE = DpSize(230.dp, 110.dp)
         val LARGE = DpSize(230.dp, 260.dp)
@@ -190,9 +203,11 @@ class TodayWidgetReceiver : GlanceAppWidgetReceiver() {
 
     /** Drawn now, and again when the day changes: another day, other mysteries. */
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+        TodayWidget.updates.update { it + 1 }
         super.onUpdate(context, appWidgetManager, appWidgetIds)
         val midnight = LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        context.getSystemService(AlarmManager::class.java).set(AlarmManager.RTC, midnight, refresh(context))
+        context.getSystemService(AlarmManager::class.java)
+            .setWindow(AlarmManager.RTC, midnight, SHORTEST_WINDOW, refresh(context))
     }
 
     override fun onDisabled(context: Context) {
@@ -201,6 +216,9 @@ class TodayWidgetReceiver : GlanceAppWidgetReceiver() {
     }
 
     companion object {
+        /** Milliseconds. The system stretches any shorter one to this. */
+        private const val SHORTEST_WINDOW = 10 * 60 * 1000L
+
         fun update(context: Context) {
             if (ids(context).isNotEmpty()) {
                 context.sendBroadcast(intent(context))
