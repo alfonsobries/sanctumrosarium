@@ -11,6 +11,14 @@ final class ContinuityTests: XCTestCase {
     if home.buttons["Abrir"].waitForExistence(timeout: 2) { home.buttons["Abrir"].tap() }
   }
 
+  /// Once the screen has finished sliding in: before that, the tap lands nowhere.
+  private func goBack(in app: XCUIApplication) {
+    let back = app.buttons["BackButton"].firstMatch
+    XCTAssert(back.wait(for: \.isHittable, toEqual: true, timeout: 20))
+    sleep(1)
+    back.tap()
+  }
+
   func testANewRosaryLeavesTheOldRecordAlone() {
     let app = XCUIApplication.open(["-demo", "resume", "-step", "d3-hail-mary-4", "-journal", "empty"])
     app.buttons["Rezar el Rosario"].tap()
@@ -67,7 +75,7 @@ final class ContinuityTests: XCTestCase {
     XCTAssert(app.buttons["Listo"].waitForExistence(timeout: 20))
     follow("auxilium")
     XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 20))
-    app.buttons["BackButton"].firstMatch.tap()
+    goBack(in: app)
     XCTAssert(app.buttons["Rezar el Rosario"].waitForExistence(timeout: 20))
     XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Seguir donde te quedaste'")).firstMatch.exists)
   }
@@ -77,7 +85,7 @@ final class ContinuityTests: XCTestCase {
     for _ in 0..<2 { app.buttons["Siguiente"].tap() }
     follow("auxilium")
     XCTAssert(app.buttons["Escuchar"].waitForExistence(timeout: 20))
-    app.buttons["BackButton"].firstMatch.tap()
+    goBack(in: app)
     let goOn = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Seguir donde te quedaste'")).firstMatch
     XCTAssert(goOn.waitForExistence(timeout: 20))
     app.buttons["Diario"].firstMatch.tap()
