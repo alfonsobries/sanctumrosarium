@@ -67,13 +67,6 @@ android() {
   local demo=(shell am broadcast -a com.android.systemui.demo -e command)
   $adb shell settings put global sysui_demo_allowed 1
   $adb shell settings put secure icon_blacklist no_calling,call_strength,ims
-  $adb $demo enter >/dev/null
-  $adb $demo clock -e hhmm 0941 >/dev/null
-  $adb $demo battery -e level 100 -e plugged false >/dev/null
-  $adb $demo network -e mobile hide >/dev/null
-  # Apart from the line above: together, the bar shows two.
-  $adb $demo network -e wifi show -e level 4 -e fully true >/dev/null
-  $adb $demo notifications -e visible false >/dev/null
   for lang in es en; do
     mkdir -p "$folder$lang"
     $adb shell cmd locale set-app-locales $app --locales ${regions[$lang]/_/-}
@@ -82,6 +75,14 @@ android() {
       for pair in ${state[2,-1]}; do extras+=(--es ${pair%%=*} ${pair#*=}); done
       $adb shell am start -S -W -n $app/.MainActivity $extras --es now $now --es prayerLocale $prayers[$lang] >/dev/null
       sleep 3
+      # Started again for each picture: after a few seconds the bar adds a satellite,
+      # which cannot be hidden.
+      $adb $demo exit >/dev/null
+      $adb $demo enter >/dev/null
+      $adb $demo clock -e hhmm 0941 >/dev/null
+      $adb $demo battery -e level 100 -e plugged false >/dev/null
+      $adb $demo notifications -e visible false >/dev/null
+      sleep 1
       $adb exec-out screencap -p > "$folder$lang/${shot%%|*}.png"
       echo "$folder$lang/${shot%%|*}.png"
     done
