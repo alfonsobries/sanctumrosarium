@@ -1,7 +1,7 @@
 import type { MysteryRef } from '@sanctamaria/rosary';
 import { describe, expect, it } from 'vitest';
 
-import { journalEntryFor, planSession, stepsFor } from './session';
+import { decadesPrayed, journalEntryFor, moveSession, planSession, stepsFor } from './session';
 
 const mysteries: MysteryRef[] = [1, 2, 3, 4, 5].map((order) => ({
   id: `s${order}`,
@@ -58,11 +58,17 @@ describe('journalEntryFor', () => {
   const at = (id: string) => steps.findIndex((step) => step.id === id);
 
   it('records nothing when no decade was finished', () => {
-    expect(journalEntryFor(p, steps, at('d1-hail-mary-9'), new Date(), 120)).toBeNull();
+    expect(journalEntryFor(p, steps, { position: at('d1-hail-mary-9') }, new Date(), 120)).toBeNull();
   });
 
   it('records the decades prayed and the readings heard when stopping midway', () => {
-    const entry = journalEntryFor(p, steps, at('d3-announce'), new Date('2026-10-07T04:45:00Z'), 900);
+    const entry = journalEntryFor(
+      p,
+      steps,
+      { position: at('d3-announce') },
+      new Date('2026-10-07T04:45:00Z'),
+      900,
+    );
     expect(entry).toMatchObject({
       kind: 'rosary',
       decades: 2,
@@ -73,11 +79,47 @@ describe('journalEntryFor', () => {
   });
 
   it('records a complete Rosary at the last step', () => {
-    const entry = journalEntryFor(p, steps, steps.length - 1, new Date('2026-10-07T04:52:00Z'), 1320);
+    const entry = journalEntryFor(
+      p,
+      steps,
+      { position: steps.length - 1 },
+      new Date('2026-10-07T04:52:00Z'),
+      1320,
+    );
     expect(entry).toMatchObject({
       decades: 5,
       completedAt: '2026-10-07T04:52:00.000Z',
       durationSeconds: 1320,
     });
+  });
+});
+
+describe('moveSession', () => {
+  const p = plan();
+  const steps = stepsFor(p, mysteries);
+  const at = (id: string) => steps.findIndex((step) => step.id === id);
+
+  it('counts a decade gone on from, and not one jumped past', () => {
+    const jumped = moveSession(steps, { position: 0 }, { to: at('d3-announce') });
+    expect(decadesPrayed(steps, jumped)).toEqual([]);
+
+    const last = at('d3-glory-be');
+    const prayed = moveSession(steps, { ...jumped, position: last }, { to: last + 1 });
+    expect(prayed.prayedDecades).toEqual([3]);
+
+    const end = moveSession(steps, prayed, { to: steps.length - 1 });
+    expect(journalEntryFor(p, steps, end, new Date(), 60)).toMatchObject({
+      decades: 1,
+      readings: { s3: 'Mt 3' },
+    });
+  });
+
+  it('counts a decade whose end was swiped past quickly', () => {
+    const swiped = moveSession(
+      steps,
+      { position: at('d1-glory-be'), prayedDecades: [] },
+      { to: at('d1-glory-be') + 2, turning: true },
+    );
+    expect(swiped.prayedDecades).toEqual([1]);
   });
 });

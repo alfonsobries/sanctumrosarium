@@ -199,6 +199,34 @@ class DataTest {
         assertEquals(session, Json.decodeFromString<SavedSession>(Json.encodeToString(session)))
     }
 
+    @Serializable
+    class Move(val to: Int, val turning: Boolean)
+
+    @Serializable
+    class MoveCase(
+        val stored: String,
+        val moves: List<Move>,
+        val endedAt: String,
+        val prayed: List<Int>,
+        val entry: EntryCase?,
+    )
+
+    @Test
+    fun `moves count the same decades everywhere`() {
+        val cases = vectors<List<MoveCase>>("moves")
+        assertEquals(7, cases.size)
+        for (expected in cases) {
+            val saved = Device("session" to expected.stored).store.session()!!
+            val steps = saved.plan.steps(content.mysteries(saved.plan.set).map { it.id })
+            val session = expected.moves.fold(saved) { at, move -> at.movedTo(move.to, steps, move.turning) }
+            assertEquals(expected.prayed, session.decadesPrayed(steps).sorted())
+            assertEquals(
+                expected.entry,
+                session.journalEntry(steps, Timestamp.parse(expected.endedAt))?.let(::describe),
+            )
+        }
+    }
+
     @Test
     fun `a finished session is not imported again`() {
         val store = Device("session" to vectors<List<SessionCase>>("sessions")[1].stored).store

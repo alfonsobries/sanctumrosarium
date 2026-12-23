@@ -63,8 +63,8 @@ final class PrayerSession: Identifiable {
   private var savedDecades = 0
   /** Decades prayed to their end, not jumped over. */
   private var prayedDecades: Set<Int> = []
-  /** Where praying began on this watch; a continued Rosary was prayed before it elsewhere. */
-  private var firstPosition = 0
+  /** Of a continued Rosary, the decades prayed before, maybe on the phone with other passages. */
+  private var earlierDecades: Set<Int> = []
   private var ticker: Timer?
   private var quietClick = false
 
@@ -149,9 +149,9 @@ final class PrayerSession: Identifiable {
       prayedOn = entry.prayedOn
       earlierSeconds = Double(entry.durationSeconds)
       savedDecades = entry.decades
-      prayedDecades = Set(1...max(1, entry.decades)).filter { $0 <= entry.decades }
-      position = steps.firstIndex { $0.isAnnounce && $0.decade == entry.decades + 1 } ?? 0
-      firstPosition = position
+      earlierDecades = entry.prayedDecades
+      prayedDecades = earlierDecades
+      position = steps.firstIndex { $0.isAnnounce && $0.decade == entry.nextDecade } ?? 0
     case .rosary, .decade:
       id = UUID().uuidString.lowercased()
       if case .decade = scope {
@@ -368,11 +368,10 @@ final class PrayerSession: Identifiable {
 
   /** Going on, bead by bead or turning the crown, completes decades; jumping past them does not. */
   private func pass(to index: Int) {
-    if index == position + 1 || (quietClick && index > position) {
-      for passed in position..<index where steps[passed + 1].decadesBefore > steps[passed].decadesBefore {
-        prayedDecades.formUnion(steps[passed].decade.map { [$0] } ?? [])
-      }
-    }
+    prayedDecades.formUnion(
+      DecadeRule.completed(from: position, to: index, turning: quietClick) { passed in
+        steps[passed + 1].decadesBefore > steps[passed].decadesBefore ? steps[passed].decade : nil
+      })
     position = index
   }
 
@@ -421,14 +420,18 @@ final class PrayerSession: Identifiable {
       "startedAt": Self.iso(startedAt),
       "decades": decades,
       "durationSeconds": Int((earlierSeconds + activeSeconds).rounded()),
+      "prayed": prayedDecades.sorted(),
     ]
     if isComplete {
       entry["completedAt"] = Self.iso(Date())
     }
     // The passages reached here, so the phone turns to the next account of each mystery.
     var heard: [String: String] = [:]
-    for step in steps[min(firstPosition, position)...position] where step.isReading {
-      if let mystery = step.mystery, let ref = readingRefs[step.id] {
+    let here = prayedDecades.subtracting(earlierDecades)
+    for step in steps[...position] where step.isReading {
+      if let decade = step.decade, here.contains(decade) || decade == self.step.decade,
+        let mystery = step.mystery, let ref = readingRefs[step.id]
+      {
         heard[mystery] = ref
       }
     }

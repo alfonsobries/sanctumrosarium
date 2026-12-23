@@ -17,6 +17,8 @@ public struct JournalEntry: Hashable, Identifiable, Sendable {
   public var durationSeconds: Int
   /// Passage read for each mystery, by mystery id.
   public var readings: [String: String]?
+  /// Which decades, when the watch tells. The journal keeps only how many.
+  public var prayed: Set<Int>?
 
   public init(
     id: String, kind: Kind, mysterySet: MysterySet, locale: PrayerLocale, prayedOn: LocalDate,
@@ -99,8 +101,19 @@ public actor Journal {
     self.now = now
   }
 
-  /// Writes an entry, replacing an earlier state of the same session.
+  /// Writes an entry, replacing an earlier state of the same session. What was prayed is
+  /// never taken away: a device that knows less, because the other went on, only adds.
   public func save(_ entry: JournalEntry) throws {
+    var entry = entry
+    if let earlier = try find(entry.id) {
+      entry.completedAt = entry.completedAt ?? earlier.completedAt
+      if earlier.decades > entry.decades {
+        entry.decades = earlier.decades
+        entry.durationSeconds = max(entry.durationSeconds, earlier.durationSeconds)
+        entry.readings = (earlier.readings ?? [:]).merging(entry.readings ?? [:]) { $1 }
+        entry.readings = entry.readings?.isEmpty == true ? nil : entry.readings
+      }
+    }
     let readings = try entry.readings.map { readings in
       let encoder = JSONEncoder()
       encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]

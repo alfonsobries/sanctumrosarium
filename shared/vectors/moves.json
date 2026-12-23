@@ -1,0 +1,671 @@
+[
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-true\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"glorious-1-resurrection\":{\"book\":\"Mark\",\"ref\":\"Mk 16:1-8\"},\"glorious-2-ascension\":{\"book\":\"Acts\",\"ref\":\"Acts 1:6-11\"},\"glorious-3-descent-of-the-holy-spirit\":{\"book\":\"Acts\",\"ref\":\"Acts 2:1-11\"},\"glorious-4-assumption\":{\"book\":\"Luke\",\"ref\":\"Lk 1:46-55\"},\"glorious-5-coronation\":{\"book\":\"Rev\",\"ref\":\"Rev 11:19-12:1\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":0,\"activeSeconds\":754.6},\"version\":1}",
+  "moves": [
+   {
+    "to": 1,
+    "turning": false
+   },
+   {
+    "to": 2,
+    "turning": false
+   },
+   {
+    "to": 3,
+    "turning": false
+   },
+   {
+    "to": 4,
+    "turning": false
+   },
+   {
+    "to": 5,
+    "turning": false
+   },
+   {
+    "to": 6,
+    "turning": false
+   },
+   {
+    "to": 7,
+    "turning": false
+   },
+   {
+    "to": 8,
+    "turning": false
+   },
+   {
+    "to": 9,
+    "turning": false
+   },
+   {
+    "to": 10,
+    "turning": false
+   },
+   {
+    "to": 11,
+    "turning": false
+   },
+   {
+    "to": 12,
+    "turning": false
+   },
+   {
+    "to": 13,
+    "turning": false
+   },
+   {
+    "to": 14,
+    "turning": false
+   },
+   {
+    "to": 15,
+    "turning": false
+   },
+   {
+    "to": 16,
+    "turning": false
+   },
+   {
+    "to": 17,
+    "turning": false
+   },
+   {
+    "to": 18,
+    "turning": false
+   },
+   {
+    "to": 19,
+    "turning": false
+   },
+   {
+    "to": 20,
+    "turning": false
+   },
+   {
+    "to": 21,
+    "turning": false
+   },
+   {
+    "to": 22,
+    "turning": false
+   },
+   {
+    "to": 23,
+    "turning": false
+   },
+   {
+    "to": 24,
+    "turning": false
+   },
+   {
+    "to": 25,
+    "turning": false
+   },
+   {
+    "to": 26,
+    "turning": false
+   },
+   {
+    "to": 27,
+    "turning": false
+   },
+   {
+    "to": 28,
+    "turning": false
+   },
+   {
+    "to": 29,
+    "turning": false
+   },
+   {
+    "to": 30,
+    "turning": false
+   },
+   {
+    "to": 31,
+    "turning": false
+   },
+   {
+    "to": 32,
+    "turning": false
+   },
+   {
+    "to": 33,
+    "turning": false
+   },
+   {
+    "to": 34,
+    "turning": false
+   },
+   {
+    "to": 35,
+    "turning": false
+   },
+   {
+    "to": 36,
+    "turning": false
+   },
+   {
+    "to": 37,
+    "turning": false
+   },
+   {
+    "to": 38,
+    "turning": false
+   },
+   {
+    "to": 39,
+    "turning": false
+   },
+   {
+    "to": 40,
+    "turning": false
+   },
+   {
+    "to": 41,
+    "turning": false
+   },
+   {
+    "to": 42,
+    "turning": false
+   },
+   {
+    "to": 43,
+    "turning": false
+   },
+   {
+    "to": 44,
+    "turning": false
+   },
+   {
+    "to": 45,
+    "turning": false
+   },
+   {
+    "to": 46,
+    "turning": false
+   },
+   {
+    "to": 47,
+    "turning": false
+   },
+   {
+    "to": 48,
+    "turning": false
+   },
+   {
+    "to": 49,
+    "turning": false
+   },
+   {
+    "to": 50,
+    "turning": false
+   },
+   {
+    "to": 51,
+    "turning": false
+   },
+   {
+    "to": 52,
+    "turning": false
+   },
+   {
+    "to": 53,
+    "turning": false
+   },
+   {
+    "to": 54,
+    "turning": false
+   },
+   {
+    "to": 55,
+    "turning": false
+   },
+   {
+    "to": 56,
+    "turning": false
+   },
+   {
+    "to": 57,
+    "turning": false
+   },
+   {
+    "to": 58,
+    "turning": false
+   },
+   {
+    "to": 59,
+    "turning": false
+   },
+   {
+    "to": 60,
+    "turning": false
+   },
+   {
+    "to": 61,
+    "turning": false
+   },
+   {
+    "to": 62,
+    "turning": false
+   },
+   {
+    "to": 63,
+    "turning": false
+   },
+   {
+    "to": 64,
+    "turning": false
+   },
+   {
+    "to": 65,
+    "turning": false
+   },
+   {
+    "to": 66,
+    "turning": false
+   },
+   {
+    "to": 67,
+    "turning": false
+   },
+   {
+    "to": 68,
+    "turning": false
+   },
+   {
+    "to": 69,
+    "turning": false
+   },
+   {
+    "to": 70,
+    "turning": false
+   },
+   {
+    "to": 71,
+    "turning": false
+   },
+   {
+    "to": 72,
+    "turning": false
+   },
+   {
+    "to": 73,
+    "turning": false
+   },
+   {
+    "to": 74,
+    "turning": false
+   },
+   {
+    "to": 75,
+    "turning": false
+   },
+   {
+    "to": 76,
+    "turning": false
+   },
+   {
+    "to": 77,
+    "turning": false
+   },
+   {
+    "to": 78,
+    "turning": false
+   },
+   {
+    "to": 79,
+    "turning": false
+   },
+   {
+    "to": 80,
+    "turning": false
+   },
+   {
+    "to": 81,
+    "turning": false
+   },
+   {
+    "to": 82,
+    "turning": false
+   },
+   {
+    "to": 83,
+    "turning": false
+   },
+   {
+    "to": 84,
+    "turning": false
+   },
+   {
+    "to": 85,
+    "turning": false
+   },
+   {
+    "to": 86,
+    "turning": false
+   },
+   {
+    "to": 87,
+    "turning": false
+   }
+  ],
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "prayed": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "entry": {
+   "id": "session-full-true",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": "2026-10-20T05:14:02.400Z",
+   "decades": 5,
+   "durationSeconds": 755,
+   "readings": {
+    "glorious-1-resurrection": "Mk 16:1-8",
+    "glorious-2-ascension": "Acts 1:6-11",
+    "glorious-3-descent-of-the-holy-spirit": "Acts 2:1-11",
+    "glorious-4-assumption": "Lk 1:46-55",
+    "glorious-5-coronation": "Rev 11:19-12:1"
+   }
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-true\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"glorious-1-resurrection\":{\"book\":\"Mark\",\"ref\":\"Mk 16:1-8\"},\"glorious-2-ascension\":{\"book\":\"Acts\",\"ref\":\"Acts 1:6-11\"},\"glorious-3-descent-of-the-holy-spirit\":{\"book\":\"Acts\",\"ref\":\"Acts 2:1-11\"},\"glorious-4-assumption\":{\"book\":\"Luke\",\"ref\":\"Lk 1:46-55\"},\"glorious-5-coronation\":{\"book\":\"Rev\",\"ref\":\"Rev 11:19-12:1\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":0,\"activeSeconds\":754.6},\"version\":1}",
+  "moves": [
+   {
+    "to": 87,
+    "turning": false
+   }
+  ],
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "prayed": [],
+  "entry": null
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-true\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"glorious-1-resurrection\":{\"book\":\"Mark\",\"ref\":\"Mk 16:1-8\"},\"glorious-2-ascension\":{\"book\":\"Acts\",\"ref\":\"Acts 1:6-11\"},\"glorious-3-descent-of-the-holy-spirit\":{\"book\":\"Acts\",\"ref\":\"Acts 2:1-11\"},\"glorious-4-assumption\":{\"book\":\"Luke\",\"ref\":\"Lk 1:46-55\"},\"glorious-5-coronation\":{\"book\":\"Rev\",\"ref\":\"Rev 11:19-12:1\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":0,\"activeSeconds\":754.6},\"version\":1}",
+  "moves": [
+   {
+    "to": 38,
+    "turning": false
+   },
+   {
+    "to": 39,
+    "turning": false
+   },
+   {
+    "to": 40,
+    "turning": false
+   },
+   {
+    "to": 41,
+    "turning": false
+   },
+   {
+    "to": 42,
+    "turning": false
+   },
+   {
+    "to": 43,
+    "turning": false
+   },
+   {
+    "to": 44,
+    "turning": false
+   },
+   {
+    "to": 45,
+    "turning": false
+   },
+   {
+    "to": 46,
+    "turning": false
+   },
+   {
+    "to": 47,
+    "turning": false
+   },
+   {
+    "to": 48,
+    "turning": false
+   },
+   {
+    "to": 49,
+    "turning": false
+   },
+   {
+    "to": 50,
+    "turning": false
+   },
+   {
+    "to": 51,
+    "turning": false
+   },
+   {
+    "to": 52,
+    "turning": false
+   },
+   {
+    "to": 53,
+    "turning": false
+   },
+   {
+    "to": 87,
+    "turning": false
+   }
+  ],
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "prayed": [
+   3
+  ],
+  "entry": {
+   "id": "session-full-true",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": "2026-10-20T05:14:02.400Z",
+   "decades": 1,
+   "durationSeconds": 755,
+   "readings": {
+    "glorious-3-descent-of-the-holy-spirit": "Acts 2:1-11"
+   }
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-true\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"glorious-1-resurrection\":{\"book\":\"Mark\",\"ref\":\"Mk 16:1-8\"},\"glorious-2-ascension\":{\"book\":\"Acts\",\"ref\":\"Acts 1:6-11\"},\"glorious-3-descent-of-the-holy-spirit\":{\"book\":\"Acts\",\"ref\":\"Acts 2:1-11\"},\"glorious-4-assumption\":{\"book\":\"Luke\",\"ref\":\"Lk 1:46-55\"},\"glorious-5-coronation\":{\"book\":\"Rev\",\"ref\":\"Rev 11:19-12:1\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":21,\"prayedDecades\":[],\"activeSeconds\":754.6},\"version\":1}",
+  "moves": [
+   {
+    "to": 23,
+    "turning": true
+   },
+   {
+    "to": 68,
+    "turning": false
+   }
+  ],
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "prayed": [
+   1
+  ],
+  "entry": {
+   "id": "session-full-true",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": null,
+   "decades": 1,
+   "durationSeconds": 755,
+   "readings": {
+    "glorious-1-resurrection": "Mk 16:1-8"
+   }
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-true\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"glorious-1-resurrection\":{\"book\":\"Mark\",\"ref\":\"Mk 16:1-8\"},\"glorious-2-ascension\":{\"book\":\"Acts\",\"ref\":\"Acts 1:6-11\"},\"glorious-3-descent-of-the-holy-spirit\":{\"book\":\"Acts\",\"ref\":\"Acts 2:1-11\"},\"glorious-4-assumption\":{\"book\":\"Luke\",\"ref\":\"Lk 1:46-55\"},\"glorious-5-coronation\":{\"book\":\"Rev\",\"ref\":\"Rev 11:19-12:1\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":21,\"prayedDecades\":[],\"activeSeconds\":754.6},\"version\":1}",
+  "moves": [
+   {
+    "to": 23,
+    "turning": false
+   }
+  ],
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "prayed": [],
+  "entry": null
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-true\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"glorious-1-resurrection\":{\"book\":\"Mark\",\"ref\":\"Mk 16:1-8\"},\"glorious-2-ascension\":{\"book\":\"Acts\",\"ref\":\"Acts 1:6-11\"},\"glorious-3-descent-of-the-holy-spirit\":{\"book\":\"Acts\",\"ref\":\"Acts 2:1-11\"},\"glorious-4-assumption\":{\"book\":\"Luke\",\"ref\":\"Lk 1:46-55\"},\"glorious-5-coronation\":{\"book\":\"Rev\",\"ref\":\"Rev 11:19-12:1\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":53,\"activeSeconds\":754.6},\"version\":1}",
+  "moves": [
+   {
+    "to": 0,
+    "turning": false
+   },
+   {
+    "to": 68,
+    "turning": false
+   },
+   {
+    "to": 69,
+    "turning": false
+   },
+   {
+    "to": 70,
+    "turning": false
+   },
+   {
+    "to": 71,
+    "turning": false
+   },
+   {
+    "to": 72,
+    "turning": false
+   },
+   {
+    "to": 73,
+    "turning": false
+   },
+   {
+    "to": 74,
+    "turning": false
+   },
+   {
+    "to": 75,
+    "turning": false
+   },
+   {
+    "to": 76,
+    "turning": false
+   },
+   {
+    "to": 77,
+    "turning": false
+   },
+   {
+    "to": 78,
+    "turning": false
+   },
+   {
+    "to": 79,
+    "turning": false
+   },
+   {
+    "to": 80,
+    "turning": false
+   },
+   {
+    "to": 81,
+    "turning": false
+   },
+   {
+    "to": 82,
+    "turning": false
+   },
+   {
+    "to": 83,
+    "turning": false
+   },
+   {
+    "to": 84,
+    "turning": false
+   },
+   {
+    "to": 85,
+    "turning": false
+   },
+   {
+    "to": 86,
+    "turning": false
+   },
+   {
+    "to": 87,
+    "turning": false
+   }
+  ],
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "prayed": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "entry": {
+   "id": "session-full-true",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": "2026-10-20T05:14:02.400Z",
+   "decades": 4,
+   "durationSeconds": 755,
+   "readings": {
+    "glorious-1-resurrection": "Mk 16:1-8",
+    "glorious-2-ascension": "Acts 1:6-11",
+    "glorious-3-descent-of-the-holy-spirit": "Acts 2:1-11",
+    "glorious-5-coronation": "Rev 11:19-12:1"
+   }
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-true\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"glorious-1-resurrection\":{\"book\":\"Mark\",\"ref\":\"Mk 16:1-8\"},\"glorious-2-ascension\":{\"book\":\"Acts\",\"ref\":\"Acts 1:6-11\"},\"glorious-3-descent-of-the-holy-spirit\":{\"book\":\"Acts\",\"ref\":\"Acts 2:1-11\"},\"glorious-4-assumption\":{\"book\":\"Luke\",\"ref\":\"Lk 1:46-55\"},\"glorious-5-coronation\":{\"book\":\"Rev\",\"ref\":\"Rev 11:19-12:1\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":38,\"prayedDecades\":[2],\"activeSeconds\":754.6},\"version\":1}",
+  "moves": [
+   {
+    "to": 37,
+    "turning": false
+   },
+   {
+    "to": 38,
+    "turning": false
+   }
+  ],
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "prayed": [
+   2
+  ],
+  "entry": {
+   "id": "session-full-true",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": null,
+   "decades": 1,
+   "durationSeconds": 755,
+   "readings": {
+    "glorious-2-ascension": "Acts 1:6-11"
+   }
+  }
+ }
+]

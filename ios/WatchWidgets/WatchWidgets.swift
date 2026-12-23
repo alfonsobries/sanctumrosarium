@@ -84,5 +84,6 @@ struct ComplicationView: View {
       }
     }
     .containerBackground(.clear, for: .widget)
+    .widgetURL(URL(string: "sanctamaria://pray"))
   }
 }

@@ -206,6 +206,33 @@ private struct JournalCase: Decodable {
     #expect(stored == session)
   }
 
+  private struct MoveCase: Decodable {
+    struct Move: Decodable {
+      let to: Int
+      let turning: Bool
+    }
+
+    let stored, endedAt: String
+    let moves: [Move]
+    let prayed: [Int]
+    let entry: EntryCase?
+  }
+
+  @Test func movesCountTheSameDecadesEverywhere() throws {
+    let cases: [MoveCase] = try Shared.vectors("moves")
+    #expect(cases.count == 7)
+    for expected in cases {
+      var session = try #require(try Device(storage: ["session": expected.stored]).store.session())
+      let steps = session.plan.steps(mysteryIDs: Shared.content.mysteries(of: session.plan.set).map(\.id))
+      for move in expected.moves {
+        session.move(to: move.to, in: steps, turning: move.turning)
+      }
+      #expect(session.decadesPrayed(in: steps).sorted() == expected.prayed)
+      let ended = try #require(Timestamp.parse(expected.endedAt))
+      #expect(session.journalEntry(steps: steps, now: ended).map(EntryCase.init) == expected.entry)
+    }
+  }
+
   @Test func aFinishedSessionIsNotImportedAgain() throws {
     let cases: [Case] = try Shared.vectors("sessions")
     let store = try Device(storage: ["session": cases[1].stored]).store
@@ -345,6 +372,36 @@ private struct JournalCase: Decodable {
     let stored = try #require(try await journal.find("w1"))
     #expect(stored.decades == 3 && stored.completedAt == nil)
     #expect(stored.readings?.count == 2)
+  }
+
+  @Test func whatThePhoneKnowsLessOfDoesNotUndoTheWatch() async throws {
+    let url = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).db")
+    defer { try? FileManager.default.removeItem(at: url) }
+    let journal = try Journal(at: url)
+    let finished = message.merging(["decades": 5, "completedAt": "2026-12-22T03:20:00.000Z"]) { $1 }
+    try await journal.save(fromWatch: #require(WatchMessages.entry(finished)))
+    var behind = try #require(WatchMessages.entry(message))
+    behind.decades = 1
+    behind.readings = nil
+    try await journal.save(behind)
+    let stored = try #require(try await journal.find("w1"))
+    #expect(stored.decades == 5 && stored.completedAt != nil && stored.readings?.count == 1)
+    #expect(try await journal.totals().rosaries == 1)
+  }
+
+  @Test func theDecadesPrayedTravelNotJustHowMany() throws {
+    let some = try #require(WatchMessages.entry(message.merging(["prayed": [1, 3, 4]]) { $1 }))
+    #expect(some.prayed == [1, 3, 4])
+    // A watch that has not updated tells only how many.
+    #expect(try #require(WatchMessages.entry(message)).prayed == [1, 2, 3])
+    #expect(DecadeRule.next(after: [3]) == 4)
+    #expect(DecadeRule.next(after: [2, 5]) == 1)
+    #expect(DecadeRule.next(after: [1, 2, 3, 4, 5]) == nil)
+
+    let today = WatchMessages.today(some.prayedOn, entries: [some], prayed: ["w1": [1, 3, 4]])
+    let sent = try #require((today["entries"] as? [[String: Any]])?.first)
+    #expect(sent["prayed"] as? [Int] == [1, 3, 4])
+    #expect(PropertyListSerialization.propertyList(today, isValidFor: .binary))
   }
 
   @Test(arguments: [

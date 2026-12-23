@@ -58,8 +58,27 @@ public class Journal(private val connection: SQLiteConnection, private val now: 
         }
     }
 
-    /** Writes an entry, replacing an earlier state of the same session. */
+    /**
+     * Writes an entry, replacing an earlier state of the same session. What was prayed is never
+     * taken away: a session that went back, or that knows less, only adds.
+     */
     public fun save(entry: JournalEntry) {
+        val earlier = find(entry.id) ?: return write(entry)
+        val kept = entry.copy(completedAt = entry.completedAt ?: earlier.completedAt)
+        write(
+            if (earlier.decades <= entry.decades) {
+                kept
+            } else {
+                kept.copy(
+                    decades = earlier.decades,
+                    durationSeconds = maxOf(entry.durationSeconds, earlier.durationSeconds),
+                    readings = (earlier.readings.orEmpty() + entry.readings.orEmpty()).ifEmpty { null },
+                )
+            },
+        )
+    }
+
+    private fun write(entry: JournalEntry) {
         query<Unit>(
             """
             INSERT OR REPLACE INTO prayers

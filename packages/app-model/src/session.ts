@@ -91,22 +91,71 @@ export function stepsFor(plan: SessionPlan, mysteries: readonly MysteryRef[]): S
   });
 }
 
+/** Where a session is and which decades were prayed to their end. */
+export type SessionProgress = {
+  position: number;
+  /** Absent in sessions from versions that did not keep it: every decade before the position. */
+  prayedDecades?: readonly number[];
+};
+
+export type SessionMove = {
+  to: number;
+  /** Every step between was gone through, as with quick swipes. */
+  turning?: boolean;
+};
+
+const decadeEnding = (steps: readonly Step[], index: number): number | null =>
+  index in steps && decadesCompleted(steps, index + 1) > decadesCompleted(steps, index)
+    ? (steps[index]?.decade ?? null)
+    : null;
+
+export function decadesPrayed(steps: readonly Step[], progress: SessionProgress): number[] {
+  if (progress.prayedDecades !== undefined) {
+    return [...progress.prayedDecades];
+  }
+  const passed = progress.position >= steps.length - 1 ? steps.length : progress.position;
+  return steps.slice(0, passed).flatMap((_, index) => decadeEnding(steps, index) ?? []);
+}
+
+/** Going on from the end of a decade completes it; jumping past one does not. */
+export function moveSession(
+  steps: readonly Step[],
+  progress: SessionProgress,
+  { to, turning = false }: SessionMove,
+): Required<SessionProgress> {
+  const prayed = new Set(decadesPrayed(steps, progress));
+  if (to === progress.position + 1 || turning) {
+    for (let index = progress.position; index < to; index += 1) {
+      const decade = decadeEnding(steps, index);
+      if (decade !== null) {
+        prayed.add(decade);
+      }
+    }
+  }
+  return {
+    position: Math.min(to, steps.length - 1),
+    prayedDecades: [...prayed].sort((a, b) => a - b),
+  };
+}
+
 /** What goes into the journal when a session ends, or null if nothing was prayed. */
 export function journalEntryFor(
   plan: SessionPlan,
   steps: readonly Step[],
-  position: number,
+  progress: SessionProgress,
   now: Date,
   activeSeconds: number,
 ) {
+  const { position } = progress;
   const finished = position >= steps.length - 1;
-  const decades = finished ? decadesCompleted(steps, steps.length) : decadesCompleted(steps, position);
-  if (decades === 0) {
+  const prayed = decadesPrayed(steps, progress);
+  if (prayed.length === 0) {
     return null;
   }
+  const current = steps[position]?.decade ?? null;
   const readingsHeard: Record<string, string> = {};
   for (const step of steps.slice(0, position + 1)) {
-    if (step.kind === 'reading') {
+    if (step.kind === 'reading' && (step.decade === current || prayed.includes(step.decade))) {
       readingsHeard[step.mystery.id] = step.reading.ref;
     }
   }
@@ -118,7 +167,7 @@ export function journalEntryFor(
     prayedOn: plan.prayedOn,
     startedAt: plan.startedAt,
     completedAt: finished ? now.toISOString() : null,
-    decades,
+    decades: prayed.length,
     durationSeconds: Math.max(0, Math.round(activeSeconds)),
     readings: Object.keys(readingsHeard).length === 0 ? null : readingsHeard,
   };

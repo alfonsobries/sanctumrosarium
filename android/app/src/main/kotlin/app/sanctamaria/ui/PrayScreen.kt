@@ -150,7 +150,7 @@ private fun Praying(prayer: PrayerModel, onClose: () -> Unit) {
     val copy = LocalCopy.current
     // Not saved with the screen: the voice may have moved on while there was none.
     val pager = remember(prayer) { PagerState(prayer.position) { prayer.steps.size } }
-    LaunchedEffect(pager) { snapshotFlow { pager.settledPage }.collect(prayer::goTo) }
+    LaunchedEffect(pager) { snapshotFlow { pager.settledPage }.collect(prayer::turnTo) }
     LaunchedEffect(prayer.position) {
         val target = prayer.position
         when {

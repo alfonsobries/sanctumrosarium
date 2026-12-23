@@ -102,20 +102,23 @@ public struct SavedSession: Codable, Hashable, Sendable {
     return Set((0..<max(0, passed)).compactMap(steps.decadeEnding))
   }
 
-  /// Going on from the end of a decade completes it; jumping past one does not.
-  public mutating func move(to target: Int, in steps: [Step]) {
-    var prayed = decadesPrayed(in: steps)
-    if target == position + 1, let decade = steps.decadeEnding(at: position) {
-      prayed.insert(decade)
-    }
-    prayedDecades = prayed
+  /// - Parameter turning: every step between was gone through, as with quick swipes.
+  public mutating func move(to target: Int, in steps: [Step], turning: Bool = false) {
+    prayedDecades = decadesPrayed(in: steps).union(
+      DecadeRule.completed(from: position, to: min(target, steps.count), turning: turning) { steps.decadeEnding(at: $0) })
     position = min(target, steps.count - 1)
   }
 
-  /// Takes up what was prayed elsewhere: the first `decades` of them.
-  public mutating func resume(at target: Int, decades: Int, in steps: [Step]) {
-    prayedDecades = Set(steps.indices.compactMap(steps.decadeEnding).prefix(decades))
-    position = target
+  /// Adds decades prayed elsewhere.
+  public mutating func add(_ decades: Set<Int>, in steps: [Step]) {
+    prayedDecades = decadesPrayed(in: steps).union(decades)
+  }
+
+  /// Goes on right after the last decade prayed.
+  public mutating func goOn(in steps: [Step]) {
+    if let last = decadesPrayed(in: steps).max(), let end = steps.indices.last(where: { steps.decadeEnding(at: $0) == last }) {
+      position = min(end + 1, steps.count - 1)
+    }
   }
 
   /// What goes into the journal if the session ends here, or nil if no decade was prayed.

@@ -153,12 +153,16 @@ public data class SavedSession(
         return prayedDecades ?: (0 until passed).mapNotNullTo(LinkedHashSet()) { steps.decadeEnding(it) }
     }
 
-    /** Going on from the end of a decade completes it; jumping past one does not. */
-    public fun movedTo(target: Int, steps: List<Step>): SavedSession {
-        val completed = if (target == position + 1) steps.decadeEnding(position) else null
+    /**
+     * Going on from the end of a decade completes it; jumping past one does not.
+     *
+     * @param turning every step between was gone through, as with quick swipes.
+     */
+    public fun movedTo(target: Int, steps: List<Step>, turning: Boolean = false): SavedSession {
+        val passed = if (turning || target == position + 1) position until target else IntRange.EMPTY
         return copy(
             position = target.coerceAtMost(steps.lastIndex),
-            prayedDecades = decadesPrayed(steps) + setOfNotNull(completed),
+            prayedDecades = decadesPrayed(steps) + passed.mapNotNull { steps.decadeEnding(it) },
         )
     }
 

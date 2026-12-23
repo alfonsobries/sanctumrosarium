@@ -48,11 +48,11 @@ final class PrayerModel {
 
   // MARK: - Moving
 
-  func go(to target: Int) {
+  func go(to target: Int, turning: Bool = false) {
     guard steps.indices.contains(target), target != position, !isFinished else {
       return
     }
-    move(to: target)
+    move(to: target, turning: turning)
     if app.settings.mode == .listen, hasAudio {
       app.player.skip(to: target)
     }
@@ -79,9 +79,14 @@ final class PrayerModel {
     }
   }
 
-  private func move(to target: Int) {
+  /// Pages turned by hand: two quick swipes arrive as one move, with every step in between seen.
+  func turn(to target: Int) {
+    go(to: target, turning: true)
+  }
+
+  private func move(to target: Int, turning: Bool = false) {
     count()
-    session.move(to: target, in: steps)
+    session.move(to: target, in: steps, turning: turning)
     app.save(session)
     recordProgress()
     showActivity()
@@ -101,18 +106,29 @@ final class PrayerModel {
     app.save(nil as SavedSession?)
   }
 
-  /// Prayed further on the watch: this one goes on from there. False when it was completed.
-  func catchUp(with entry: JournalEntry) -> Bool {
-    guard entry.decades > decades else {
-      return true
+  /// Prayed on the watch too: what was prayed there counts here, and this one goes on from
+  /// there. Not while the voice is praying here, which nothing should move.
+  func catchUp(with entry: JournalEntry) {
+    guard !isFinished else {
+      return
     }
-    let reached = steps.indices.first { steps.decadesCompleted(at: $0) >= entry.decades }
-    guard entry.completedAt == nil, let reached else {
-      return false
-    }
-    session.resume(at: reached, decades: entry.decades, in: steps)
+    let before = session.decadesPrayed(in: steps)
+    session.add(entry.prayed ?? [], in: steps)
     session.activeSeconds = max(session.activeSeconds, Double(entry.durationSeconds))
-    return true
+    guard !app.player.isPlaying else {
+      return
+    }
+    if entry.completedAt != nil {
+      isFinished = true
+      app.player.stop()
+      app.activity.end()
+    } else if session.decadesPrayed(in: steps) != before {
+      session.goOn(in: steps)
+      if hasAudio {
+        app.player.skip(to: position)
+      }
+      showActivity()
+    }
   }
 
   // MARK: - On screen

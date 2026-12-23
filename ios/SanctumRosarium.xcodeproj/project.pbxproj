@@ -37,6 +37,7 @@
 		CCBC0E6698BC36A687158A37 /* content in Resources */ = {isa = PBXBuildFile; fileRef = B6B6B022118E3CDD92B9183D /* content */; };
 		CDEAAB9BA1549004EC953AD8 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = 4B044A549FD2B38CA6F1EAE7 /* fonts */; };
 		D3ECA8EE4EA996D8FA3043F0 /* mysteries in Resources */ = {isa = PBXBuildFile; fileRef = 0A391B0D1897E81D956D48BC /* mysteries */; };
+		E94B048CED960D3C3A633C57 /* DecadeRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACED4157469B0579D16F982 /* DecadeRule.swift */; };
 		ED4B24BAACCA7BBB4E405A17 /* PrayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E406A1EA80B41A603EB6FB2F /* PrayerView.swift */; };
 		F097790643D699F66FACA633 /* artwork in Resources */ = {isa = PBXBuildFile; fileRef = 196D1EE573EF809C77C5B504 /* artwork */; };
 		F232E60F9856349C82E7B81D /* RosaryContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67E1DA6847BFEBC9D1180E1E /* RosaryContent.swift */; };
@@ -144,6 +145,7 @@
 		D430D4BB5528BC80722EECF4 /* PrayerSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerSession.swift; sourceTree = "<group>"; };
 		E406A1EA80B41A603EB6FB2F /* PrayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerView.swift; sourceTree = "<group>"; };
 		F3887C38763A75E4CCCD3DFD /* PackStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackStore.swift; sourceTree = "<group>"; };
+		FACED4157469B0579D16F982 /* DecadeRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DecadeRule.swift; sourceTree = "<group>"; };
 		FFAABE48F7A6168941B28925 /* PrayerLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerLiveActivity.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -276,6 +278,7 @@
 			isa = PBXGroup;
 			children = (
 				F0002F9AE8844AE0F5C56380 /* Audio */,
+				C63A56E3D6A70E3FA1C68020 /* Data */,
 			);
 			path = RosaryKit;
 			sourceTree = "<group>";
@@ -358,6 +361,14 @@
 				BEAB6048FB623029A3401B1D /* Widgets.swift */,
 			);
 			path = Widgets;
+			sourceTree = "<group>";
+		};
+		C63A56E3D6A70E3FA1C68020 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				FACED4157469B0579D16F982 /* DecadeRule.swift */,
+			);
+			path = Data;
 			sourceTree = "<group>";
 		};
 		F0002F9AE8844AE0F5C56380 /* Audio */ = {
@@ -613,6 +624,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				67E127363D82474662BCE1AA /* BeadRing.swift in Sources */,
+				E94B048CED960D3C3A633C57 /* DecadeRule.swift in Sources */,
 				17C88BDE52047AEF540DD3BF /* HomeView.swift in Sources */,
 				876C290DFAA872B6E5652F7A /* PackStore.swift in Sources */,
 				A9ABAE5161D01D45E4FCA4D6 /* PhoneLink.swift in Sources */,

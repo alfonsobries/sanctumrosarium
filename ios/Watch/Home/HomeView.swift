@@ -55,7 +55,7 @@ struct HomeView: View {
               start(resumeSet, .continuing(entry))
             } label: {
               VStack(alignment: .leading, spacing: 1) {
-                Text("home.continue \(entry.decades + 1)")
+                Text("home.continue \(entry.nextDecade)")
                 Text(content.setTitles[resumeSet.id] ?? resumeSet.id)
                   .font(.footnote)
                   .foregroundStyle(.secondary)
@@ -94,6 +94,18 @@ struct HomeView: View {
     .onChange(of: scenePhase) { _, phase in
       if phase == .active {
         today = Date()
+      }
+    }
+    // From the watch face: straight to praying, or on with what was left halfway.
+    .onOpenURL { _ in
+      guard session == nil else {
+        return
+      }
+      today = Date()
+      if let entry = todayStore.resumable {
+        start(store.set(entry.mysterySet), .continuing(entry))
+      } else {
+        start(store.setFor(today, luminous: settings.luminous), .rosary)
       }
     }
     #if DEBUG

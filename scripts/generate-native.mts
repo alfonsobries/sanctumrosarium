@@ -56,7 +56,14 @@ import { buildAuxiliumQueue, type AuxiliumManifest } from '../packages/app-model
 import { beadState, decadeFills } from '../packages/app-model/src/bead-state';
 import { guideFor } from '../packages/app-model/src/guide';
 import { sectionsOf } from '../packages/app-model/src/sections';
-import { journalEntryFor, planSession, stepsFor } from '../packages/app-model/src/session';
+import {
+  journalEntryFor,
+  moveSession,
+  planSession,
+  type SessionMove,
+  type SessionProgress,
+  stepsFor,
+} from '../packages/app-model/src/session';
 import { Journal, type JournalEntry } from '../packages/app-model/src/journal';
 import { memoryDatabase } from '../packages/app-model/src/node-sql';
 import { defaultSettings, normalizeSettings } from '../packages/app-model/src/settings';
@@ -451,10 +458,48 @@ emit(
       stored: JSON.stringify({ state: { plan, position, activeSeconds: 754.6 }, version: 1 }),
       ids: steps.map((step) => step.id).join(' '),
       endedAt: ended.toISOString(),
-      entry: journalEntryFor(plan, steps, position, ended, 754.6),
+      entry: journalEntryFor(plan, steps, { position }, ended, 754.6),
     }));
   }),
 );
+
+{
+  const plan = plans.find(({ scope, readings }) => scope.kind === 'full' && readings !== null);
+  if (plan === undefined) {
+    throw new Error('No plan to move through');
+  }
+  const steps = stepsFor(plan, mysteryRefsOf(plan.set));
+  const start = (decade: number) => steps.findIndex((step) => step.decade === decade);
+  const through = (from: number, to: number): SessionMove[] =>
+    Array.from({ length: to - from }, (_, index) => ({ to: from + index + 1 }));
+  const last = steps.length - 1;
+  const gloryBe = steps.findIndex((step) => step.id === 'd1-glory-be');
+  const cases: { from: SessionProgress; moves: SessionMove[] }[] = [
+    { from: { position: 0 }, moves: through(0, last) },
+    { from: { position: 0 }, moves: [{ to: last }] },
+    { from: { position: 0 }, moves: [{ to: start(3) }, ...through(start(3), start(4)), { to: last }] },
+    {
+      from: { position: gloryBe, prayedDecades: [] },
+      moves: [{ to: gloryBe + 2, turning: true }, { to: start(5) }],
+    },
+    { from: { position: gloryBe, prayedDecades: [] }, moves: [{ to: gloryBe + 2 }] },
+    { from: { position: start(4) }, moves: [{ to: 0 }, { to: start(5) }, ...through(start(5), last)] },
+    { from: { position: start(3), prayedDecades: [2] }, moves: [{ to: start(3) - 1 }, { to: start(3) }] },
+  ];
+  emit(
+    'vectors/moves.json',
+    cases.map(({ from, moves }) => {
+      const end = moves.reduce<SessionProgress>((at, move) => moveSession(steps, at, move), from);
+      return {
+        stored: JSON.stringify({ state: { plan, ...from, activeSeconds: 754.6 }, version: 1 }),
+        moves: moves.map(({ to, turning = false }) => ({ to, turning })),
+        endedAt: ended.toISOString(),
+        prayed: end.prayedDecades,
+        entry: journalEntryFor(plan, steps, end, ended, 754.6),
+      };
+    }),
+  );
+}
 
 const journalEntries: Omit<JournalEntry, 'clientUpdatedAt' | 'deletedAt'>[] = [
   ['a', 'rosary', 'joyful', '2026-10-19', 5, true, { 'joyful-1-annunciation': 'Lk 1:26-38' }],

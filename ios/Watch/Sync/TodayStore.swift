@@ -20,6 +20,12 @@ final class TodayStore {
     let completedAt: String?
     let decades: Int
     let durationSeconds: Int
+    /** Which decades, when it is known; an earlier phone app tells only how many. */
+    var prayed: [Int]?
+
+    var prayedDecades: Set<Int> { DecadeRule.told(prayed, count: decades) }
+    /** The decade to carry on with. */
+    var nextDecade: Int { DecadeRule.next(after: prayedDecades) ?? 1 }
 
     init?(_ dictionary: [String: Any]) {
       guard
@@ -42,6 +48,7 @@ final class TodayStore {
       self.completedAt = dictionary["completedAt"] as? String
       self.decades = decades
       self.durationSeconds = dictionary["durationSeconds"] as? Int ?? 0
+      self.prayed = dictionary["prayed"] as? [Int]
     }
   }
 
@@ -92,6 +99,10 @@ final class TodayStore {
     for entry in incoming {
       if let known = byId[entry.id], known.decades > entry.decades {
         continue
+      }
+      var entry = entry
+      if entry.prayed == nil, let known = byId[entry.id], known.decades == entry.decades {
+        entry.prayed = known.prayed
       }
       byId[entry.id] = entry
     }

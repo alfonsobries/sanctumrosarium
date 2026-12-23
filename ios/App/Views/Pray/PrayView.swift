@@ -47,7 +47,7 @@ struct PrayView: View {
   private var pages: some View {
     Pager(count: prayer.steps.count, page: $page) { StepPage(prayer: prayer, index: $0) }
     .onChange(of: page) {
-      if let page { prayer.go(to: page) }
+      if let page { prayer.turn(to: page) }
     }
     .onChange(of: prayer.position) { old, new in
       guard page != new else {
@@ -74,7 +74,8 @@ struct PrayView: View {
     ToolbarItem(placement: .principal) {
       // Two lines at most: the page itself says which set the mystery belongs to.
       VStack(spacing: 0) {
-        Text(title).text(.footnote, theme.foreground).fontWeight(.semibold).lineLimit(2).multilineTextAlignment(.center)
+        Text(title).text(.footnote, theme.foreground).fontWeight(.semibold).lineLimit(2).minimumScaleFactor(0.7)
+          .multilineTextAlignment(.center)
           .fixedSize(horizontal: false, vertical: true)
         if prayer.mysteryID(of: prayer.step) == nil {
           Text(Copy.set(prayer.plan.set)).text(.footnote).lineLimit(1)

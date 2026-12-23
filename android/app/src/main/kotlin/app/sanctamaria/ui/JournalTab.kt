@@ -92,7 +92,8 @@ fun JournalTab() {
                     Day(selected, entries.filter { it.prayedOn == selected }) { removing = it }
                 }
             }
-            if (isWide()) {
+            // Any narrower, the days of the month would be hard to touch.
+            if (isWide(from = 840.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
                     Box(Modifier.weight(1.1f)) { calendar() }
                     Box(Modifier.weight(1f)) { day() }

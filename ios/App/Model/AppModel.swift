@@ -336,10 +336,11 @@ final class AppModel {
       }
       let locale = settings.prayerLocale
       let book = book(locale)
+      let prayed = prayer.map { [$0.plan.id: $0.session.decadesPrayed(in: $0.steps)] } ?? [:]
       let readings = WatchPack.readings(of: content.mysteries, gospel: settings.gospel, counts: counts)
       watch.send(
         settings: WatchMessages.settings(settings, book: book, readings: readings),
-        today: WatchMessages.today(today, entries: entries))
+        today: WatchMessages.today(today, entries: entries, prayed: prayed))
       let pack = Media.Pack.rosary(locale)
       let scripture = Media.Pack.scripture(locale)
       let plan = pack.flatMap {
@@ -365,11 +366,13 @@ final class AppModel {
           if let entry {
             try await journal.save(fromWatch: entry)
             received = true
-            if !isPraying, let prayer, prayer.plan.id == entry.id {
-              if !prayer.catchUp(with: entry) {
+            if let prayer, prayer.plan.id == entry.id {
+              prayer.catchUp(with: entry)
+              // Finished there: on screen it says so, and otherwise nothing is left to resume.
+              if prayer.isFinished, !isPraying {
                 self.prayer = nil
               }
-              save(self.prayer?.session)
+              save(prayer.isFinished ? nil : prayer.session)
             }
           }
           watch.acknowledge(id)
@@ -391,6 +394,11 @@ final class AppModel {
     }
     switch url.host() ?? url.path() {
     case "auxilium":
+      // The Rosary in hand stays where it was, to be continued.
+      if isPraying {
+        prayer?.leave()
+        isPraying = false
+      }
       showsLesson = false
       tab = .pray
       showsAuxilium = true

@@ -69,7 +69,7 @@ import app.sanctamaria.R
 
 /** Enough width for two columns: tablets, unfolded phones and phones lying down. */
 @Composable
-fun isWide(): Boolean = LocalWindowInfo.current.containerDpSize.width >= 600.dp
+fun isWide(from: Dp = 600.dp): Boolean = LocalWindowInfo.current.containerDpSize.width >= from
 
 /** A phone lying down: what does not scroll has to stay thin. */
 @Composable

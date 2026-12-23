@@ -20,7 +20,10 @@ public enum WatchMessages {
     ]
   }
 
-  public static func today(_ day: LocalDate, entries: [JournalEntry]) -> [String: Any] {
+  /// - Parameter prayed: which decades, for the entries where it is known.
+  public static func today(
+    _ day: LocalDate, entries: [JournalEntry], prayed: [String: Set<Int>] = [:]
+  ) -> [String: Any] {
     [
       "date": day.description,
       "entries": entries.map { entry in
@@ -35,6 +38,7 @@ public enum WatchMessages {
           "durationSeconds": entry.durationSeconds,
         ]
         message["completedAt"] = entry.completedAt.map(Timestamp.format)
+        message["prayed"] = prayed[entry.id]?.sorted()
         return message
       },
     ]
@@ -68,9 +72,13 @@ public enum WatchMessages {
       }
       readings = heard
     }
-    return JournalEntry(
+    var entry = JournalEntry(
       id: id, kind: kind, mysterySet: set, locale: locale, prayedOn: prayedOn, startedAt: startedAt,
       completedAt: completedAt, decades: decades, durationSeconds: Int(seconds.rounded()), readings: readings)
+    if kind == .rosary {
+      entry.prayed = DecadeRule.told(message["prayed"] as? [Int], count: decades)
+    }
+    return entry
   }
 }
 

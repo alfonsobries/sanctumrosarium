@@ -78,6 +78,8 @@ targets:
         buildPhase: resources
       - path: RosaryKit/Sources/RosaryKit/Audio/RosaryPlayerCore.swift
         type: file
+      - path: RosaryKit/Sources/RosaryKit/Data/DecadeRule.swift
+        type: file
       - path: ../shared/app.icon
         type: file.icon
         buildPhase: resources

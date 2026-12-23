@@ -56,11 +56,14 @@ class PrayerModel(saved: SavedSession, private val app: AppModel) {
 
     // region Moving
 
-    fun goTo(target: Int) {
+    /** Pages turned by hand: two quick swipes arrive as one move, with every step in between seen. */
+    fun turnTo(target: Int) = goTo(target, turning = true)
+
+    fun goTo(target: Int, turning: Boolean = false) {
         if (target !in steps.indices || target == position || isFinished) {
             return
         }
-        moveTo(target)
+        moveTo(target, turning)
         if (isListening) {
             app.player.skipTo(target)
         }
@@ -73,9 +76,9 @@ class PrayerModel(saved: SavedSession, private val app: AppModel) {
     /** The main action: pause or go on listening, or move on when praying by hand. */
     fun advance() = if (isListening) app.player.toggle() else next()
 
-    private fun moveTo(target: Int) {
+    private fun moveTo(target: Int, turning: Boolean = false) {
         count()
-        session = session.movedTo(target, steps)
+        session = session.movedTo(target, steps, turning)
         app.save(session)
         recordProgress()
     }
