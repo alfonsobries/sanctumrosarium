@@ -49,6 +49,13 @@ final class AccessibilityTests: XCTestCase {
     XCTFail("\(label) never showed")
   }
 
+  /// Halfway through a transition there are two bars, and neither has its button yet.
+  private func goBack(in app: XCUIApplication) {
+    let back = app.navigationBars.buttons.element(boundBy: 0)
+    XCTAssert(back.wait(for: \.isHittable, toEqual: true, timeout: 20))
+    back.tap()
+  }
+
   func testDeeperScreens() {
     var app = XCUIApplication.open(["-demo", "today", "-auxilium", "true"])
     app.buttons["Ajustes"].tap()
@@ -56,13 +63,13 @@ final class AccessibilityTests: XCTestCase {
     for row in ["Voz y ritmo", "Oraciones del Rosario", "Recordatorio diario", "Auxilium Christianorum", "Estilo"] {
       tapRow(row, in: app)
       audit(app, "settings-\(row)")
-      app.navigationBars.buttons.element(boundBy: 0).tap()
+      goBack(in: app)
     }
     app = .open(["-demo", "learn"])
     for row in ["Las promesas del Rosario", "La Anunciación"] {
       tapRow(row, in: app)
       audit(app, row)
-      app.navigationBars.buttons.element(boundBy: 0).tap()
+      goBack(in: app)
     }
     app.swipeUp()
     app.swipeUp()

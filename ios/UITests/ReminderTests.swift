@@ -16,7 +16,8 @@ final class ReminderTests: XCTestCase {
     let toggle = app.switches.firstMatch
     XCTAssert(toggle.waitForExistence(timeout: 20))
     toggle.switches.firstMatch.tap()
-    let allow = home.buttons["Permitir"]
+    // The alert is in the simulator's language, not the app's.
+    let allow = home.buttons.matching(NSPredicate(format: "label IN {'Permitir', 'Allow'}")).firstMatch
     if allow.waitForExistence(timeout: 20) { allow.tap() }
     XCTAssert(app.datePickers.firstMatch.waitForExistence(timeout: 20))
     let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
