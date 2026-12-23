@@ -145,5 +145,6 @@ dependencies {
 
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.ui.test)
+    androidTestImplementation(libs.compose.ui.test.accessibility)
     debugImplementation(libs.compose.ui.test.manifest)
 }

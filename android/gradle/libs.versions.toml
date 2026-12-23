@@ -20,6 +20,7 @@ compose-foundation = { module = "androidx.compose.foundation:foundation" }
 compose-material3 = { module = "androidx.compose.material3:material3" }
 compose-navigation-suite = { module = "androidx.compose.material3:material3-adaptive-navigation-suite" }
 compose-ui-test = { module = "androidx.compose.ui:ui-test-junit4" }
+compose-ui-test-accessibility = { module = "androidx.compose.ui:ui-test-junit4-accessibility" }
 compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
 glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
