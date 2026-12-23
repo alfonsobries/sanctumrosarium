@@ -36,9 +36,14 @@ struct JournalView: View {
           }
           layout {
             calendar.frame(maxWidth: isWide ? 520 : .infinity)
-            day.frame(maxWidth: .infinity, alignment: .leading)
+            VStack(spacing: 32) {
+              day.frame(maxWidth: .infinity, alignment: .leading)
+              if isWide, totals.days > 0 {
+                summary
+              }
+            }
           }
-          if totals.days > 0 {
+          if !isWide, totals.days > 0 {
             summary
           }
         }

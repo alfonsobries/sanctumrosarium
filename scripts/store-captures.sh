@@ -4,7 +4,9 @@
 #
 #   pnpm store:captures iphone "<simulator>"    pnpm store:captures ipad "<simulator>"
 #   pnpm store:captures watch "<simulator>"     pnpm store:captures android <serial>
-#   pnpm store:captures tablet <serial>
+#   pnpm store:captures tablet <serial>          pnpm store:captures duo "<simulator>"
+#
+# The iPhone Duo has to be open: TEST_RUNNER_KEEP_OPEN=1 with HingeTests leaves it so.
 set -eu
 cd "${0:a:h}/.."
 kind=$1 device=$2
@@ -21,10 +23,15 @@ shots=(
   "learn|learn appearance=light"
   "journal|journal appearance=dark"
 )
-# On a tablet the prayer is set in the largest of the app's own sizes, to be read at a glance.
+# On a wide screen the prayer is set in the app's own larger sizes, to be read at a glance.
 if [[ $kind == (ipad|tablet) ]]; then
   shots=(${shots/|pray /|pray textSize=larger })
+elif [[ $kind == duo ]]; then
+  shots=(${shots/|pray /|pray textSize=large })
 fi
+# The iPhone Duo has two screens: 3 is the inner one.
+screen=()
+[[ $kind == duo ]] && screen=(--display=3)
 typeset -A regions=(es es_MX en en_US) prayers=(es es-MX en en-US)
 
 apple_bar() {
@@ -54,7 +61,7 @@ apple() {
       xcrun simctl launch --terminate-running-process "$device" $app $args -now $now -prayerLocale $prayers[$lang] \
         -AppleLanguages "($lang)" -AppleLocale $regions[$lang] >/dev/null
       sleep 4
-      xcrun simctl io "$device" screenshot "$folder$lang/$name.png" 2>/dev/null
+      xcrun simctl io "$device" screenshot $screen "$folder$lang/$name.png" 2>/dev/null
       echo "$folder$lang/$name.png"
     done
   done
@@ -95,6 +102,7 @@ android() {
 case $kind in
   iphone) apple store/raw/ ;;
   ipad) apple store/raw/ipad/ ;;
+  duo) apple store/raw/duo/ ;;
   android) android store/raw/android/ ;;
   tablet) android store/raw/tablet/ ;;
   watch)
@@ -112,5 +120,5 @@ case $kind in
       done
     done
     ;;
-  *) sed -n '2,8p' "$0"; exit 1 ;;
+  *) sed -n '2,10p' "$0"; exit 1 ;;
 esac

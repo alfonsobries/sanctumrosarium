@@ -41,6 +41,7 @@ struct AuxiliumView: View {
         .readableWidth()
         .padding(24)
       }
+      .scrollEdgeEffectStyle(.soft, for: .bottom)
       .onChange(of: app.player.index) {
         if isReading {
           withAnimation(reducesMotion ? nil : .smooth) { proxy.scrollTo(app.player.index, anchor: .top) }

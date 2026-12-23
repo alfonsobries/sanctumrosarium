@@ -5,6 +5,8 @@ import SwiftUI
 struct StepPage: View {
   @Environment(AppModel.self) private var app
   @Environment(\.theme) private var theme
+  @Environment(\.horizontalSizeClass) private var width
+  @Environment(\.verticalSizeClass) private var height
   let prayer: PrayerModel
   let index: Int
 
@@ -72,7 +74,10 @@ struct StepPage: View {
     VStack(spacing: 24) {
       if let artwork = theme.artwork(id) {
         ArtworkFrame(artwork: artwork)
-          .containerRelativeFrame([.vertical]) { height, _ in height * 0.52 }
+          // An open iPhone Duo is roomy and short: its title takes one line, so the image takes more.
+          .containerRelativeFrame([.vertical]) { length, _ in
+            length * (width == .regular && height == .regular && length < 600 ? 0.6 : 0.52)
+          }
       }
       VStack(spacing: 8) {
         if let mystery = app.content.mystery(id) {
