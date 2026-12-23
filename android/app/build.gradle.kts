@@ -50,8 +50,8 @@ android {
         applicationId = "app.sanctamaria"
         minSdk = 26
         targetSdk = 37
-        versionCode = 100
-        versionName = "2.0.0"
+        versionCode = providers.gradleProperty("rosarium.build").orNull?.toInt() ?: 100
+        versionName = providers.gradleProperty("rosarium.version").orNull ?: "2.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -60,8 +60,20 @@ android {
         buildConfig = true
     }
 
+    // The key that proves to Google Play who uploads. Without it, the release build stays unsigned.
+    val uploadStore = providers.environmentVariable("ROSARIUM_UPLOAD_STORE").orNull
+    if (uploadStore != null) {
+        signingConfigs.create("upload") {
+            storeFile = file(uploadStore)
+            storePassword = providers.environmentVariable("ROSARIUM_UPLOAD_PASSWORD").get()
+            keyAlias = providers.environmentVariable("ROSARIUM_UPLOAD_KEY").get()
+            keyPassword = storePassword
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("upload")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
