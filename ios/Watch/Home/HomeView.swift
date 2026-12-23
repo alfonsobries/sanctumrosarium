@@ -96,21 +96,24 @@ struct HomeView: View {
         today = Date()
       }
     }
-    // From the watch face: straight to praying, or on with what was left halfway.
-    .onOpenURL { _ in
-      guard session == nil else {
-        return
-      }
-      today = Date()
-      if let entry = todayStore.resumable {
-        start(store.set(entry.mysterySet), .continuing(entry))
-      } else {
-        start(store.setFor(today, luminous: settings.luminous), .rosary)
-      }
-    }
+    .onOpenURL { _ in startFromFace() }
     #if DEBUG
     .onAppear { startForCapture(set: set) }
     #endif
+  }
+
+  /** From the watch face: straight to praying, or on with what was left halfway. */
+  private func startFromFace() {
+    guard session == nil else {
+      return
+    }
+    let store = ContentStore.shared
+    today = Date()
+    if let entry = todayStore.resumable {
+      start(store.set(entry.mysterySet), .continuing(entry))
+    } else {
+      start(store.setFor(today, luminous: settings.luminous), .rosary)
+    }
   }
 
   private func start(_ set: SetTemplate, _ scope: PrayerSession.Scope) {
@@ -122,9 +125,13 @@ struct HomeView: View {
   /**
    * For simulator captures: `-startPraying [step]` opens a session on launch,
    * `-openSet <set>` that set's mysteries, and both together that set's session.
+   * `-fromFace` does what a tap on the watch face does.
    */
   private func startForCapture(set: SetTemplate) {
     let arguments = ProcessInfo.processInfo.arguments
+    if arguments.contains("-fromFace") {
+      return startFromFace()
+    }
     var set = set
     if let flag = arguments.firstIndex(of: "-openSet"), arguments.indices.contains(flag + 1), path.isEmpty {
       path = [arguments[flag + 1]]
