@@ -32,7 +32,7 @@ final class PrayerModel {
   var position: Int { session.position }
   var step: Step { steps[position] }
   var isLast: Bool { position == steps.count - 1 }
-  var decades: Int { steps.decadesCompleted(at: isFinished ? steps.count : position) }
+  var decades: Int { session.decadesPrayed(in: steps).count }
 
   /// The voice loaded is this Rosary's, not that of another devotion.
   private var hasAudio: Bool { audioQueue != nil && app.player.queue == audioQueue }
@@ -81,7 +81,7 @@ final class PrayerModel {
 
   private func move(to target: Int) {
     count()
-    session.position = target
+    session.move(to: target, in: steps)
     app.save(session)
     recordProgress()
     showActivity()
@@ -92,7 +92,7 @@ final class PrayerModel {
       return
     }
     count()
-    session.position = steps.count - 1
+    session.move(to: isLast ? steps.count : steps.count - 1, in: steps)
     isFinished = true
     recordProgress()
     app.player.stop()
@@ -110,7 +110,7 @@ final class PrayerModel {
     guard entry.completedAt == nil, let reached else {
       return false
     }
-    session.position = reached
+    session.resume(at: reached, decades: entry.decades, in: steps)
     session.activeSeconds = max(session.activeSeconds, Double(entry.durationSeconds))
     return true
   }

@@ -61,6 +61,8 @@ final class PrayerSession: Identifiable {
   private var lastTick = Date()
   private var counting = true
   private var savedDecades = 0
+  /** Decades prayed to their end, not jumped over. */
+  private var prayedDecades: Set<Int> = []
   /** Where praying began on this watch; a continued Rosary was prayed before it elsewhere. */
   private var firstPosition = 0
   private var ticker: Timer?
@@ -147,6 +149,7 @@ final class PrayerSession: Identifiable {
       prayedOn = entry.prayedOn
       earlierSeconds = Double(entry.durationSeconds)
       savedDecades = entry.decades
+      prayedDecades = Set(1...max(1, entry.decades)).filter { $0 <= entry.decades }
       position = steps.firstIndex { $0.isAnnounce && $0.decade == entry.decades + 1 } ?? 0
       firstPosition = position
     case .rosary, .decade:
@@ -347,7 +350,7 @@ final class PrayerSession: Identifiable {
     guard !finished else {
       return
     }
-    position = steps.count - 1
+    pass(to: steps.count - 1)
     if settings.haptics {
       WKInterfaceDevice.current().play(.success)
     }
@@ -358,9 +361,19 @@ final class PrayerSession: Identifiable {
     guard index != position, steps.indices.contains(index) else {
       return
     }
-    position = index
+    pass(to: index)
     playHaptic()
     save(force: false)
+  }
+
+  /** Going on, bead by bead or turning the crown, completes decades; jumping past them does not. */
+  private func pass(to index: Int) {
+    if index == position + 1 || (quietClick && index > position) {
+      for passed in position..<index where steps[passed + 1].decadesBefore > steps[passed].decadesBefore {
+        prayedDecades.formUnion(steps[passed].decade.map { [$0] } ?? [])
+      }
+    }
+    position = index
   }
 
   /** A firmer tap on the Our Father bead and the announced mystery, a light one on each Hail Mary. */
@@ -389,7 +402,7 @@ final class PrayerSession: Identifiable {
   private var isComplete: Bool { position >= steps.count - 1 }
 
   private func save(force: Bool) {
-    let decades = steps[position].decadesBefore
+    let decades = prayedDecades.count
     guard decades > 0, force || decades != savedDecades else {
       return
     }

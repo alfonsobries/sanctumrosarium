@@ -9,6 +9,7 @@ import app.sanctamaria.core.data.JournalEntry
 import app.sanctamaria.core.data.JournalTotals
 import app.sanctamaria.core.data.LegacyFiles
 import app.sanctamaria.core.data.PrayMode
+import app.sanctamaria.core.data.SavedSession
 import app.sanctamaria.core.data.Settings
 import app.sanctamaria.core.data.SkinId
 import app.sanctamaria.core.data.StateStore
@@ -17,6 +18,7 @@ import app.sanctamaria.core.engine.Evangelist
 import app.sanctamaria.core.engine.MysterySet
 import app.sanctamaria.core.engine.PrayerLocale
 import app.sanctamaria.core.engine.ReadingPreference
+import app.sanctamaria.core.engine.Scope
 import java.io.File
 import java.time.LocalDate
 import kotlinx.serialization.Serializable
@@ -178,10 +180,30 @@ class DataTest {
     }
 
     @Test
+    fun `decades jumped over are not counted`() {
+        val plan = vectors<List<SessionCase>>("sessions").map { Device("session" to it.stored).store.session()!!.plan }
+            .first { it.prayedScope == Scope.Full }
+        val steps = plan.steps(content.mysteries(plan.set).map { it.id })
+        val (third, fourth) = listOf(3, 4).map { decade -> steps.indexOfFirst { it.isAnnouncement && it.decade == decade } }
+
+        var session = SavedSession(plan).movedTo(third, steps)
+        assertNull(session.journalEntry(steps))
+        for (target in third + 1..fourth) {
+            session = session.movedTo(target, steps)
+        }
+        assertEquals(setOf(3), session.decadesPrayed(steps))
+
+        // Going back to look does not take away what was prayed.
+        session = session.movedTo(0, steps).movedTo(steps.lastIndex, steps)
+        assertEquals(1, session.journalEntry(steps)?.decades)
+        assertEquals(session, Json.decodeFromString<SavedSession>(Json.encodeToString(session)))
+    }
+
+    @Test
     fun `a finished session is not imported again`() {
         val store = Device("session" to vectors<List<SessionCase>>("sessions")[1].stored).store
         assertNotNull(store.session())
-        store.save(null as app.sanctamaria.core.data.SavedSession?)
+        store.save(null as SavedSession?)
         assertNull(store.session())
     }
 

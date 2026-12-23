@@ -17,7 +17,6 @@ import app.sanctamaria.core.design.ArtworkStyle
 import app.sanctamaria.core.design.Skin
 import app.sanctamaria.core.engine.Step
 import app.sanctamaria.core.engine.coverMysteries
-import app.sanctamaria.core.engine.decadesCompleted
 import app.sanctamaria.core.engine.sections
 import java.time.Duration
 import java.time.Instant
@@ -42,7 +41,7 @@ class PrayerModel(saved: SavedSession, private val app: AppModel) {
     val position: Int get() = session.position
     val step: Step get() = steps[position]
     val isLast: Boolean get() = position == steps.lastIndex
-    val decades: Int get() = steps.decadesCompleted(if (isFinished) steps.size else position)
+    val decades: Int get() = session.decadesPrayed(steps).size
 
     /** The voice loaded is this Rosary's, not that of another devotion. */
     private val hasAudio: Boolean get() = app.player.queue.let { it != null && it === audioQueue }
@@ -76,7 +75,7 @@ class PrayerModel(saved: SavedSession, private val app: AppModel) {
 
     private fun moveTo(target: Int) {
         count()
-        session = session.copy(position = target)
+        session = session.movedTo(target, steps)
         app.save(session)
         recordProgress()
     }
@@ -86,7 +85,7 @@ class PrayerModel(saved: SavedSession, private val app: AppModel) {
             return
         }
         count()
-        session = session.copy(position = steps.lastIndex)
+        session = session.movedTo(if (isLast) steps.size else steps.lastIndex, steps)
         isFinished = true
         recordProgress()
         app.player.stop()

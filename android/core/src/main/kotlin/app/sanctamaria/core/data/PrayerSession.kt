@@ -11,7 +11,7 @@ import app.sanctamaria.core.engine.RosaryOptions
 import app.sanctamaria.core.engine.Scope
 import app.sanctamaria.core.engine.Step
 import app.sanctamaria.core.engine.buildSequence
-import app.sanctamaria.core.engine.decadesCompleted
+import app.sanctamaria.core.engine.decadeEnding
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -137,17 +137,41 @@ public data class SessionPlan internal constructor(
  *
  * @property activeSeconds Seconds spent with the prayer screen open, excluding time in the
  *   background.
+ * @property prayedDecades Decades prayed to their end, not jumped over. Null until the first
+ *   move, and in sessions from versions that did not keep it: then, every decade before the
+ *   position.
  */
 @Serializable
-public data class SavedSession(val plan: SessionPlan, val position: Int = 0, val activeSeconds: Double = 0.0) {
+public data class SavedSession(
+    val plan: SessionPlan,
+    val position: Int = 0,
+    val activeSeconds: Double = 0.0,
+    val prayedDecades: Set<Int>? = null,
+) {
+    public fun decadesPrayed(steps: List<Step>): Set<Int> {
+        val passed = if (position >= steps.lastIndex) steps.size else position
+        return prayedDecades ?: (0 until passed).mapNotNullTo(LinkedHashSet()) { steps.decadeEnding(it) }
+    }
+
+    /** Going on from the end of a decade completes it; jumping past one does not. */
+    public fun movedTo(target: Int, steps: List<Step>): SavedSession {
+        val completed = if (target == position + 1) steps.decadeEnding(position) else null
+        return copy(
+            position = target.coerceAtMost(steps.lastIndex),
+            prayedDecades = decadesPrayed(steps) + setOfNotNull(completed),
+        )
+    }
+
     /** What goes into the journal if the session ends here, or null if no decade was prayed. */
     public fun journalEntry(steps: List<Step>, now: Instant = Instant.now()): JournalEntry? {
         val isFinished = position >= steps.lastIndex
-        val decades = steps.decadesCompleted(if (isFinished) steps.size else position)
-        if (decades == 0) {
+        val prayed = decadesPrayed(steps)
+        if (prayed.isEmpty()) {
             return null
         }
-        val heard = steps.take(position + 1).mapNotNull { it.kind as? Step.Kind.Read }
+        val current = steps.getOrNull(position)?.decade
+        val heard = steps.take(position + 1).filter { it.decade == current || it.decade in prayed }
+            .mapNotNull { it.kind as? Step.Kind.Read }
             .associate { it.mysteryId to it.reading.ref }
         return JournalEntry(
             id = plan.id,
@@ -157,7 +181,7 @@ public data class SavedSession(val plan: SessionPlan, val position: Int = 0, val
             prayedOn = plan.prayedOn,
             startedAt = plan.startedAt,
             completedAt = now.truncatedTo(ChronoUnit.MILLIS).takeIf { isFinished },
-            decades = decades,
+            decades = prayed.size,
             durationSeconds = activeSeconds.roundToInt().coerceAtLeast(0),
             readings = heard.ifEmpty { null },
         )

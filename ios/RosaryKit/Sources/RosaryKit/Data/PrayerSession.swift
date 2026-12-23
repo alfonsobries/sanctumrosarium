@@ -84,6 +84,9 @@ public struct SavedSession: Codable, Hashable, Sendable {
   public var position: Int
   /// Seconds spent with the prayer screen open, excluding time in the background.
   public var activeSeconds: Double
+  /// Decades prayed to their end, not jumped over. Nil until the first move, and in sessions
+  /// from versions that did not keep it: then, every decade before the position.
+  public private(set) var prayedDecades: Set<Int>?
 
   public init(plan: SessionPlan, position: Int = 0, activeSeconds: Double = 0) {
     self.plan = plan
@@ -91,16 +94,43 @@ public struct SavedSession: Codable, Hashable, Sendable {
     self.activeSeconds = activeSeconds
   }
 
+  public func decadesPrayed(in steps: [Step]) -> Set<Int> {
+    if let prayedDecades {
+      return prayedDecades
+    }
+    let passed = position >= steps.count - 1 ? steps.count : position
+    return Set((0..<max(0, passed)).compactMap(steps.decadeEnding))
+  }
+
+  /// Going on from the end of a decade completes it; jumping past one does not.
+  public mutating func move(to target: Int, in steps: [Step]) {
+    var prayed = decadesPrayed(in: steps)
+    if target == position + 1, let decade = steps.decadeEnding(at: position) {
+      prayed.insert(decade)
+    }
+    prayedDecades = prayed
+    position = min(target, steps.count - 1)
+  }
+
+  /// Takes up what was prayed elsewhere: the first `decades` of them.
+  public mutating func resume(at target: Int, decades: Int, in steps: [Step]) {
+    prayedDecades = Set(steps.indices.compactMap(steps.decadeEnding).prefix(decades))
+    position = target
+  }
+
   /// What goes into the journal if the session ends here, or nil if no decade was prayed.
   public func journalEntry(steps: [Step], now: Date = Date()) -> JournalEntry? {
     let isFinished = position >= steps.count - 1
-    let decades = steps.decadesCompleted(at: isFinished ? steps.count : position)
-    guard decades > 0 else {
+    let prayed = decadesPrayed(in: steps)
+    guard !prayed.isEmpty else {
       return nil
     }
     var heard: [String: String] = [:]
+    let current = steps.indices.contains(position) ? steps[position].decade : nil
     for step in steps.prefix(position + 1) {
-      if case let .reading(mysteryID, reading) = step.kind {
+      if case let .reading(mysteryID, reading) = step.kind, let decade = step.decade,
+        prayed.contains(decade) || decade == current
+      {
         heard[mysteryID] = reading.ref
       }
     }
@@ -112,7 +142,7 @@ public struct SavedSession: Codable, Hashable, Sendable {
       prayedOn: plan.prayedOn,
       startedAt: plan.startedAt,
       completedAt: isFinished ? now : nil,
-      decades: decades,
+      decades: prayed.count,
       durationSeconds: max(0, Int(activeSeconds.rounded())),
       readings: heard.isEmpty ? nil : heard
     )

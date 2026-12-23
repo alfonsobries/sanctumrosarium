@@ -38,6 +38,14 @@ extension Array where Element == Step {
     prefix(Swift.max(0, position)).count { $0.prayer == .gloryBe && $0.section == .decade }
   }
 
+  /// The decade whose Glory Be is the step at `position`: going on from there completes it.
+  public func decadeEnding(at position: Int) -> Int? {
+    guard indices.contains(position), self[position].prayer == .gloryBe, self[position].section == .decade else {
+      return nil
+    }
+    return self[position].decade
+  }
+
   public func nextDecadeStart(after position: Int) -> Int? {
     indices.first { $0 > position && self[$0].isAnnouncement }
   }

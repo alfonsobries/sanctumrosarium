@@ -182,6 +182,30 @@ private struct JournalCase: Decodable {
     }
   }
 
+  @Test func decadesJumpedOverAreNotCounted() throws {
+    let cases: [Case] = try Shared.vectors("sessions")
+    let plans = try cases.compactMap { try Device(storage: ["session": $0.stored]).store.session()?.plan }
+    var session = SavedSession(plan: try #require(plans.first { $0.scope == .full }))
+    let steps = session.plan.steps(mysteryIDs: Shared.content.mysteries(of: session.plan.set).map(\.id))
+    let third = try #require(steps.firstIndex { $0.isAnnouncement && $0.decade == 3 })
+    let fourth = try #require(steps.firstIndex { $0.isAnnouncement && $0.decade == 4 })
+
+    session.move(to: third, in: steps)
+    #expect(session.journalEntry(steps: steps) == nil)
+    for target in (third + 1)...fourth {
+      session.move(to: target, in: steps)
+    }
+    #expect(session.decadesPrayed(in: steps) == [3])
+
+    // Going back to look does not take away what was prayed.
+    session.move(to: 0, in: steps)
+    session.move(to: steps.count - 1, in: steps)
+    #expect(session.journalEntry(steps: steps)?.decades == 1)
+
+    let stored = try JSONDecoder().decode(SavedSession.self, from: JSONEncoder().encode(session))
+    #expect(stored == session)
+  }
+
   @Test func aFinishedSessionIsNotImportedAgain() throws {
     let cases: [Case] = try Shared.vectors("sessions")
     let store = try Device(storage: ["session": cases[1].stored]).store

@@ -155,3 +155,7 @@ private val Step.guideNote: GuideNote?
             PrayerId.CLOSING_PRAYER -> GuideNote.CLOSING_PRAYER
         }
     }
+
+/** The decade whose Glory Be is the step at [position]: going on from there completes it. */
+public fun List<Step>.decadeEnding(position: Int): Int? =
+    getOrNull(position)?.takeIf { it.prayer == PrayerId.GLORY_BE && it.section == Step.Section.DECADE }?.decade
