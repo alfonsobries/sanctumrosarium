@@ -102,7 +102,7 @@ struct LearnView: View {
       if let artwork = theme.artwork(mystery.id) {
         ArtworkThumbnail(artwork: artwork).frame(width: 44, height: 48).clipShape(.rect(cornerRadius: 8))
       }
-      Text(mystery.order, format: .number).text(.footnote).foregroundStyle(theme.faint)
+      Text(mystery.order, format: .number).text(.footnote)
       Text(mystery.title(in: app.readingLocale)).text(.callout).frame(maxWidth: .infinity, alignment: .leading)
       chevron
     }

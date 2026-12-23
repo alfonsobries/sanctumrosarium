@@ -57,4 +57,13 @@ final class ContinuityTests: XCTestCase {
     app.activate()
     XCTAssert(app.staticTexts["Misterios gloriosos"].firstMatch.waitForExistence(timeout: 5))
   }
+
+  func testTheMonthShowsEveryDay() {
+    let app = XCUIApplication.open(["-demo", "journal", "-now", "2026-10-22T18:00:00Z"])
+    for day in ["jueves 1", "viernes 2", "sábado 3", "domingo 4", "sábado 31"] {
+      let words = day.split(separator: " ")
+      let label = NSPredicate(format: "label BEGINSWITH[c] %@ AND label CONTAINS %@", String(words[0]), " \(words[1]) de")
+      XCTAssert(app.buttons.matching(label).firstMatch.waitForExistence(timeout: 3), day)
+    }
+  }
 }

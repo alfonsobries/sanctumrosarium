@@ -90,9 +90,11 @@ private struct RoleStyle: ViewModifier {
   @Environment(\.theme) private var theme
   @ScaledMetric private var unit: CGFloat
   let role: TextRole
+  let color: Color?
 
-  init(_ role: TextRole) {
+  init(_ role: TextRole, _ color: Color?) {
     self.role = role
+    self.color = color
     _unit = ScaledMetric(wrappedValue: 1, relativeTo: role.metrics.relative)
   }
 
@@ -101,9 +103,9 @@ private struct RoleStyle: ViewModifier {
     let size = role.metrics.size * scale
     let styled = content.font(font(size)).lineHeight(.exact(points: role.metrics.line * scale))
     switch role {
-    case .eyebrow: styled.textCase(.uppercase).tracking(1.2).foregroundStyle(theme.muted)
-    case .footnote, .caption: styled.foregroundStyle(theme.muted)
-    default: styled
+    case .eyebrow: styled.textCase(.uppercase).tracking(1.2).foregroundStyle(color ?? theme.muted)
+    case .footnote, .caption: styled.foregroundStyle(color ?? theme.muted)
+    default: if let color { styled.foregroundStyle(color) } else { styled }
     }
   }
 
@@ -123,7 +125,8 @@ private struct RoleStyle: ViewModifier {
 }
 
 extension View {
-  func text(_ role: TextRole) -> some View { modifier(RoleStyle(role)) }
+  /// The colour goes here and not in a later `foregroundStyle`, which the quiet roles would win over.
+  func text(_ role: TextRole, _ color: Color? = nil) -> some View { modifier(RoleStyle(role, color)) }
 
   /// A readable column, centred, so a screen holds together on a wide display.
   func readableWidth(_ width: CGFloat = 680) -> some View {

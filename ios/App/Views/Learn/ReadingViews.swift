@@ -32,7 +32,7 @@ struct MysteryView: View {
         }
         if let passage = passage(ref) {
           VStack(alignment: .leading, spacing: 12) {
-            Text(passage.displayRef).text(.eyebrow).foregroundStyle(theme.rubric)
+            Text(passage.displayRef).text(.eyebrow, theme.rubric)
             Text(passage.text).text(.scripture(20)).textSelection(.enabled)
           }
         }
@@ -106,7 +106,7 @@ struct PromisesView: View {
       if let promises = try? app.content.learn(language: AppModel.interfaceLanguage).promises {
         VStack(alignment: .leading, spacing: 28) {
           VStack(alignment: .leading, spacing: 12) {
-            Text(.learnPiousTradition).text(.caption).foregroundStyle(theme.rubric)
+            Text(.learnPiousTradition).text(.caption, theme.rubric)
               .padding(.horizontal, 12).padding(.vertical, 4)
               .overlay { Capsule().stroke(theme.rubric) }
             Text(promises.intro).text(.body)

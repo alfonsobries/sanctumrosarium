@@ -99,7 +99,7 @@ struct TodayView: View {
     VStack(alignment: .leading, spacing: 10) {
       ForEach(mysteries) { mystery in
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-          Text(mystery.order, format: .number).text(.footnote).monospacedDigit().foregroundStyle(theme.faint)
+          Text(mystery.order, format: .number).text(.footnote).monospacedDigit()
           Text(mystery.title(in: app.readingLocale)).text(.scripture(18))
         }
         .accessibilityElement(children: .combine)
@@ -147,8 +147,8 @@ struct TodayView: View {
           let decades = prayed[day]
           let isPrayed = decades != nil
           VStack(spacing: 6) {
-            Text(day.noon, format: .dateTime.weekday(.narrow)).text(.caption)
-              .foregroundStyle(day == app.today ? theme.foreground : theme.muted)
+            Text(day.noon, format: .dateTime.weekday(.narrow))
+              .text(.caption, day == app.today ? theme.foreground : theme.muted)
               .fontWeight(day == app.today ? .semibold : nil)
             Circle().fill(isPrayed ? theme.accent : .clear)
               .stroke(isPrayed ? theme.accent : theme.border).frame(width: 10, height: 10)

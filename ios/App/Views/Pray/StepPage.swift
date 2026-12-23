@@ -19,7 +19,7 @@ struct StepPage: View {
             if let artwork = theme.artwork(id) {
               ArtworkThumbnail(artwork: artwork).frame(width: 40, height: 40).clipShape(.circle)
             }
-            Text(Copy.ordinal(of: mystery)).text(.eyebrow).foregroundStyle(theme.accent)
+            Text(Copy.ordinal(of: mystery)).text(.eyebrow, theme.accent)
           }
           .padding(.bottom, 8)
         }
@@ -27,7 +27,7 @@ struct StepPage: View {
           Text(Copy.guide(note)).text(.scripture(16, italic: true)).foregroundStyle(theme.rubric)
         }
         if index == prayer.position, prayer.isListening, app.player.status == .interrupted {
-          Label(.prayInterrupted, systemImage: "pause.circle").text(.footnote).foregroundStyle(theme.accent)
+          Label(.prayInterrupted, systemImage: "pause.circle").text(.footnote, theme.accent)
         }
         if step.prayer != nil {
           Text(Copy.heading(step, book: app.book(app.readingLocale), content: app.content)).text(.eyebrow)
@@ -57,7 +57,7 @@ struct StepPage: View {
       Text(
         reading.evangelist.map { "\(String(localized: .prayReadingFrom(Copy.evangelist($0)))) · \(ref)" } ?? ref
       )
-      .text(.eyebrow).foregroundStyle(theme.rubric)
+      .text(.eyebrow, theme.rubric)
       Text(passage?.text ?? reading.book).text(.prayer(textSize, delta: -2))
     case .prayer(.litanyOfLoreto):
       LitanyText(pairs: prayer.book.litany.map { ($0.call, $0.response) }, role: .prayer(textSize, delta: -3), italic: .prayer(textSize, delta: -3, italic: true))
@@ -76,7 +76,7 @@ struct StepPage: View {
       }
       VStack(spacing: 8) {
         if let mystery = app.content.mystery(id) {
-          Text(Copy.ordinal(of: mystery)).text(.eyebrow).foregroundStyle(theme.accent)
+          Text(Copy.ordinal(of: mystery)).text(.eyebrow, theme.accent)
           Text(mystery.title(in: locale)).text(.prayer(textSize, delta: 4)).multilineTextAlignment(.center)
             .accessibilityAddTraits(.isHeader)
         }
@@ -102,6 +102,8 @@ struct PrayerLines: View {
         line(index)
           // The large initial needs a taller line than the rest.
           .lineHeight(theme.skin.dropCap && index == 0 ? .leading(increase: 2) : nil)
+          .lineSpacing(theme.skin.dropCap && index == 0 ? 6 : 0)
+          .padding(.bottom, theme.skin.dropCap && index == 0 ? 4 : 0)
           .text(.prayer(size, italic: isResponse))
           .foregroundStyle(isResponse ? theme.muted : theme.foreground)
           .fixedSize(horizontal: false, vertical: true)

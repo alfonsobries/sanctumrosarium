@@ -70,7 +70,10 @@ struct JournalView: View {
         ControlGroup {
           Button { shift(-1) } label: { Image(systemName: "chevron.backward").frame(width: 44, height: 44) }
             .accessibilityLabel(Text(neighbour(-1).noon, format: .dateTime.month(.wide).year()))
-          Button { shift(1) } label: { Image(systemName: "chevron.forward").frame(width: 44, height: 44) }
+          Button { shift(1) } label: {
+            Image(systemName: "chevron.forward").frame(width: 44, height: 44)
+              .foregroundStyle(isCurrentMonth ? theme.faint : theme.foreground)
+          }
             .accessibilityLabel(Text(neighbour(1).noon, format: .dateTime.month(.wide).year()))
             .disabled(isCurrentMonth)
         }
@@ -80,7 +83,8 @@ struct JournalView: View {
         ForEach(today.week, id: \.self) {
           Text($0.noon, format: .dateTime.weekday(.narrow)).text(.caption).accessibilityHidden(true)
         }
-        ForEach(0..<(first.weekday + 6) % 7, id: \.self) { _ in Color.clear.accessibilityHidden(true) }
+        // Counted below zero, so no blank shares its identity with a day.
+        ForEach(-((first.weekday + 6) % 7)..<0, id: \.self) { _ in Color.clear.accessibilityHidden(true) }
         ForEach(0..<length, id: \.self) { cell(first.adding(days: $0)) }
       }
       Text(prayed.isEmpty && isCurrentMonth ? .journalEmpty : .journalMonthDays(prayed.count)).text(.footnote)
@@ -154,7 +158,7 @@ struct JournalView: View {
           String(localized: .journalDays(totals.days)),
         ], id: \.self
       ) {
-        Text($0).text(.footnote).foregroundStyle(theme.foreground).frame(maxWidth: .infinity)
+        Text($0).text(.footnote, theme.foreground).frame(maxWidth: .infinity)
           .padding(.vertical, 12).card()
       }
     }

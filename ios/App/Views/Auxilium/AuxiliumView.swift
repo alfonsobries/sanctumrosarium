@@ -26,7 +26,7 @@ struct AuxiliumView: View {
             let isCurrent = isReading && app.player.index == index
             VStack(alignment: .leading, spacing: 12) {
               Button { read(sections, from: index) } label: {
-                Text(title(section)).text(.eyebrow).foregroundStyle(isCurrent ? theme.accent : theme.rubric)
+                Text(title(section)).text(.eyebrow, isCurrent ? theme.accent : theme.rubric)
                   .frame(minHeight: 44, alignment: .leading).contentShape(.rect)
               }
               .buttonStyle(.plain)

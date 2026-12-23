@@ -71,11 +71,16 @@ struct PrayView: View {
       .tint(theme.foreground)
     }
     ToolbarItem(placement: .principal) {
+      // Two lines at most: the page itself says which set the mystery belongs to.
       VStack(spacing: 0) {
-        Text(title).text(.footnote).fontWeight(.semibold).foregroundStyle(theme.foreground)
-        Text(Copy.set(prayer.plan.set)).text(.eyebrow)
+        Text(title).text(.footnote, theme.foreground).fontWeight(.semibold).lineLimit(2).multilineTextAlignment(.center)
+          .fixedSize(horizontal: false, vertical: true)
+        if prayer.mysteryID(of: prayer.step) == nil {
+          Text(Copy.set(prayer.plan.set)).text(.footnote).lineLimit(1)
+        }
       }
-      .lineLimit(1)
+      // The bar offers one line unless it is told the width to wrap at.
+      .frame(idealWidth: 184, maxWidth: 184)
       .dynamicTypeSize(...DynamicTypeSize.xLarge)
       .accessibilityElement(children: .combine)
       .accessibilityAddTraits(.isHeader)
