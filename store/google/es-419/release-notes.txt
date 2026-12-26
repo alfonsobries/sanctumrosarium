@@ -1,1 +1,5 @@
-Nuevo ajuste para rezar sin los misterios luminosos, con el orden de la semana de antes: gozosos el jueves y gloriosos el sábado. También nuevas ilustraciones y correcciones.
+La app está hecha de nuevo, más ligera y rápida:
+- Un widget con los misterios de hoy.
+- Pantallas pensadas para tabletas y para rezar con el teléfono de lado.
+- El diario anota las decenas que rezaste, aunque el Rosario quede a medias.
+- Textos y botones más fáciles de leer y tocar.

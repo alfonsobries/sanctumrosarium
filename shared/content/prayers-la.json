@@ -1,0 +1,565 @@
+{
+ "locale": "la",
+ "openingForms": [
+  "standard"
+ ],
+ "litany": [
+  {
+   "call": "Kyrie, eleison.",
+   "response": "Kyrie, eleison."
+  },
+  {
+   "call": "Christe, eleison.",
+   "response": "Christe, eleison."
+  },
+  {
+   "call": "Kyrie, eleison.",
+   "response": "Kyrie, eleison."
+  },
+  {
+   "call": "Christe, audi nos.",
+   "response": "Christe, audi nos."
+  },
+  {
+   "call": "Christe, exaudi nos.",
+   "response": "Christe, exaudi nos."
+  },
+  {
+   "call": "Pater de caelis, Deus,",
+   "response": "miserere nobis."
+  },
+  {
+   "call": "Fili, Redemptor mundi, Deus,",
+   "response": "miserere nobis."
+  },
+  {
+   "call": "Spiritus Sancte, Deus,",
+   "response": "miserere nobis."
+  },
+  {
+   "call": "Sancta Trinitas, unus Deus,",
+   "response": "miserere nobis."
+  },
+  {
+   "call": "Sancta Maria",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Sancta Dei Genitrix",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Sancta Virgo virginum",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater Christi",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater Ecclesiae",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater misericordiae",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater divinae gratiae",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater spei",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater purissima",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater castissima",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater inviolata",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater intemerata",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater amabilis",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater admirabilis",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater boni consilii",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater Creatoris",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Mater Salvatoris",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Virgo prudentissima",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Virgo veneranda",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Virgo praedicanda",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Virgo potens",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Virgo clemens",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Virgo fidelis",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Speculum iustitiae",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Sedes sapientiae",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Causa nostrae laetitiae",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Vas spirituale",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Vas honorabile",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Vas insigne devotionis",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Rosa mystica",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Turris davidica",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Turris eburnea",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Domus aurea",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Foederis arca",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Ianua coeli",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Stella matutina",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Salus infirmorum",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Refugium peccatorum",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Solacium migrantium",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Consolatrix afflictorum",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Auxilium Christianorum",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina Angelorum",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina Patriarcharum",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina Prophetarum",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina Apostolorum",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina Martyrum",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina Confessorum",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina Virginum",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina Sanctorum omnium",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina sine labe originali concepta",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina in caelum assumpta",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina sacratissimi Rosarii",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina familiae",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Regina pacis",
+   "response": "ora pro nobis."
+  },
+  {
+   "call": "Agnus Dei, qui tollis peccata mundi,",
+   "response": "parce nobis, Domine."
+  },
+  {
+   "call": "Agnus Dei, qui tollis peccata mundi,",
+   "response": "exaudi nos, Domine."
+  },
+  {
+   "call": "Agnus Dei, qui tollis peccata mundi,",
+   "response": "miserere nobis."
+  }
+ ],
+ "prayers": [
+  {
+   "id": "sign-of-the-cross",
+   "category": "liturgy",
+   "title": "Signum Crucis",
+   "lines": [
+    "In nómine Patris",
+    "et Fílii",
+    "et Spíritus Sancti. Amen."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "Compendium of the Catechism of the Catholic Church (2005), Appendix A: Common Prayers (Latin column)",
+    "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+   }
+  },
+  {
+   "id": "o-god-come-to-my-aid",
+   "category": "liturgy",
+   "title": "Deus, in adiutorium meum intende",
+   "lines": [
+    "Deus, in adiutorium meum intende;",
+    "Domine, ad adiuvandum me festina."
+   ],
+   "responseFrom": 1,
+   "source": {
+    "publisher": "Santa Sede (vatican.va)",
+    "title": "Nova Vulgata, Psalmus 70 (69), 2",
+    "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_vt_psalmorum_lt.html"
+   }
+  },
+  {
+   "id": "apostles-creed",
+   "category": "magisterium",
+   "title": "Symbolum Apostolicum",
+   "lines": [
+    "Credo in Deum Patrem omnipoténtem, Creatorem cæli et terræ,",
+    "et in Iesum Christum, Filium Eius unicum, Dominum nostrum,",
+    "qui concéptus est de Spíritu Sancto, natus ex Maria Virgine,",
+    "passus sub Póntio Piláto, crucifixus, mórtuus, et sepúltus,",
+    "descéndit ad ínferos, tértia die resurréxit a mórtuis,",
+    "ascéndit ad cælos, sedet ad déxteram Dei Patris omnipoténtis,",
+    "inde ventúrus est iudicáre vivos et mórtuos.",
+    "Et in Spíritum Sanctum,",
+    "sanctam Ecclésiam cathólicam,",
+    "sanctórum communiónem,",
+    "remissiónem peccatórum,",
+    "carnis resurrectiónem,",
+    "vitam ætérnam. Amen."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "Compendium of the Catechism of the Catholic Church (2005), Part One, Section Two: The Creed (Latin column)",
+    "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+   }
+  },
+  {
+   "id": "our-father",
+   "category": "liturgy",
+   "title": "Pater Noster",
+   "lines": [
+    "Pater noster, qui es in cælis:",
+    "sanctificétur Nomen Tuum:",
+    "advéniat Regnum Tuum:",
+    "fiat volúntas Tua,",
+    "sicut in cælo, et in terra.",
+    "Panem nostrum",
+    "cotidiánum da nobis hódie,",
+    "et dimítte nobis débita nostra,",
+    "sicut et nos",
+    "dimíttimus debitóribus nostris.",
+    "et ne nos indúcas in tentatiónem;",
+    "sed líbera nos a Malo.",
+    "Amen."
+   ],
+   "responseFrom": 5,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "Compendium of the Catechism of the Catholic Church (2005), Appendix A: Common Prayers (Latin column)",
+    "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+   }
+  },
+  {
+   "id": "hail-mary",
+   "category": "pious-tradition",
+   "title": "Ave Maria",
+   "lines": [
+    "Ave, María, grátia plena,",
+    "Dóminus tecum.",
+    "Benedícta tu in muliéribus,",
+    "et benedíctus fructus ventris tui, Iesus.",
+    "Sancta María, Mater Dei,",
+    "ora pro nobis peccatóribus,",
+    "nunc et in hora mortis nostræ.",
+    "Amen."
+   ],
+   "responseFrom": 4,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "Compendium of the Catechism of the Catholic Church (2005), Appendix A: Common Prayers (Latin column)",
+    "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+   }
+  },
+  {
+   "id": "glory-be",
+   "category": "liturgy",
+   "title": "Gloria Patri",
+   "lines": [
+    "Glória Patri",
+    "et Fílio",
+    "et Spirítui Sancto.",
+    "Sicut erat in princípio,",
+    "et nunc et semper",
+    "et in sæcula sæculórum. Amen."
+   ],
+   "responseFrom": 3,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "Compendium of the Catechism of the Catholic Church (2005), Appendix A: Common Prayers (Latin column)",
+    "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+   }
+  },
+  {
+   "id": "hail-holy-queen",
+   "category": "liturgy",
+   "title": "Salve, Regina",
+   "lines": [
+    "Salve, Regína,",
+    "Mater misericórdiæ,",
+    "vita, dulcédo et spes nostra, salve.",
+    "Ad te clamámus,",
+    "éxsules fílii Evæ.",
+    "Ad te suspirámus geméntes et flentes",
+    "in hac lacrimárum valle.",
+    "Eia ergo, advocáta nostra,",
+    "illos tuos misericórdes óculos",
+    "ad nos convérte.",
+    "Et Iesum benedíctum fructum ventris tui,",
+    "nobis, post hoc exsílium, osténde.",
+    "O clemens, o pia, o dulcis Virgo María!"
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "Compendium of the Catechism of the Catholic Church (2005), Appendix A: Common Prayers (Latin column)",
+    "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+   }
+  },
+  {
+   "id": "pray-for-us-holy-mother-of-god",
+   "category": "liturgy",
+   "title": "Ora pro nobis",
+   "lines": [
+    "Ora pro nobis, sancta Dei génetrix.",
+    "Ut digni efficiámur promissiónibus Christi."
+   ],
+   "responseFrom": 1,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "Compendium of the Catechism of the Catholic Church (2005), Appendix A: Common Prayers (Latin column)",
+    "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+   }
+  },
+  {
+   "id": "rosary-closing-prayer",
+   "category": "liturgy",
+   "title": "Oratio ad finem Rosarii dicenda",
+   "lines": [
+    "Orémus.",
+    "Deus, cuius Unigénitus per vitam,",
+    "mortem et resurrectiónem suam",
+    "nobis salútis ætérnæ",
+    "præmia comparávit,",
+    "concéde, quæsumus:",
+    "ut hæc mystéria sacratíssimo",
+    "beátæ Maríæ Vírginis",
+    "Rosário recoléntes,",
+    "et imitémur quod cóntinent,",
+    "et quod promíttunt assequámur.",
+    "Per Christum Dóminum nostrum.",
+    "Amen."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "Compendium of the Catechism of the Catholic Church (2005), Appendix A: Common Prayers (Latin column)",
+    "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+   }
+  },
+  {
+   "id": "litany-of-loreto",
+   "category": "pious-tradition",
+   "title": "Litaniae Lauretanae",
+   "lines": [
+    "Kyrie, eleison. Kyrie, eleison.",
+    "Christe, eleison. Christe, eleison.",
+    "Kyrie, eleison. Kyrie, eleison.",
+    "Christe, audi nos. Christe, audi nos.",
+    "Christe, exaudi nos. Christe, exaudi nos.",
+    "Pater de caelis, Deus, miserere nobis.",
+    "Fili, Redemptor mundi, Deus, miserere nobis.",
+    "Spiritus Sancte, Deus, miserere nobis.",
+    "Sancta Trinitas, unus Deus, miserere nobis.",
+    "Sancta Maria ora pro nobis.",
+    "Sancta Dei Genitrix ora pro nobis.",
+    "Sancta Virgo virginum ora pro nobis.",
+    "Mater Christi ora pro nobis.",
+    "Mater Ecclesiae ora pro nobis.",
+    "Mater misericordiae ora pro nobis.",
+    "Mater divinae gratiae ora pro nobis.",
+    "Mater spei ora pro nobis.",
+    "Mater purissima ora pro nobis.",
+    "Mater castissima ora pro nobis.",
+    "Mater inviolata ora pro nobis.",
+    "Mater intemerata ora pro nobis.",
+    "Mater amabilis ora pro nobis.",
+    "Mater admirabilis ora pro nobis.",
+    "Mater boni consilii ora pro nobis.",
+    "Mater Creatoris ora pro nobis.",
+    "Mater Salvatoris ora pro nobis.",
+    "Virgo prudentissima ora pro nobis.",
+    "Virgo veneranda ora pro nobis.",
+    "Virgo praedicanda ora pro nobis.",
+    "Virgo potens ora pro nobis.",
+    "Virgo clemens ora pro nobis.",
+    "Virgo fidelis ora pro nobis.",
+    "Speculum iustitiae ora pro nobis.",
+    "Sedes sapientiae ora pro nobis.",
+    "Causa nostrae laetitiae ora pro nobis.",
+    "Vas spirituale ora pro nobis.",
+    "Vas honorabile ora pro nobis.",
+    "Vas insigne devotionis ora pro nobis.",
+    "Rosa mystica ora pro nobis.",
+    "Turris davidica ora pro nobis.",
+    "Turris eburnea ora pro nobis.",
+    "Domus aurea ora pro nobis.",
+    "Foederis arca ora pro nobis.",
+    "Ianua coeli ora pro nobis.",
+    "Stella matutina ora pro nobis.",
+    "Salus infirmorum ora pro nobis.",
+    "Refugium peccatorum ora pro nobis.",
+    "Solacium migrantium ora pro nobis.",
+    "Consolatrix afflictorum ora pro nobis.",
+    "Auxilium Christianorum ora pro nobis.",
+    "Regina Angelorum ora pro nobis.",
+    "Regina Patriarcharum ora pro nobis.",
+    "Regina Prophetarum ora pro nobis.",
+    "Regina Apostolorum ora pro nobis.",
+    "Regina Martyrum ora pro nobis.",
+    "Regina Confessorum ora pro nobis.",
+    "Regina Virginum ora pro nobis.",
+    "Regina Sanctorum omnium ora pro nobis.",
+    "Regina sine labe originali concepta ora pro nobis.",
+    "Regina in caelum assumpta ora pro nobis.",
+    "Regina sacratissimi Rosarii ora pro nobis.",
+    "Regina familiae ora pro nobis.",
+    "Regina pacis ora pro nobis.",
+    "Agnus Dei, qui tollis peccata mundi, parce nobis, Domine.",
+    "Agnus Dei, qui tollis peccata mundi, exaudi nos, Domine.",
+    "Agnus Dei, qui tollis peccata mundi, miserere nobis."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "Conferenza Episcopale Italiana, Ufficio Liturgico Nazionale (Notiziario, anno 55, n. 2, 31-VIII-2021)",
+    "title": "Tre nuove invocazioni nelle Litanie Lauretane - LITANIAE LAURETANAE",
+    "url": "https://www.chiesacattolica.it/wp-content/uploads/sites/31/2026/09/87714-2021_06_Congr-culto-divino_Litanie-Lauretane.pdf"
+   }
+  },
+  {
+   "id": "act-of-contrition",
+   "category": "pious-tradition",
+   "title": "Actus Contritionis",
+   "lines": [
+    "Deus meus, ex toto corde pænitet me ómnium meórum peccatórum,",
+    "éaque detéstor, quia peccándo,",
+    "non solum pœnas a te iuste statútas proméritus sum,",
+    "sed præsértim quia offéndi te, summum bonum,",
+    "ac dignum qui super ómnia diligáris.",
+    "Ídeo fírmiter propóno, adiuvánte grátia tua,",
+    "de cétero me non peccatúrum",
+    "peccandíque occasiónes próximas fugitúrum.",
+    "Amen."
+   ],
+   "responseFrom": null,
+   "source": {
+    "publisher": "Holy See (vatican.va)",
+    "title": "Compendium of the Catechism of the Catholic Church (2005), Appendix A: Common Prayers (Latin column)",
+    "url": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+   }
+  }
+ ]
+}

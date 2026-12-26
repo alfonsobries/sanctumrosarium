@@ -1,12 +1,15 @@
 /**
  * The App Store screenshots: each frame is an HTML page composed from the raw captures
- * in store/raw/<lang>/ (taken from a release build in the simulator), photographed by a
+ * in store/raw/<lang>/ (taken from the debug build in the simulator, by pnpm store:captures), photographed by a
  * headless browser at the 6.9" size and flattened to JPEG with no alpha.
  *
  * Run: pnpm store:frames            → store/apple/{es-MX,en-US}/screenshots/APP_IPHONE_67/NN-name.jpg
  *      pnpm store:frames --ipad     → the 13" iPad set from store/raw/ipad/<lang>/, in APP_IPAD_PRO_3GEN_129
+ *      pnpm store:frames --duo      → the open iPhone Duo, sideways, from store/raw/duo/<lang>/, in IPHONE_DUO_PROFILE
  *      pnpm store:frames --android  → Google Play phone screenshots from store/raw/android/<lang>/, at
  *                                     2:1 (Play's tallest allowed ratio), in store/google/<lang>/images/phoneScreenshots
+ *      pnpm store:frames --tablet   → the Android tablet set from store/raw/tablet/<lang>/, in
+ *                                     store/google/<lang>/images/tenInchScreenshots
  *      pnpm store:frames --preview  → a contact sheet per language in store/preview/
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,10 +20,14 @@ import { chromium } from 'playwright';
 import sharp from 'sharp';
 
 const root = join(import.meta.dirname, '..');
-const ipad = process.argv.includes('--ipad');
+const slate = process.argv.includes('--tablet');
 const android = process.argv.includes('--android');
-const W = ipad ? 2064 : 1320;
-const H = ipad ? 2752 : android ? 2640 : 2868;
+/** The wide layout, which both tablets share. */
+const ipad = slate || process.argv.includes('--ipad');
+/** An open iPhone Duo, wider than it is tall. */
+const duo = process.argv.includes('--duo');
+const W = duo ? 2853 : ipad ? 2064 : 1320;
+const H = duo ? 2007 : ipad ? 2752 : android ? 2640 : 2868;
 
 type Lang = 'es' | 'en';
 const folders: Record<Lang, string> = { es: 'es-MX', en: 'en-US' };
@@ -28,14 +35,18 @@ const googleFolders: Record<Lang, string> = { es: 'es-419', en: 'en-US' };
 
 const file = (path: string) => pathToFileURL(join(root, path)).href;
 const raw = (lang: Lang, name: string) =>
-  file(`store/raw/${ipad ? 'ipad/' : android ? 'android/' : ''}${lang}/${name}.png`);
-const art = (name: string) => file(`app/assets/mysteries/${name}.jpg`);
+  file(
+    `store/raw/${slate ? 'tablet/' : ipad ? 'ipad/' : duo ? 'duo/' : android ? 'android/' : ''}${lang}/${name}.png`,
+  );
+const art = (name: string) => file(`shared/mysteries/${name}.jpg`);
 const fonts = {
   serif: file('site/node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2'),
-  serifItalic: file('site/node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2'),
+  serifItalic: file(
+    'site/node_modules/@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2',
+  ),
   sans: file('site/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'),
 };
-const medallion = readFileSync(join(root, 'app/assets/brand/sanctumrosarium-logo.svg'), 'utf8')
+const medallion = readFileSync(join(root, 'shared/brand/sanctumrosarium-logo.svg'), 'utf8')
   .replace(/<title>.*?<\/title>/, '')
   .replace(/ color="[^"]*"/, '');
 
@@ -43,16 +54,24 @@ const medallion = readFileSync(join(root, 'app/assets/brand/sanctumrosarium-logo
 const phone = (src: string, width: number, style = '') =>
   `<div class="phone" style="width:${width}px;${style}"><img src="${src}" /></div>`;
 
-/** The main phone: the same size and place on every frame, so the set reads as one strip. */
 /** An iPad drawn in CSS, the same generic slab with a wider screen. */
 const tablet = (src: string, width: number, style = '') =>
   `<div class="phone tablet" style="width:${width}px;${style}"><img src="${src}" /></div>`;
 
-/** The device the set is for, phone or iPad. */
-const device = ipad ? tablet : phone;
+/** An open iPhone Duo drawn in CSS, on its side. */
+const open = (src: string, width: number, style = '') =>
+  `<div class="phone open" style="width:${width}px;${style}"><img src="${src}" /></div>`;
 
+/** The device the set is for. */
+const device = duo ? open : ipad ? tablet : phone;
+
+/** The main device: the same size and place on every frame, so the set reads as one strip. */
 const hero = (src: string, style = '') =>
-  device(src, ipad ? 1560 : 900, `position:relative;margin-top:110px;${style}`);
+  device(
+    src,
+    duo ? 2000 : slate ? 1180 : ipad ? 1390 : android ? 830 : 900,
+    `position:relative;margin-top:${duo ? 70 : ipad || android ? 80 : 110}px;${style}`,
+  );
 
 /** An Apple Watch case drawn in CSS, crown included. */
 const watch = (src: string, width: number, style = '', band = false) =>
@@ -82,7 +101,10 @@ const frames: Frame[] = [
     name: 'watch',
     ground: 'deep',
     kicker: { es: 'Apple Watch', en: 'Apple Watch' },
-    title: { es: 'El Rosario completo, <em>en tu muñeca</em>', en: 'The whole Rosary, <em>on your wrist</em>' },
+    title: {
+      es: 'El Rosario completo, <em>en tu muñeca</em>',
+      en: 'The whole Rosary, <em>on your wrist</em>',
+    },
     // The watch alone, as large as the frame allows, its band running off both edges.
     body: (lang) => `<div class="solo">${watch(raw(lang, 'watch-beads'), 1000, '', true)}</div>`,
   },
@@ -105,10 +127,21 @@ const frames: Frame[] = [
     name: 'styles',
     ground: 'ivory',
     kicker: { es: 'Claro y oscuro en cada uno', en: 'Light and dark in each' },
-    title: { es: 'Nueve estilos, de sencillo <em>a iluminado</em>', en: 'Nine styles, plain <em>to illuminated</em>' },
+    title: {
+      es: 'Nueve estilos, de sencillo <em>a iluminado</em>',
+      en: 'Nine styles, plain <em>to illuminated</em>',
+    },
     body: (lang) =>
-      device(raw(lang, 'announce-glass'), ipad ? 1240 : 760, `position:absolute;top:230px;left:50%;transform:translateX(${ipad ? -98 : -112}%);opacity:.95`) +
-      device(raw(lang, 'pray-dark'), ipad ? 1240 : 760, `position:absolute;top:230px;left:50%;transform:translateX(${ipad ? -2 : 12}%);opacity:.95`) +
+      device(
+        raw(lang, 'announce-glass'),
+        duo ? 1700 : slate ? 1020 : ipad ? 1200 : 760,
+        `position:absolute;top:${duo ? 190 : ipad ? 170 : 230}px;left:50%;transform:translateX(${duo ? -80 : ipad ? -98 : -112}%);opacity:.95`,
+      ) +
+      device(
+        raw(lang, 'pray-dark'),
+        duo ? 1700 : slate ? 1020 : ipad ? 1200 : 760,
+        `position:absolute;top:${duo ? 190 : ipad ? 170 : 230}px;left:50%;transform:translateX(${duo ? -20 : ipad ? -2 : 12}%);opacity:.95`,
+      ) +
       hero(raw(lang, 'announce'), 'z-index:2'),
   },
   {
@@ -137,7 +170,10 @@ const grounds = {
 
 function page(frame: Frame, lang: Lang, index: number): string {
   const g = grounds[frame.ground];
-  const painting = frame.painting === undefined ? '' : `<div class="painting" style="background-image:url('${art(frame.painting)}')"></div>`;
+  const painting =
+    frame.painting === undefined
+      ? ''
+      : `<div class="painting" style="background-image:url('${art(frame.painting)}')"></div>`;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
     @font-face { font-family: Garamond; src: url('${fonts.serif}') format('woff2'); font-weight: 400 800; }
     @font-face { font-family: Garamond; src: url('${fonts.serifItalic}') format('woff2'); font-style: italic; font-weight: 400 800; }
@@ -167,6 +203,10 @@ function page(frame: Frame, lang: Lang, index: number): string {
     ${android ? `.phone { aspect-ratio: 1080 / 2424; border-radius: 9% / 4.2%; } .phone img { border-radius: 7.4% / 3.4% !important; } header { flex-shrink: 0; }` : ''}
     ${ipad ? `header { padding: 0 240px; height: 620px; flex-shrink: 0; } .hero-mark { width: 150px; height: 150px; } .kicker { font-size: 50px; } h1 { font-size: 168px; }` : ''}
     .tablet { aspect-ratio: 2064 / 2752; padding: 1.8%; border-radius: 5% / 3.8%; }
+    ${duo ? 'body { padding-top: 90px; } header { height: 330px; flex-shrink: 0; gap: 24px; } .hero-mark { display: none; } h1 { font-size: 150px; }' : ''}
+    .open { aspect-ratio: 2853 / 2007; padding: 1.5%; border-radius: 5% / 7.1%; }
+    .open img { border-radius: 3.7% / 5.3% !important; }
+    ${slate ? '.tablet { aspect-ratio: 1600 / 2560; }' : ''}
     .tablet img { border-radius: 3.4% / 2.6% !important; }
     .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 11% / 5.1%; display: block; }
     .duo { position: relative; width: 100%; flex: 1; }
@@ -210,30 +250,62 @@ const temp = join(root, 'store/.render');
 mkdirSync(temp, { recursive: true });
 
 for (const lang of ['es', 'en'] as const) {
-  const out = android
-    ? join(root, 'store/google', googleFolders[lang], 'images/phoneScreenshots')
-    : join(root, 'store/apple', folders[lang], 'screenshots', ipad ? 'APP_IPAD_PRO_3GEN_129' : 'APP_IPHONE_67');
+  const out =
+    android || slate
+      ? join(
+          root,
+          'store/google',
+          googleFolders[lang],
+          'images',
+          slate ? 'tenInchScreenshots' : 'phoneScreenshots',
+        )
+      : join(
+          root,
+          'store/apple',
+          folders[lang],
+          'screenshots',
+          duo ? 'IPHONE_DUO_PROFILE' : ipad ? 'APP_IPAD_PRO_3GEN_129' : 'APP_IPHONE_67',
+        );
   mkdirSync(out, { recursive: true });
   const shots: string[] = [];
-  // The watch frame shows the watch, which is neither the iPad nor the Android app.
-  for (const [index, frame] of frames.filter((f) => !(ipad || android) || f.name !== 'watch').entries()) {
+  // The watch frame is for the iPhone set: the others show only their own device. On an iPad the
+  // journal is a small calendar on an empty page.
+  const shown = frames.filter(
+    ({ name }) => (name !== 'watch' || !(ipad || android || duo)) && (name !== 'journal' || slate || !ipad),
+  );
+  for (const [index, frame] of shown.entries()) {
     const html = join(temp, `${lang}-${frame.name}.html`);
     writeFileSync(html, page(frame, lang, index));
     await tab.goto(pathToFileURL(html).href, { waitUntil: 'load' });
     await tab.evaluate(() => document.fonts.ready);
     const png = await tab.screenshot({ type: 'png' });
     const target = join(out, `${String(index + 1).padStart(2, '0')}-${frame.name}.jpg`);
-    await sharp(png).flatten({ background: '#000' }).toColorspace('srgb').jpeg({ quality: 92, mozjpeg: true }).toFile(target);
+    await sharp(png)
+      .flatten({ background: '#000' })
+      .toColorspace('srgb')
+      .jpeg({ quality: 92, mozjpeg: true })
+      .toFile(target);
     shots.push(target);
     console.log(`  ${folders[lang]}/${String(index + 1).padStart(2, '0')}-${frame.name}.jpg`);
   }
   if (preview) {
     mkdirSync(join(root, 'store/preview'), { recursive: true });
-    const tiles = await Promise.all(shots.map((shot) => sharp(shot).resize({ width: 330 }).toBuffer()));
+    const tiles = await Promise.all(
+      shots.map((shot) =>
+        sharp(shot)
+          .resize({ width: 330, height: Math.round((330 * H) / W) })
+          .toBuffer(),
+      ),
+    );
     await sharp({ create: { width: tiles.length * 340, height: 718, channels: 3, background: '#777' } })
       .composite(tiles.map((input, i) => ({ input, left: i * 340, top: 0 })))
       .png()
-      .toFile(join(root, `store/preview/${ipad ? 'ipad-' : android ? 'android-' : ''}${folders[lang]}.png`));
+      .toFile(
+        join(
+          root,
+          `store/preview/${slate ? 'tablet-' : ipad ? 'ipad-' : duo ? 'duo-' : android ? 'android-' : ''}${folders[lang]}.png`,
+        ),
+      );
   }
 }
 await browser.close();

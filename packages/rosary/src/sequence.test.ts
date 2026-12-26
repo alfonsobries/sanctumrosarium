@@ -70,7 +70,11 @@ describe('buildSequence', () => {
   });
 
   it('leaves a single decade alone whatever the opening form', () => {
-    const steps = buildSequence({ ...base, openingForm: 'three-virtues', scope: { kind: 'decade', decade: 1 } });
+    const steps = buildSequence({
+      ...base,
+      openingForm: 'three-virtues',
+      scope: { kind: 'decade', decade: 1 },
+    });
 
     expect(count(steps, 'hail-mary-faith')).toBe(0);
     expect(count(steps, 'trinity-salutation')).toBe(0);

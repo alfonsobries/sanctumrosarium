@@ -1,0 +1,274 @@
+[
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-false\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"standard\",\"fatimaPrayer\":false,\"litany\":true,\"prayerForThePope\":true,\"readings\":null,\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":0,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross opening-creed opening-our-father opening-hail-mary-1 opening-hail-mary-2 opening-hail-mary-3 opening-glory-be d1-announce d1-our-father d1-hail-mary-1 d1-hail-mary-2 d1-hail-mary-3 d1-hail-mary-4 d1-hail-mary-5 d1-hail-mary-6 d1-hail-mary-7 d1-hail-mary-8 d1-hail-mary-9 d1-hail-mary-10 d1-glory-be d2-announce d2-our-father d2-hail-mary-1 d2-hail-mary-2 d2-hail-mary-3 d2-hail-mary-4 d2-hail-mary-5 d2-hail-mary-6 d2-hail-mary-7 d2-hail-mary-8 d2-hail-mary-9 d2-hail-mary-10 d2-glory-be d3-announce d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d4-announce d4-our-father d4-hail-mary-1 d4-hail-mary-2 d4-hail-mary-3 d4-hail-mary-4 d4-hail-mary-5 d4-hail-mary-6 d4-hail-mary-7 d4-hail-mary-8 d4-hail-mary-9 d4-hail-mary-10 d4-glory-be d5-announce d5-our-father d5-hail-mary-1 d5-hail-mary-2 d5-hail-mary-3 d5-hail-mary-4 d5-hail-mary-5 d5-hail-mary-6 d5-hail-mary-7 d5-hail-mary-8 d5-hail-mary-9 d5-hail-mary-10 d5-glory-be closing-pope-our-father closing-pope-hail-mary closing-hail-holy-queen closing-litany-of-loreto closing-rosary-closing-prayer closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": null
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-false\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"standard\",\"fatimaPrayer\":false,\"litany\":true,\"prayerForThePope\":true,\"readings\":null,\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":39,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross opening-creed opening-our-father opening-hail-mary-1 opening-hail-mary-2 opening-hail-mary-3 opening-glory-be d1-announce d1-our-father d1-hail-mary-1 d1-hail-mary-2 d1-hail-mary-3 d1-hail-mary-4 d1-hail-mary-5 d1-hail-mary-6 d1-hail-mary-7 d1-hail-mary-8 d1-hail-mary-9 d1-hail-mary-10 d1-glory-be d2-announce d2-our-father d2-hail-mary-1 d2-hail-mary-2 d2-hail-mary-3 d2-hail-mary-4 d2-hail-mary-5 d2-hail-mary-6 d2-hail-mary-7 d2-hail-mary-8 d2-hail-mary-9 d2-hail-mary-10 d2-glory-be d3-announce d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d4-announce d4-our-father d4-hail-mary-1 d4-hail-mary-2 d4-hail-mary-3 d4-hail-mary-4 d4-hail-mary-5 d4-hail-mary-6 d4-hail-mary-7 d4-hail-mary-8 d4-hail-mary-9 d4-hail-mary-10 d4-glory-be d5-announce d5-our-father d5-hail-mary-1 d5-hail-mary-2 d5-hail-mary-3 d5-hail-mary-4 d5-hail-mary-5 d5-hail-mary-6 d5-hail-mary-7 d5-hail-mary-8 d5-hail-mary-9 d5-hail-mary-10 d5-glory-be closing-pope-our-father closing-pope-hail-mary closing-hail-holy-queen closing-litany-of-loreto closing-rosary-closing-prayer closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": {
+   "id": "session-full-false",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": null,
+   "decades": 2,
+   "durationSeconds": 755,
+   "readings": null
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-false\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"standard\",\"fatimaPrayer\":false,\"litany\":true,\"prayerForThePope\":true,\"readings\":null,\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":76,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross opening-creed opening-our-father opening-hail-mary-1 opening-hail-mary-2 opening-hail-mary-3 opening-glory-be d1-announce d1-our-father d1-hail-mary-1 d1-hail-mary-2 d1-hail-mary-3 d1-hail-mary-4 d1-hail-mary-5 d1-hail-mary-6 d1-hail-mary-7 d1-hail-mary-8 d1-hail-mary-9 d1-hail-mary-10 d1-glory-be d2-announce d2-our-father d2-hail-mary-1 d2-hail-mary-2 d2-hail-mary-3 d2-hail-mary-4 d2-hail-mary-5 d2-hail-mary-6 d2-hail-mary-7 d2-hail-mary-8 d2-hail-mary-9 d2-hail-mary-10 d2-glory-be d3-announce d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d4-announce d4-our-father d4-hail-mary-1 d4-hail-mary-2 d4-hail-mary-3 d4-hail-mary-4 d4-hail-mary-5 d4-hail-mary-6 d4-hail-mary-7 d4-hail-mary-8 d4-hail-mary-9 d4-hail-mary-10 d4-glory-be d5-announce d5-our-father d5-hail-mary-1 d5-hail-mary-2 d5-hail-mary-3 d5-hail-mary-4 d5-hail-mary-5 d5-hail-mary-6 d5-hail-mary-7 d5-hail-mary-8 d5-hail-mary-9 d5-hail-mary-10 d5-glory-be closing-pope-our-father closing-pope-hail-mary closing-hail-holy-queen closing-litany-of-loreto closing-rosary-closing-prayer closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": {
+   "id": "session-full-false",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": null,
+   "decades": 5,
+   "durationSeconds": 755,
+   "readings": null
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-false\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"standard\",\"fatimaPrayer\":false,\"litany\":true,\"prayerForThePope\":true,\"readings\":null,\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":77,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross opening-creed opening-our-father opening-hail-mary-1 opening-hail-mary-2 opening-hail-mary-3 opening-glory-be d1-announce d1-our-father d1-hail-mary-1 d1-hail-mary-2 d1-hail-mary-3 d1-hail-mary-4 d1-hail-mary-5 d1-hail-mary-6 d1-hail-mary-7 d1-hail-mary-8 d1-hail-mary-9 d1-hail-mary-10 d1-glory-be d2-announce d2-our-father d2-hail-mary-1 d2-hail-mary-2 d2-hail-mary-3 d2-hail-mary-4 d2-hail-mary-5 d2-hail-mary-6 d2-hail-mary-7 d2-hail-mary-8 d2-hail-mary-9 d2-hail-mary-10 d2-glory-be d3-announce d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d4-announce d4-our-father d4-hail-mary-1 d4-hail-mary-2 d4-hail-mary-3 d4-hail-mary-4 d4-hail-mary-5 d4-hail-mary-6 d4-hail-mary-7 d4-hail-mary-8 d4-hail-mary-9 d4-hail-mary-10 d4-glory-be d5-announce d5-our-father d5-hail-mary-1 d5-hail-mary-2 d5-hail-mary-3 d5-hail-mary-4 d5-hail-mary-5 d5-hail-mary-6 d5-hail-mary-7 d5-hail-mary-8 d5-hail-mary-9 d5-hail-mary-10 d5-glory-be closing-pope-our-father closing-pope-hail-mary closing-hail-holy-queen closing-litany-of-loreto closing-rosary-closing-prayer closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": {
+   "id": "session-full-false",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": "2026-10-20T05:14:02.400Z",
+   "decades": 5,
+   "durationSeconds": 755,
+   "readings": null
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-true\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"glorious-1-resurrection\":{\"book\":\"Mark\",\"ref\":\"Mk 16:1-8\"},\"glorious-2-ascension\":{\"book\":\"Acts\",\"ref\":\"Acts 1:6-11\"},\"glorious-3-descent-of-the-holy-spirit\":{\"book\":\"Acts\",\"ref\":\"Acts 2:1-11\"},\"glorious-4-assumption\":{\"book\":\"Luke\",\"ref\":\"Lk 1:46-55\"},\"glorious-5-coronation\":{\"book\":\"Rev\",\"ref\":\"Rev 11:19-12:1\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":0,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross opening-creed opening-our-father opening-hail-mary-1 opening-hail-mary-2 opening-hail-mary-3 opening-trinity-salutation opening-glory-be d1-announce d1-reading d1-our-father d1-hail-mary-1 d1-hail-mary-2 d1-hail-mary-3 d1-hail-mary-4 d1-hail-mary-5 d1-hail-mary-6 d1-hail-mary-7 d1-hail-mary-8 d1-hail-mary-9 d1-hail-mary-10 d1-glory-be d1-fatima d2-announce d2-reading d2-our-father d2-hail-mary-1 d2-hail-mary-2 d2-hail-mary-3 d2-hail-mary-4 d2-hail-mary-5 d2-hail-mary-6 d2-hail-mary-7 d2-hail-mary-8 d2-hail-mary-9 d2-hail-mary-10 d2-glory-be d2-fatima d3-announce d3-reading d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d3-fatima d4-announce d4-reading d4-our-father d4-hail-mary-1 d4-hail-mary-2 d4-hail-mary-3 d4-hail-mary-4 d4-hail-mary-5 d4-hail-mary-6 d4-hail-mary-7 d4-hail-mary-8 d4-hail-mary-9 d4-hail-mary-10 d4-glory-be d4-fatima d5-announce d5-reading d5-our-father d5-hail-mary-1 d5-hail-mary-2 d5-hail-mary-3 d5-hail-mary-4 d5-hail-mary-5 d5-hail-mary-6 d5-hail-mary-7 d5-hail-mary-8 d5-hail-mary-9 d5-hail-mary-10 d5-glory-be d5-fatima closing-pope-our-father closing-pope-hail-mary closing-hail-holy-queen closing-rosary-closing-prayer closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": null
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-true\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"glorious-1-resurrection\":{\"book\":\"Mark\",\"ref\":\"Mk 16:1-8\"},\"glorious-2-ascension\":{\"book\":\"Acts\",\"ref\":\"Acts 1:6-11\"},\"glorious-3-descent-of-the-holy-spirit\":{\"book\":\"Acts\",\"ref\":\"Acts 2:1-11\"},\"glorious-4-assumption\":{\"book\":\"Luke\",\"ref\":\"Lk 1:46-55\"},\"glorious-5-coronation\":{\"book\":\"Rev\",\"ref\":\"Rev 11:19-12:1\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":44,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross opening-creed opening-our-father opening-hail-mary-1 opening-hail-mary-2 opening-hail-mary-3 opening-trinity-salutation opening-glory-be d1-announce d1-reading d1-our-father d1-hail-mary-1 d1-hail-mary-2 d1-hail-mary-3 d1-hail-mary-4 d1-hail-mary-5 d1-hail-mary-6 d1-hail-mary-7 d1-hail-mary-8 d1-hail-mary-9 d1-hail-mary-10 d1-glory-be d1-fatima d2-announce d2-reading d2-our-father d2-hail-mary-1 d2-hail-mary-2 d2-hail-mary-3 d2-hail-mary-4 d2-hail-mary-5 d2-hail-mary-6 d2-hail-mary-7 d2-hail-mary-8 d2-hail-mary-9 d2-hail-mary-10 d2-glory-be d2-fatima d3-announce d3-reading d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d3-fatima d4-announce d4-reading d4-our-father d4-hail-mary-1 d4-hail-mary-2 d4-hail-mary-3 d4-hail-mary-4 d4-hail-mary-5 d4-hail-mary-6 d4-hail-mary-7 d4-hail-mary-8 d4-hail-mary-9 d4-hail-mary-10 d4-glory-be d4-fatima d5-announce d5-reading d5-our-father d5-hail-mary-1 d5-hail-mary-2 d5-hail-mary-3 d5-hail-mary-4 d5-hail-mary-5 d5-hail-mary-6 d5-hail-mary-7 d5-hail-mary-8 d5-hail-mary-9 d5-hail-mary-10 d5-glory-be d5-fatima closing-pope-our-father closing-pope-hail-mary closing-hail-holy-queen closing-rosary-closing-prayer closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": {
+   "id": "session-full-true",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": null,
+   "decades": 2,
+   "durationSeconds": 755,
+   "readings": {
+    "glorious-1-resurrection": "Mk 16:1-8",
+    "glorious-2-ascension": "Acts 1:6-11",
+    "glorious-3-descent-of-the-holy-spirit": "Acts 2:1-11"
+   }
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-true\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"glorious-1-resurrection\":{\"book\":\"Mark\",\"ref\":\"Mk 16:1-8\"},\"glorious-2-ascension\":{\"book\":\"Acts\",\"ref\":\"Acts 1:6-11\"},\"glorious-3-descent-of-the-holy-spirit\":{\"book\":\"Acts\",\"ref\":\"Acts 2:1-11\"},\"glorious-4-assumption\":{\"book\":\"Luke\",\"ref\":\"Lk 1:46-55\"},\"glorious-5-coronation\":{\"book\":\"Rev\",\"ref\":\"Rev 11:19-12:1\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":86,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross opening-creed opening-our-father opening-hail-mary-1 opening-hail-mary-2 opening-hail-mary-3 opening-trinity-salutation opening-glory-be d1-announce d1-reading d1-our-father d1-hail-mary-1 d1-hail-mary-2 d1-hail-mary-3 d1-hail-mary-4 d1-hail-mary-5 d1-hail-mary-6 d1-hail-mary-7 d1-hail-mary-8 d1-hail-mary-9 d1-hail-mary-10 d1-glory-be d1-fatima d2-announce d2-reading d2-our-father d2-hail-mary-1 d2-hail-mary-2 d2-hail-mary-3 d2-hail-mary-4 d2-hail-mary-5 d2-hail-mary-6 d2-hail-mary-7 d2-hail-mary-8 d2-hail-mary-9 d2-hail-mary-10 d2-glory-be d2-fatima d3-announce d3-reading d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d3-fatima d4-announce d4-reading d4-our-father d4-hail-mary-1 d4-hail-mary-2 d4-hail-mary-3 d4-hail-mary-4 d4-hail-mary-5 d4-hail-mary-6 d4-hail-mary-7 d4-hail-mary-8 d4-hail-mary-9 d4-hail-mary-10 d4-glory-be d4-fatima d5-announce d5-reading d5-our-father d5-hail-mary-1 d5-hail-mary-2 d5-hail-mary-3 d5-hail-mary-4 d5-hail-mary-5 d5-hail-mary-6 d5-hail-mary-7 d5-hail-mary-8 d5-hail-mary-9 d5-hail-mary-10 d5-glory-be d5-fatima closing-pope-our-father closing-pope-hail-mary closing-hail-holy-queen closing-rosary-closing-prayer closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": {
+   "id": "session-full-true",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": null,
+   "decades": 5,
+   "durationSeconds": 755,
+   "readings": {
+    "glorious-1-resurrection": "Mk 16:1-8",
+    "glorious-2-ascension": "Acts 1:6-11",
+    "glorious-3-descent-of-the-holy-spirit": "Acts 2:1-11",
+    "glorious-4-assumption": "Lk 1:46-55",
+    "glorious-5-coronation": "Rev 11:19-12:1"
+   }
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-true\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"glorious-1-resurrection\":{\"book\":\"Mark\",\"ref\":\"Mk 16:1-8\"},\"glorious-2-ascension\":{\"book\":\"Acts\",\"ref\":\"Acts 1:6-11\"},\"glorious-3-descent-of-the-holy-spirit\":{\"book\":\"Acts\",\"ref\":\"Acts 2:1-11\"},\"glorious-4-assumption\":{\"book\":\"Luke\",\"ref\":\"Lk 1:46-55\"},\"glorious-5-coronation\":{\"book\":\"Rev\",\"ref\":\"Rev 11:19-12:1\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":87,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross opening-creed opening-our-father opening-hail-mary-1 opening-hail-mary-2 opening-hail-mary-3 opening-trinity-salutation opening-glory-be d1-announce d1-reading d1-our-father d1-hail-mary-1 d1-hail-mary-2 d1-hail-mary-3 d1-hail-mary-4 d1-hail-mary-5 d1-hail-mary-6 d1-hail-mary-7 d1-hail-mary-8 d1-hail-mary-9 d1-hail-mary-10 d1-glory-be d1-fatima d2-announce d2-reading d2-our-father d2-hail-mary-1 d2-hail-mary-2 d2-hail-mary-3 d2-hail-mary-4 d2-hail-mary-5 d2-hail-mary-6 d2-hail-mary-7 d2-hail-mary-8 d2-hail-mary-9 d2-hail-mary-10 d2-glory-be d2-fatima d3-announce d3-reading d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d3-fatima d4-announce d4-reading d4-our-father d4-hail-mary-1 d4-hail-mary-2 d4-hail-mary-3 d4-hail-mary-4 d4-hail-mary-5 d4-hail-mary-6 d4-hail-mary-7 d4-hail-mary-8 d4-hail-mary-9 d4-hail-mary-10 d4-glory-be d4-fatima d5-announce d5-reading d5-our-father d5-hail-mary-1 d5-hail-mary-2 d5-hail-mary-3 d5-hail-mary-4 d5-hail-mary-5 d5-hail-mary-6 d5-hail-mary-7 d5-hail-mary-8 d5-hail-mary-9 d5-hail-mary-10 d5-glory-be d5-fatima closing-pope-our-father closing-pope-hail-mary closing-hail-holy-queen closing-rosary-closing-prayer closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": {
+   "id": "session-full-true",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": "2026-10-20T05:14:02.400Z",
+   "decades": 5,
+   "durationSeconds": 755,
+   "readings": {
+    "glorious-1-resurrection": "Mk 16:1-8",
+    "glorious-2-ascension": "Acts 1:6-11",
+    "glorious-3-descent-of-the-holy-spirit": "Acts 2:1-11",
+    "glorious-4-assumption": "Lk 1:46-55",
+    "glorious-5-coronation": "Rev 11:19-12:1"
+   }
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-decade-false\",\"set\":\"luminous\",\"scope\":{\"kind\":\"decade\",\"decade\":3},\"locale\":\"es-MX\",\"openingForm\":\"standard\",\"fatimaPrayer\":false,\"litany\":true,\"prayerForThePope\":true,\"readings\":null,\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":0,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross d3-announce d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": null
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-decade-false\",\"set\":\"luminous\",\"scope\":{\"kind\":\"decade\",\"decade\":3},\"locale\":\"es-MX\",\"openingForm\":\"standard\",\"fatimaPrayer\":false,\"litany\":true,\"prayerForThePope\":true,\"readings\":null,\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":7,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross d3-announce d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": null
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-decade-false\",\"set\":\"luminous\",\"scope\":{\"kind\":\"decade\",\"decade\":3},\"locale\":\"es-MX\",\"openingForm\":\"standard\",\"fatimaPrayer\":false,\"litany\":true,\"prayerForThePope\":true,\"readings\":null,\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":13,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross d3-announce d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": null
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-decade-false\",\"set\":\"luminous\",\"scope\":{\"kind\":\"decade\",\"decade\":3},\"locale\":\"es-MX\",\"openingForm\":\"standard\",\"fatimaPrayer\":false,\"litany\":true,\"prayerForThePope\":true,\"readings\":null,\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":14,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross d3-announce d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": {
+   "id": "session-decade-false",
+   "kind": "decade",
+   "mysterySet": "luminous",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": "2026-10-20T05:14:02.400Z",
+   "decades": 1,
+   "durationSeconds": 755,
+   "readings": null
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-decade-true\",\"set\":\"luminous\",\"scope\":{\"kind\":\"decade\",\"decade\":3},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"luminous-1-baptism\":{\"book\":\"Matthew\",\"ref\":\"Mt 3:13-17\"},\"luminous-2-wedding-at-cana\":{\"book\":\"John\",\"ref\":\"Jn 2:1-11\"},\"luminous-3-proclamation-of-the-kingdom\":{\"book\":\"Mark\",\"ref\":\"Mk 1:14-15\"},\"luminous-4-transfiguration\":{\"book\":\"Matthew\",\"ref\":\"Mt 17:1-9\"},\"luminous-5-institution-of-the-eucharist\":{\"book\":\"Matthew\",\"ref\":\"Mt 26:26-29\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":0,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross d3-announce d3-reading d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d3-fatima closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": null
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-decade-true\",\"set\":\"luminous\",\"scope\":{\"kind\":\"decade\",\"decade\":3},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"luminous-1-baptism\":{\"book\":\"Matthew\",\"ref\":\"Mt 3:13-17\"},\"luminous-2-wedding-at-cana\":{\"book\":\"John\",\"ref\":\"Jn 2:1-11\"},\"luminous-3-proclamation-of-the-kingdom\":{\"book\":\"Mark\",\"ref\":\"Mk 1:14-15\"},\"luminous-4-transfiguration\":{\"book\":\"Matthew\",\"ref\":\"Mt 17:1-9\"},\"luminous-5-institution-of-the-eucharist\":{\"book\":\"Matthew\",\"ref\":\"Mt 26:26-29\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":8,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross d3-announce d3-reading d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d3-fatima closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": null
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-decade-true\",\"set\":\"luminous\",\"scope\":{\"kind\":\"decade\",\"decade\":3},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"luminous-1-baptism\":{\"book\":\"Matthew\",\"ref\":\"Mt 3:13-17\"},\"luminous-2-wedding-at-cana\":{\"book\":\"John\",\"ref\":\"Jn 2:1-11\"},\"luminous-3-proclamation-of-the-kingdom\":{\"book\":\"Mark\",\"ref\":\"Mk 1:14-15\"},\"luminous-4-transfiguration\":{\"book\":\"Matthew\",\"ref\":\"Mt 17:1-9\"},\"luminous-5-institution-of-the-eucharist\":{\"book\":\"Matthew\",\"ref\":\"Mt 26:26-29\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":15,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross d3-announce d3-reading d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d3-fatima closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": {
+   "id": "session-decade-true",
+   "kind": "decade",
+   "mysterySet": "luminous",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": null,
+   "decades": 1,
+   "durationSeconds": 755,
+   "readings": {
+    "luminous-3-proclamation-of-the-kingdom": "Mk 1:14-15"
+   }
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-decade-true\",\"set\":\"luminous\",\"scope\":{\"kind\":\"decade\",\"decade\":3},\"locale\":\"es-MX\",\"openingForm\":\"three-virtues\",\"fatimaPrayer\":true,\"litany\":false,\"prayerForThePope\":true,\"readings\":{\"luminous-1-baptism\":{\"book\":\"Matthew\",\"ref\":\"Mt 3:13-17\"},\"luminous-2-wedding-at-cana\":{\"book\":\"John\",\"ref\":\"Jn 2:1-11\"},\"luminous-3-proclamation-of-the-kingdom\":{\"book\":\"Mark\",\"ref\":\"Mk 1:14-15\"},\"luminous-4-transfiguration\":{\"book\":\"Matthew\",\"ref\":\"Mt 17:1-9\"},\"luminous-5-institution-of-the-eucharist\":{\"book\":\"Matthew\",\"ref\":\"Mt 26:26-29\"}},\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":16,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross d3-announce d3-reading d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d3-fatima closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": {
+   "id": "session-decade-true",
+   "kind": "decade",
+   "mysterySet": "luminous",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": "2026-10-20T05:14:02.400Z",
+   "decades": 1,
+   "durationSeconds": 755,
+   "readings": {
+    "luminous-3-proclamation-of-the-kingdom": "Mk 1:14-15"
+   }
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-false\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"fatimaPrayer\":false,\"litany\":true,\"readings\":null,\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":0,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross opening-creed opening-our-father opening-hail-mary-1 opening-hail-mary-2 opening-hail-mary-3 opening-glory-be d1-announce d1-our-father d1-hail-mary-1 d1-hail-mary-2 d1-hail-mary-3 d1-hail-mary-4 d1-hail-mary-5 d1-hail-mary-6 d1-hail-mary-7 d1-hail-mary-8 d1-hail-mary-9 d1-hail-mary-10 d1-glory-be d2-announce d2-our-father d2-hail-mary-1 d2-hail-mary-2 d2-hail-mary-3 d2-hail-mary-4 d2-hail-mary-5 d2-hail-mary-6 d2-hail-mary-7 d2-hail-mary-8 d2-hail-mary-9 d2-hail-mary-10 d2-glory-be d3-announce d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d4-announce d4-our-father d4-hail-mary-1 d4-hail-mary-2 d4-hail-mary-3 d4-hail-mary-4 d4-hail-mary-5 d4-hail-mary-6 d4-hail-mary-7 d4-hail-mary-8 d4-hail-mary-9 d4-hail-mary-10 d4-glory-be d5-announce d5-our-father d5-hail-mary-1 d5-hail-mary-2 d5-hail-mary-3 d5-hail-mary-4 d5-hail-mary-5 d5-hail-mary-6 d5-hail-mary-7 d5-hail-mary-8 d5-hail-mary-9 d5-hail-mary-10 d5-glory-be closing-pope-our-father closing-pope-hail-mary closing-hail-holy-queen closing-litany-of-loreto closing-rosary-closing-prayer closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": null
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-false\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"fatimaPrayer\":false,\"litany\":true,\"readings\":null,\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":39,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross opening-creed opening-our-father opening-hail-mary-1 opening-hail-mary-2 opening-hail-mary-3 opening-glory-be d1-announce d1-our-father d1-hail-mary-1 d1-hail-mary-2 d1-hail-mary-3 d1-hail-mary-4 d1-hail-mary-5 d1-hail-mary-6 d1-hail-mary-7 d1-hail-mary-8 d1-hail-mary-9 d1-hail-mary-10 d1-glory-be d2-announce d2-our-father d2-hail-mary-1 d2-hail-mary-2 d2-hail-mary-3 d2-hail-mary-4 d2-hail-mary-5 d2-hail-mary-6 d2-hail-mary-7 d2-hail-mary-8 d2-hail-mary-9 d2-hail-mary-10 d2-glory-be d3-announce d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d4-announce d4-our-father d4-hail-mary-1 d4-hail-mary-2 d4-hail-mary-3 d4-hail-mary-4 d4-hail-mary-5 d4-hail-mary-6 d4-hail-mary-7 d4-hail-mary-8 d4-hail-mary-9 d4-hail-mary-10 d4-glory-be d5-announce d5-our-father d5-hail-mary-1 d5-hail-mary-2 d5-hail-mary-3 d5-hail-mary-4 d5-hail-mary-5 d5-hail-mary-6 d5-hail-mary-7 d5-hail-mary-8 d5-hail-mary-9 d5-hail-mary-10 d5-glory-be closing-pope-our-father closing-pope-hail-mary closing-hail-holy-queen closing-litany-of-loreto closing-rosary-closing-prayer closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": {
+   "id": "session-full-false",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": null,
+   "decades": 2,
+   "durationSeconds": 755,
+   "readings": null
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-false\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"fatimaPrayer\":false,\"litany\":true,\"readings\":null,\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":76,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross opening-creed opening-our-father opening-hail-mary-1 opening-hail-mary-2 opening-hail-mary-3 opening-glory-be d1-announce d1-our-father d1-hail-mary-1 d1-hail-mary-2 d1-hail-mary-3 d1-hail-mary-4 d1-hail-mary-5 d1-hail-mary-6 d1-hail-mary-7 d1-hail-mary-8 d1-hail-mary-9 d1-hail-mary-10 d1-glory-be d2-announce d2-our-father d2-hail-mary-1 d2-hail-mary-2 d2-hail-mary-3 d2-hail-mary-4 d2-hail-mary-5 d2-hail-mary-6 d2-hail-mary-7 d2-hail-mary-8 d2-hail-mary-9 d2-hail-mary-10 d2-glory-be d3-announce d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d4-announce d4-our-father d4-hail-mary-1 d4-hail-mary-2 d4-hail-mary-3 d4-hail-mary-4 d4-hail-mary-5 d4-hail-mary-6 d4-hail-mary-7 d4-hail-mary-8 d4-hail-mary-9 d4-hail-mary-10 d4-glory-be d5-announce d5-our-father d5-hail-mary-1 d5-hail-mary-2 d5-hail-mary-3 d5-hail-mary-4 d5-hail-mary-5 d5-hail-mary-6 d5-hail-mary-7 d5-hail-mary-8 d5-hail-mary-9 d5-hail-mary-10 d5-glory-be closing-pope-our-father closing-pope-hail-mary closing-hail-holy-queen closing-litany-of-loreto closing-rosary-closing-prayer closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": {
+   "id": "session-full-false",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": null,
+   "decades": 5,
+   "durationSeconds": 755,
+   "readings": null
+  }
+ },
+ {
+  "stored": "{\"state\":{\"plan\":{\"id\":\"session-full-false\",\"set\":\"glorious\",\"scope\":{\"kind\":\"full\"},\"locale\":\"es-MX\",\"fatimaPrayer\":false,\"litany\":true,\"readings\":null,\"startedAt\":\"2026-10-20T04:55:10.123Z\",\"prayedOn\":\"2026-10-19\"},\"position\":77,\"activeSeconds\":754.6},\"version\":1}",
+  "ids": "sign-of-the-cross opening-creed opening-our-father opening-hail-mary-1 opening-hail-mary-2 opening-hail-mary-3 opening-glory-be d1-announce d1-our-father d1-hail-mary-1 d1-hail-mary-2 d1-hail-mary-3 d1-hail-mary-4 d1-hail-mary-5 d1-hail-mary-6 d1-hail-mary-7 d1-hail-mary-8 d1-hail-mary-9 d1-hail-mary-10 d1-glory-be d2-announce d2-our-father d2-hail-mary-1 d2-hail-mary-2 d2-hail-mary-3 d2-hail-mary-4 d2-hail-mary-5 d2-hail-mary-6 d2-hail-mary-7 d2-hail-mary-8 d2-hail-mary-9 d2-hail-mary-10 d2-glory-be d3-announce d3-our-father d3-hail-mary-1 d3-hail-mary-2 d3-hail-mary-3 d3-hail-mary-4 d3-hail-mary-5 d3-hail-mary-6 d3-hail-mary-7 d3-hail-mary-8 d3-hail-mary-9 d3-hail-mary-10 d3-glory-be d4-announce d4-our-father d4-hail-mary-1 d4-hail-mary-2 d4-hail-mary-3 d4-hail-mary-4 d4-hail-mary-5 d4-hail-mary-6 d4-hail-mary-7 d4-hail-mary-8 d4-hail-mary-9 d4-hail-mary-10 d4-glory-be d5-announce d5-our-father d5-hail-mary-1 d5-hail-mary-2 d5-hail-mary-3 d5-hail-mary-4 d5-hail-mary-5 d5-hail-mary-6 d5-hail-mary-7 d5-hail-mary-8 d5-hail-mary-9 d5-hail-mary-10 d5-glory-be closing-pope-our-father closing-pope-hail-mary closing-hail-holy-queen closing-litany-of-loreto closing-rosary-closing-prayer closing-sign-of-the-cross",
+  "endedAt": "2026-10-20T05:14:02.400Z",
+  "entry": {
+   "id": "session-full-false",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-20T04:55:10.123Z",
+   "completedAt": "2026-10-20T05:14:02.400Z",
+   "decades": 5,
+   "durationSeconds": 755,
+   "readings": null
+  }
+ }
+]

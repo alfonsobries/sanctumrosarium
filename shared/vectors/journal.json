@@ -1,0 +1,181 @@
+{
+ "schema": [
+  "CREATE TABLE prayers (\n    id TEXT PRIMARY KEY NOT NULL,\n    kind TEXT NOT NULL,\n    mystery_set TEXT NOT NULL,\n    locale TEXT NOT NULL,\n    prayed_on TEXT NOT NULL,\n    started_at TEXT NOT NULL,\n    completed_at TEXT,\n    decades INTEGER NOT NULL,\n    duration_seconds INTEGER NOT NULL,\n    readings TEXT,\n    client_updated_at TEXT NOT NULL,\n    deleted_at TEXT,\n    dirty INTEGER NOT NULL DEFAULT 1\n  )",
+  "CREATE INDEX prayers_prayed_on ON prayers (prayed_on)",
+  "CREATE INDEX prayers_dirty ON prayers (dirty)"
+ ],
+ "rows": [
+  {
+   "id": "a",
+   "kind": "rosary",
+   "mystery_set": "joyful",
+   "locale": "es-MX",
+   "prayed_on": "2026-10-19",
+   "started_at": "2026-10-19T18:00:00.000Z",
+   "completed_at": "2026-10-19T18:20:00.000Z",
+   "decades": 5,
+   "duration_seconds": 1000,
+   "readings": "{\"joyful-1-annunciation\":\"Lk 1:26-38\"}",
+   "client_updated_at": "2026-10-20T05:14:02.400Z",
+   "deleted_at": null,
+   "dirty": 1
+  },
+  {
+   "id": "b",
+   "kind": "decade",
+   "mystery_set": "sorrowful",
+   "locale": "es-MX",
+   "prayed_on": "2026-10-19",
+   "started_at": "2026-10-19T18:01:00.000Z",
+   "completed_at": "2026-10-19T18:20:00.000Z",
+   "decades": 1,
+   "duration_seconds": 200,
+   "readings": null,
+   "client_updated_at": "2026-10-20T05:14:02.400Z",
+   "deleted_at": null,
+   "dirty": 1
+  },
+  {
+   "id": "c",
+   "kind": "rosary",
+   "mystery_set": "glorious",
+   "locale": "es-MX",
+   "prayed_on": "2026-10-18",
+   "started_at": "2026-10-18T18:02:00.000Z",
+   "completed_at": null,
+   "decades": 3,
+   "duration_seconds": 600,
+   "readings": "{\"joyful-1-annunciation\":\"Lk 1:26-38\"}",
+   "client_updated_at": "2026-10-20T05:14:02.400Z",
+   "deleted_at": null,
+   "dirty": 1
+  },
+  {
+   "id": "d",
+   "kind": "rosary",
+   "mystery_set": "glorious",
+   "locale": "es-MX",
+   "prayed_on": "2026-10-11",
+   "started_at": "2026-10-11T18:03:00.000Z",
+   "completed_at": "2026-10-11T18:20:00.000Z",
+   "decades": 5,
+   "duration_seconds": 1000,
+   "readings": "{\"glorious-1-resurrection\":\"Mt 28:1-10\"}",
+   "client_updated_at": "2026-10-20T05:14:02.400Z",
+   "deleted_at": null,
+   "dirty": 1
+  },
+  {
+   "id": "e",
+   "kind": "rosary",
+   "mystery_set": "luminous",
+   "locale": "es-MX",
+   "prayed_on": "2026-09-30",
+   "started_at": "2026-09-30T18:04:00.000Z",
+   "completed_at": "2026-09-30T18:20:00.000Z",
+   "decades": 5,
+   "duration_seconds": 1000,
+   "readings": null,
+   "client_updated_at": "2026-10-20T05:14:02.400Z",
+   "deleted_at": "2026-10-20T05:14:02.400Z",
+   "dirty": 1
+  }
+ ],
+ "october": [
+  {
+   "id": "b",
+   "kind": "decade",
+   "mysterySet": "sorrowful",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-19T18:01:00.000Z",
+   "completedAt": "2026-10-19T18:20:00.000Z",
+   "decades": 1,
+   "durationSeconds": 200,
+   "readings": null,
+   "clientUpdatedAt": "2026-10-20T05:14:02.400Z",
+   "deletedAt": null
+  },
+  {
+   "id": "a",
+   "kind": "rosary",
+   "mysterySet": "joyful",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-19",
+   "startedAt": "2026-10-19T18:00:00.000Z",
+   "completedAt": "2026-10-19T18:20:00.000Z",
+   "decades": 5,
+   "durationSeconds": 1000,
+   "readings": {
+    "joyful-1-annunciation": "Lk 1:26-38"
+   },
+   "clientUpdatedAt": "2026-10-20T05:14:02.400Z",
+   "deletedAt": null
+  },
+  {
+   "id": "c",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-18",
+   "startedAt": "2026-10-18T18:02:00.000Z",
+   "completedAt": null,
+   "decades": 3,
+   "durationSeconds": 600,
+   "readings": {
+    "joyful-1-annunciation": "Lk 1:26-38"
+   },
+   "clientUpdatedAt": "2026-10-20T05:14:02.400Z",
+   "deletedAt": null
+  },
+  {
+   "id": "d",
+   "kind": "rosary",
+   "mysterySet": "glorious",
+   "locale": "es-MX",
+   "prayedOn": "2026-10-11",
+   "startedAt": "2026-10-11T18:03:00.000Z",
+   "completedAt": "2026-10-11T18:20:00.000Z",
+   "decades": 5,
+   "durationSeconds": 1000,
+   "readings": {
+    "glorious-1-resurrection": "Mt 28:1-10"
+   },
+   "clientUpdatedAt": "2026-10-20T05:14:02.400Z",
+   "deletedAt": null
+  }
+ ],
+ "days": [
+  {
+   "prayedOn": "2026-10-11",
+   "decades": 5,
+   "sets": [
+    "glorious"
+   ]
+  },
+  {
+   "prayedOn": "2026-10-18",
+   "decades": 3,
+   "sets": [
+    "glorious"
+   ]
+  },
+  {
+   "prayedOn": "2026-10-19",
+   "decades": 6,
+   "sets": [
+    "sorrowful",
+    "joyful"
+   ]
+  }
+ ],
+ "totals": {
+  "rosaries": 2,
+  "decades": 14,
+  "days": 3
+ },
+ "readingCounts": {
+  "joyful-1-annunciation": 2,
+  "glorious-1-resurrection": 1
+ }
+}

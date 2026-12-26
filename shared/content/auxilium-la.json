@@ -1,0 +1,513 @@
+{
+ "locale": "la",
+ "links": {
+  "home": "https://auxiliumchristianorum.org/",
+  "prayers": "https://auxiliumchristianorum.org/prayers/",
+  "requirements": "https://auxiliumchristianorum.org/requirements/",
+  "faq": "https://auxiliumchristianorum.org/faq/"
+ },
+ "source": {
+  "publisher": "Auxilium Christianorum (auxiliumchristianorum.org)",
+  "title": "Manuale et Orationes ad usum Sodalitatis Auxilii Christianorum (Pro Laicis)",
+  "url": "https://auxiliumchristianorum.org/wp-content/uploads/2018/04/Latinlaicis-1.pdf",
+  "accessed": "2026-10-19"
+ },
+ "editorialCorrections": [
+  {
+   "from": "Audjutorium a nostrum",
+   "to": "Adjutorium nostrum",
+   "reason": "Errata del folleto."
+  },
+  {
+   "from": "Filii a et / Patris, a et Filii",
+   "to": "Filii, ✠ et / Patris, ✠ et Filii",
+   "reason": "La \"a\" es la cruz de la fuente tipográfica del PDF."
+  }
+ ],
+ "sections": [
+  {
+   "id": "opening",
+   "blocks": [
+    {
+     "kind": "versicle",
+     "call": "Adjutorium nostrum in nomine Domini.",
+     "response": "Qui fécit cælum et terram."
+    }
+   ]
+  },
+  {
+   "id": "offering",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "O Piissima Virgo Maria, quæ caput serpentis contrivisti, protege nos a vindicta mali. Offerimus tibi dolores, bona, operaque ut ea purifices, sanctifices et largiaris Filio tuo sicut oblationem perfectam. Hæc oblatio fit ne dæmonia qui afficere membra Auxilii Christianorum petunt cognoscant originem expulsionis et cæcitatis suae. Cæca eos ne nostra opera bona cognoscant. Cæca eos ne cognoscant quos ulcantur. Cæca eos ut sententiam iustam operum suorum suscipiant. Operi nos sanguine pretioso Filii tui ut protectione quæ ab Passione Morteque ejus fluit fruamur. Amen."
+    }
+   ]
+  },
+  {
+   "id": "saint-michael",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Sancte Michæl Archangele, defende nos in proelio, contra nequitiam et insidias diaboli esto præsidium. Imperet illi Deus, supplices deprecamur: tuque, Princeps militiæ cælestis, Satanam aliosque spiritus malignos, qui ad perditionem animarum pervagantur in mundo, divina virtute, in infernum detrude. Amen."
+    }
+   ]
+  },
+  {
+   "id": "guardian-angel",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Angele Dei, qui custos es mei, Me tibi commissum pietate superna; Hac nocte (die) illumina, custodi, rege, et guberna. Amen."
+    }
+   ]
+  },
+  {
+   "id": "our-father",
+   "blocks": [
+    {
+     "kind": "prayer",
+     "prayer": "our-father"
+    }
+   ]
+  },
+  {
+   "id": "hail-mary",
+   "blocks": [
+    {
+     "kind": "prayer",
+     "prayer": "hail-mary"
+    }
+   ]
+  },
+  {
+   "id": "glory-be",
+   "blocks": [
+    {
+     "kind": "prayer",
+     "prayer": "glory-be"
+    }
+   ]
+  },
+  {
+   "id": "precious-blood",
+   "blocks": [
+    {
+     "kind": "litany",
+     "items": [
+      {
+       "call": "Kyrie, eleison."
+      },
+      {
+       "call": "Christe, eleison."
+      },
+      {
+       "call": "Kyrie, eleison."
+      },
+      {
+       "call": "Christe, audi nos."
+      },
+      {
+       "call": "Christe, exaudi nos."
+      },
+      {
+       "call": "Pater de cælis, Deus",
+       "response": "miserere nobis."
+      },
+      {
+       "call": "Fili, Redemptor mundi, Deus",
+       "response": "miserere nobis."
+      },
+      {
+       "call": "Spiritus Sancte, Deus",
+       "response": "miserere nobis."
+      },
+      {
+       "call": "Sancta Trinitas, unus Deus",
+       "response": "miserere nobis."
+      },
+      {
+       "call": "Sanguis Christi, Unigeniti Patris æterni",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, Verbi Dei incarnati",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, Novi et Æterni Testamenti",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, in agonia decurrens in terram",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, in flagellatione profluens",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, in coronatione spinarum emanans",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, in Cruce effusus",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, pretium nostræ salutis",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, sine quo non fit remissio",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, in Eucharistia potus et lavacrum animarum",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, flumen misericordiæ",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, victor dæmonum",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, fortitudo martyrum",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, virtus confessorum",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, germinans virgines",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, robur periclitantium",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, levamen laborantium",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, in fletu solatium",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, spes poenitentium",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, solamen morientium",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, pax et dulcedo cordium",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, pignus vitæ æternæ",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, animas liberans de lacu Purgatorii",
+       "response": "salva nos."
+      },
+      {
+       "call": "Sanguis Christi, omni gloria et honore dignissimus",
+       "response": "salva nos."
+      },
+      {
+       "call": "Agnus Dei, qui tollis peccata mundi",
+       "response": "parce nobis, Domine."
+      },
+      {
+       "call": "Agnus Dei, qui tollis peccata mundi",
+       "response": "exaudi nos, Domine."
+      },
+      {
+       "call": "Agnus Dei, qui tollis peccata mundi",
+       "response": "miserere nobis, Domine."
+      }
+     ]
+    },
+    {
+     "kind": "versicle",
+     "call": "Redimisti nos, Domine, in sanguine tuo.",
+     "response": "Et fecisti nos Deo nostro regnum."
+    },
+    {
+     "kind": "text",
+     "text": "Oremus.",
+     "lead": true
+    },
+    {
+     "kind": "text",
+     "text": "Omnipotens sempiterne Deus, qui unigenitum Filium tuum mundi Redemptorem constituisti, ac eius sanguine placari voluisti: concede, quæsumus, salutis nostræ pretium ita venerari, atque a præsentis vitæ malis eius virtute defendi in terris, ut fructu perpetuo lætemur in cælis. Per eundem Christum Dominum nostrum.",
+     "response": "Amen."
+    }
+   ]
+  },
+  {
+   "id": "sunday",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "O Gloriosa Regina Cœli et terræ, Virgo Potens, quæ habuisti contere caput serpentis antiqui calcaneo tuo, veni et utere hac potentiâ ab gratiâ Immaculatæ Conceptionis tuæ fluente. Tege nos sub amictu puritatis et dilectionis tuæ, trahe nos in dulcem domicilliam cordis tui; dele atque rende hostes impotentes ecfatos adnullare nos. Veni, Superana Domina Sanctorum Angelorum et Domina Sacratissimæ Rosariæ, quæ ab initio recepisti potentiam et missionem à Deo ad caput Satanæ conterendum. Emitte, supplices quæsumus, sanctas legiones tuas ut te imperante et cum potentiâ tuâ persequantur spiritus malignos, undique compescant, repelle audaces impetus eorum et procul a nobis expellant eos, nocentes nulli in via, ligantes eos juxta pedem Crucis judicari et sententiam ferri ab Jesu Christo, Filio tuo atque disponi ad libitum suum."
+    },
+    {
+     "kind": "text",
+     "text": "Sancte Joseph, Patronus Universalis Ecclesiæ, veni fer nobis auxilium contra potentias tenebrarum, repelle impetús diaboli et libera membra Auxilii Christianorum, et eos quibus sacerdotes ejusdem Sodalitatis orarent, à robore hostis."
+    },
+    {
+     "kind": "text",
+     "text": "Sancte Michæl, invoca totam cohortem coelestem ut commitant potentias suas in hoc prœlio feroce contra vires inferi. O Custodes Angeli, dirigite et protegite nos. Amen."
+    }
+   ],
+   "day": 0
+  },
+  {
+   "id": "monday",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Domine Jesu Christe, oramus ut tu tegeas nos, familias, et omnes possessiones nostras cum dilectione et Pretiosissimo Sanguine tuo et circumdes nos cum Angelis cælestis, Sanctis et amictu Benedictæ Matris Nostræ. Amen."
+    }
+   ],
+   "day": 1
+  },
+  {
+   "id": "tuesday",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Domine Jesu Christe, quæsumus te pro gratiâ ut remaneamus tuti in tutela amictús Mariæ, circumdati cum rubo sancto ex quo sancta corona spinarum facta est et intincta est Pretiosissimo Sanguine Tuo et Angelis Custodibus in potentia Sancti Spiritus, ad majorem Patris gloriam. Amen."
+    }
+   ],
+   "day": 2
+  },
+  {
+   "id": "wednesday",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "In Nomine Jesu Christi, Domini et Dei nostri, Te deprecamur efficere omnes spiritús esse impotentes, paralyticos, debiles in conatu ulcisci in ulla membra Auxilii Christianorum, familias, amicos, communitates eorum, pro nobis orantes familiasque illorum vel quicumque additus nobis et quibus sacerdotes Auxilii Christianorum orarent. Ligamus omnes spiritus malignos, omnes potentias in aëre, aquâ, terrâ, igne, sub terrâ vel ubicumque viribus suis utantur, et ullam copiam satanicam in naturâ et ullos emissarios pretorii satanici. Ligamus, in Pretiosissimo Sanguine Jesu, omnes attributa, idos, vulticulos, adjuncta, interactiones ludusque dolosos spirituum malignorum. Fregimus ulla et omnia ligamina, et adplicationes in nomine Patris, et Filii, ✠ et Spiritus Sancti. Amen."
+    }
+   ],
+   "day": 3
+  },
+  {
+   "id": "thursday",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Omnipotens Deus, Pater, te quæsumus pro redemptionem fratrum sororumque quos a malo addictos esse per intercessionem et adjutorium Archangelorum Sanctorum Michæl, Raphæl et Gabriel. Omnes Sancti Cœli, ferte nobis auxilium."
+    },
+    {
+     "kind": "litany",
+     "items": [
+      {
+       "call": "Ab anxietate, mæstitiâ et obsessionibus",
+       "response": "Te rogamus libera nos Domine."
+      },
+      {
+       "call": "Ab odio, fornicatione et invidiâ",
+       "response": "Te rogamus, libera nos Domine."
+      },
+      {
+       "call": "A cogitationibus zelotypiæ, furoris et mortis",
+       "response": "Te rogamus, libera nos Domine."
+      },
+      {
+       "call": "Ab omni cogitatione suicidii et abortionis",
+       "response": "Te rogamus, libera nos Domine."
+      },
+      {
+       "call": "Ab omni specie complexús peccabilis venerii",
+       "response": "Te rogamus libera nos Domine."
+      },
+      {
+       "call": "Ab omni divisione in familiâ nostrâ, et omni amicitate nocivâ",
+       "response": "Te rogamus libera nos Domine."
+      },
+      {
+       "call": "Ab omni genere incantationis, maleficii, artis magicæ et omni genere occulti",
+       "response": "Te rogamus libera nos Domine."
+      }
+     ]
+    },
+    {
+     "kind": "text",
+     "text": "Da, qui dixisti “Pacem relinquo vobis, pacem meam do vobis”, per intercessionem Beatae Mariæ Virginis, ab omni contagione dæmonica libereamur et fruamur perenni pace tua. Per nomen Christi Domini nostri. Amen."
+    }
+   ],
+   "day": 4
+  },
+  {
+   "id": "friday",
+   "blocks": [
+    {
+     "kind": "litany",
+     "items": [
+      {
+       "call": "O Jesu, mitis et humilis corde",
+       "response": "exaudi me."
+      },
+      {
+       "call": "A desiderio, ut amer",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A desiderio, ut exalter",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A desiderio, ut honorer",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A desiderio, ut lauder",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A desiderio, ut aliis praeterear",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A desiderio, ut consular",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A desiderio, ut approber",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A timore, ne humilier",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A timore, ne spernar",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A timore, ne contemnar",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A timore, ne calumniam feram",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A timore, ne oblivioni tradar",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A timore, ne irridear",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A timore, ne iniuriam accipiam",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "A timore, ne suspiciar",
+       "response": "libera me Domine."
+      },
+      {
+       "call": "Ut magis alii amentur quam ego",
+       "response": "Iesu, da mihi gratiam ita desiderandi."
+      },
+      {
+       "call": "Ut plus alii aestimentur quam ego",
+       "response": "Iesu, da mihi gratiam ita desiderandi."
+      },
+      {
+       "call": "Ut alii extollantur in mundi existimatione, ego autem minuar",
+       "response": "Iesu, da mihi gratiam ita desiderandi."
+      },
+      {
+       "call": "Ut alii eligantur, ego autem praeterear",
+       "response": "Iesu, da mihi gratiam ita desiderandi."
+      },
+      {
+       "call": "Ut alii mihi in omnibus rebus praeferantur",
+       "response": "Iesu, da mihi gratiam ita desiderandi."
+      },
+      {
+       "call": "Ut alii me, dum sanctus fieri debeam, sanctiores sint",
+       "response": "Iesu, da mihi gratiam ita desiderandi."
+      }
+     ]
+    }
+   ],
+   "day": 5
+  },
+  {
+   "id": "saturday",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Invoco Nomen Sanctum tuum, Deus et Pater Domini Nostri Jesu Christi, et clementiam tuam supplices deprecamur ut, nobis per intercessionem semper Virginis Mariæ Matris, et Sancti Michælis Archangeli gloriosi, digneris largiri auxilium contra satanam aliosque spiritus immundos qui pervagantur in mundo magno cum periculo generis humani et damno animarum. Amen."
+    }
+   ],
+   "day": 6
+  },
+  {
+   "id": "conclusion",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Augusta Regina cœlorum, cœleste Superana Angelorum, quæ ab initio à Deo recepisti potentiam et missionem ad caput satanæ conterendum, supplices deprecamur te mittere tuas legiones sanctas, ut te imperante et potentiâ tuâ, ubique persequantur demonia et confligant eos, deprimant audacitatem et expellant eos in abysso. O bona et piissima Mater, semper amor et spes nostra eris! O Mater divina, mitte Sanctos Angelos tuos ad nos defendendos et longe hostem efferum expellendum. Sancti Angeli et Archangeli, defendite et custodite nos. Amen."
+    }
+   ]
+  },
+  {
+   "id": "invocations",
+   "blocks": [
+    {
+     "kind": "litany",
+     "items": [
+      {
+       "call": "Cor Jesu Sacratissimum",
+       "response": "miserere nobis."
+      },
+      {
+       "call": "Auxilium Christianorum",
+       "response": "ora pro nobis."
+      },
+      {
+       "call": "Virgo Potens",
+       "response": "ora pro nobis."
+      },
+      {
+       "call": "Sancte Joseph",
+       "response": "ora pro nobis."
+      },
+      {
+       "call": "Sancte Michæl Archangele",
+       "response": "ora pro nobis."
+      },
+      {
+       "call": "Omnes Sancti Angeli",
+       "response": "orate pro nobis."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sign-of-the-cross",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "In nomine Patris, ✠ et Filii, et Spiritús Sancti. Amen."
+    }
+   ]
+  }
+ ]
+}

@@ -17,25 +17,29 @@ See [Development](README.md#development) for setup and commands. Before opening 
 request:
 
 ```sh
+pnpm format
 pnpm typecheck
 pnpm test
-pnpm --filter app test
+pnpm native:check
+pnpm ios:test       # if you touched iOS
+pnpm android:test   # if you touched Android
 ```
 
-If you change anything under `content/` or the watch, regenerate its data with
-`pnpm watch:content` and commit the result.
+The apps read generated files. After changing `content/`, `packages/`, `shared/copy/` or
+`shared/design/`, run `pnpm native:generate` and `pnpm watch:content`, and commit the
+result.
 
 ## Pull requests
 
 - One change per pull request, with a title in the
   [Conventional Commits](https://www.conventionalcommits.org) format (`feat:`, `fix:`,
   `docs:`...).
-- Code, comments and commits in English. User-facing copy goes through i18n, in every
-  locale.
+- Code, comments and commits in English. User-facing copy lives in `shared/copy/`, in
+  Spanish and English.
 - Prayer texts are never written from memory: add or change them in `content/` with their
   source.
-- Native changes (a native module, config plugin, permission, the watch or the Expo SDK)
-  raise `runtimeVersion` in `app/app.json`.
+- What one app does, the other does too, each in its platform's way. If a change covers only
+  one, say so in the pull request.
 
 By contributing you agree that your contributions are licensed under the
 [MIT License](LICENSE) and that you follow the [Code of Conduct](CODE_OF_CONDUCT.md).

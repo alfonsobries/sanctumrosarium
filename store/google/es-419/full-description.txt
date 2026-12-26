@@ -6,6 +6,9 @@ Dos voces rezan contigo, como en comunidad: una dirige y la otra responde. Sigue
 A TU RITMO
 Avanza tocando o deslizando la pantalla. Las cuentas de la decena te dicen siempre por dónde vas.
 
+LISTO EN TU PANTALLA
+Un widget con los misterios de hoy en la pantalla de inicio. En tabletas, cada pantalla aprovecha el espacio.
+
 SIN CONEXIÓN
 Las oraciones, el audio y las imágenes vienen dentro de la app. Reza en el metro, en el campo o en un avión.
 
@@ -25,4 +28,4 @@ CUATRO IDIOMAS
 Español de México y de España, inglés y latín, con voz en los cuatro.
 
 LO QUE REZAS SE QUEDA CONTIGO
-Funciona sin cuenta y sin conexión. No tiene anuncios, servidor ni analítica: tu diario vive solo en tu teléfono.
+Funciona sin cuenta y sin conexión. No tiene anuncios, servidor ni analítica: tu diario se guarda en tu teléfono y, si la tienes activada, en tu propia copia de seguridad.

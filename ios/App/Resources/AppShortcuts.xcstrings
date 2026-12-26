@@ -1,0 +1,10 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "Rezar el Rosario con ${applicationName}" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Pray the Rosary with ${applicationName}" } } } },
+    "Reza el Rosario en ${applicationName}" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Start the Rosary in ${applicationName}" } } } },
+    "Rezar una decena con ${applicationName}" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Pray a decade with ${applicationName}" } } } },
+    "Seguir el Rosario en ${applicationName}" : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Continue the Rosary in ${applicationName}" } } } }
+  },
+  "version" : "1.0"
+}

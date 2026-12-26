@@ -15,13 +15,15 @@ node_modules/
 *.p8
 *.pem
 *.key
+*.p12
+*.mobileprovision
 auth.json
 
 # research captures from third-party apps stay local
 _design/research/**/img/
 
 # full-resolution mystery art sources
-app/assets/mysteries/original/
+_design/originals/
 
 # Site build output
 site/dist/
@@ -36,3 +38,8 @@ store/raw/
 store/.render/
 store/preview/
 .claude/worktrees/
+
+# Native builds
+xcuserdata/
+ios/build/
+.build/

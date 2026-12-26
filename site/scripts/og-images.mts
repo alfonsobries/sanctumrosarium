@@ -16,7 +16,7 @@ execFileSync('npx', ['astro', 'build'], { cwd: root, stdio: 'inherit' });
 // A minimal static server over dist: enough for the browser to load the templates.
 const dist = join(root, 'dist');
 // The cards' paintings are read straight from the app's originals; they never ship.
-const art = join(root, '../app/assets/mysteries/original');
+const art = join(root, '../_design/originals');
 const types: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
 const server = createServer((request, response) => {
   const path = decodeURIComponent(new URL(request.url ?? '/', 'http://x').pathname);

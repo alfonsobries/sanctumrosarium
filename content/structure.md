@@ -4,14 +4,14 @@ Estructura del Rosario según el magisterio, con las variantes regionales docume
 
 ## Fuentes
 
-| Clave | Documento | URL |
-| --- | --- | --- |
-| RVM | Juan Pablo II, carta apostólica *Rosarium Virginis Mariae* (16-X-2002) | https://www.vatican.va/content/john-paul-ii/es/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html |
-| Compendio | *Compendio del Catecismo de la Iglesia Católica* (2005), Apéndice A | https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html |
-| VA-Rosario | Santa Sede, "El Santo Rosario: ¿Cómo se reza el Rosario?" | https://www.vatican.va/special/rosary/documents/misteri_sp.html |
-| EI | Paenitentiaria Apostolica, *Enchiridion Indulgentiarum*, 4.ª ed. (1999) | https://www.vatican.va/roman_curia/tribunals/apost_penit/documents/rc_trib_appen_doc_20020826_enchiridion-indulgentiarum_lt.html |
-| USCCB | USCCB, "How to Pray the Rosary" | https://www.usccb.org/how-to-pray-the-rosary |
-| DLF | Desde la fe (Arquidiócesis Primada de México), "¿Cómo rezar el Rosario?" (17-VII-2025) y "Rosario del lunes y sábado" | https://desdelafe.mx/noticias/sabias-que/como-rezar-el-rosario/ · https://desdelafe.mx/rosarios/rosario-lunes-rosario-sabado-misterios-gozosos/ |
+| Clave      | Documento                                                                                                             | URL                                                                                                                                             |
+| ---------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| RVM        | Juan Pablo II, carta apostólica _Rosarium Virginis Mariae_ (16-X-2002)                                                | https://www.vatican.va/content/john-paul-ii/es/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html                 |
+| Compendio  | _Compendio del Catecismo de la Iglesia Católica_ (2005), Apéndice A                                                   | https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html                                                     |
+| VA-Rosario | Santa Sede, "El Santo Rosario: ¿Cómo se reza el Rosario?"                                                             | https://www.vatican.va/special/rosary/documents/misteri_sp.html                                                                                 |
+| EI         | Paenitentiaria Apostolica, _Enchiridion Indulgentiarum_, 4.ª ed. (1999)                                               | https://www.vatican.va/roman_curia/tribunals/apost_penit/documents/rc_trib_appen_doc_20020826_enchiridion-indulgentiarum_lt.html                |
+| USCCB      | USCCB, "How to Pray the Rosary"                                                                                       | https://www.usccb.org/how-to-pray-the-rosary                                                                                                    |
+| DLF        | Desde la fe (Arquidiócesis Primada de México), "¿Cómo rezar el Rosario?" (17-VII-2025) y "Rosario del lunes y sábado" | https://desdelafe.mx/noticias/sabias-que/como-rezar-el-rosario/ · https://desdelafe.mx/rosarios/rosario-lunes-rosario-sabado-misterios-gozosos/ |
 
 Consultadas el 2026-10-06. USCCB bloquea la descarga automática; sus páginas se leyeron en la copia de web.archive.org de 2026.
 
@@ -23,7 +23,7 @@ Lo que RVM describe para cada misterio, en este orden:
 2. **Escuchar la Palabra** (opcional): "es útil que al enunciado del misterio siga la proclamación del pasaje bíblico correspondiente, que puede ser más o menos largo según las circunstancias" (RVM 30). Lecturas en `mysteries.json` → `readings`.
 3. **Silencio**: "es conveniente que, después de enunciar el misterio y proclamar la Palabra, esperemos unos momentos antes de iniciar la oración vocal" (RVM 31).
 4. **Padre nuestro** `our-father` (RVM 32).
-5. **Diez Avemarías** `hail-mary` (RVM 33). RVM alaba la costumbre, citando *Marialis cultus* 46, de añadir tras el nombre de Jesús "una cláusula evocadora del misterio que se está meditando".
+5. **Diez Avemarías** `hail-mary` (RVM 33). RVM alaba la costumbre, citando _Marialis cultus_ 46, de añadir tras el nombre de Jesús "una cláusula evocadora del misterio que se está meditando".
 6. **Gloria** `glory-be` (RVM 34): "En el rezo público podría ser cantado".
 7. **Jaculatoria final** (opcional, RVM 35): "después de la doxología trinitaria sigue una jaculatoria, que varía según las costumbres". La más extendida es `fatima-prayer`.
 
@@ -37,7 +37,7 @@ RVM 36: el rosario (objeto) "está centrado en el Crucifijo, que abre y cierra e
 
 "La plegaria se concluye rezando por las intenciones del Papa" (`prayer-for-the-pope`). Después, "bien con la espléndida oración de la Salve Regina, bien con las Letanías lauretanas" (`hail-holy-queen`, `litany-of-loreto`).
 
-RVM 35 cita la colecta que pide "imitar lo que contienen y conseguir lo que prometen" (`rosary-closing-prayer`, colecta de la fiesta de Nuestra Señora del Rosario en el *Missale Romanum* de 1960, RVM nota 38).
+RVM 35 cita la colecta que pide "imitar lo que contienen y conseguir lo que prometen" (`rosary-closing-prayer`, colecta de la fiesta de Nuestra Señora del Rosario en el _Missale Romanum_ de 1960, RVM nota 38).
 
 ### Distribución semanal (RVM 38)
 
@@ -92,12 +92,12 @@ Forma hispana, de piedad popular (`pious-tradition`), de tres Avemarías: cada u
 3. `hail-mary-charity`: "Esposa de Dios Espíritu Santo, Virgen Purísima después del parto", la caridad "para que la inflames"; El Rosario de María añade "nuestros dones y carismas para que los perfecciones y todas nuestras necesidades para que las remedies".
 4. `trinity-salutation`: "Dios te salve, María Santísima, Templo, Trono y Sagrario de la Santísima Trinidad, Virgen concebida sin la culpa original." Se dice sola, sin Avemaría.
 
-| Fuente | Dónde | Redacción |
-| --- | --- | --- |
-| El Rosario de María, "Forma de rezar el Rosario" (https://www.rosariodemaria.org/rezar.html) | España | "ponemos", "dones y carismas", "Templo, Trono y Sagrario". Texto principal |
-| Desde la fe, guías de los misterios (https://desdelafe.mx/rosarios/rosario-lunes-rosario-sabado-misterios-gozosos/) | México | "ponemos", sin "dones y carismas", "Templo y Sagrario" |
-| Cofradía del Rosario, Santo Domingo de Oaxaca (https://cofradiadelrosarioax.wixsite.com/oaxaca/rezo-del-sant%C3%ADsimo-rosario) | México | "Señora", "alumbres"; marca Lector y Respuesta |
-| Catholic.net, "El Santo Rosario" (https://es.catholic.net/op/articulos/13325/el-santo-rosario) | General | "encomendamos", sin "Virgen Purísima..." |
+| Fuente                                                                                                                          | Dónde   | Redacción                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------- |
+| El Rosario de María, "Forma de rezar el Rosario" (https://www.rosariodemaria.org/rezar.html)                                    | España  | "ponemos", "dones y carismas", "Templo, Trono y Sagrario". Texto principal |
+| Desde la fe, guías de los misterios (https://desdelafe.mx/rosarios/rosario-lunes-rosario-sabado-misterios-gozosos/)             | México  | "ponemos", sin "dones y carismas", "Templo y Sagrario"                     |
+| Cofradía del Rosario, Santo Domingo de Oaxaca (https://cofradiadelrosarioax.wixsite.com/oaxaca/rezo-del-sant%C3%ADsimo-rosario) | México  | "Señora", "alumbres"; marca Lector y Respuesta                             |
+| Catholic.net, "El Santo Rosario" (https://es.catholic.net/op/articulos/13325/el-santo-rosario)                                  | General | "encomendamos", sin "Virgen Purísima..."                                   |
 
 Todas las fuentes las rezan **al final** del Rosario, después de los cinco misterios y antes de la Salve. En la app son una forma opcional de las tres Avemarías iniciales: con `three-virtues`, las tres Avemarías del inicio se rezan con estas salutaciones (fe, esperanza, caridad, en ese orden) y la salutación a la Trinidad va antes del Gloria.
 

@@ -13,8 +13,9 @@ type Props = {
   description: string;
   alternates: Alternates;
   sections: LegalSection[];
+  updated: string;
 };
-const { language, title, description, alternates, sections } = Astro.props;
+const { language, title, description, alternates, sections, updated } = Astro.props;
 const translate = t(language);
 ---
 
@@ -27,7 +28,7 @@ const translate = t(language);
 >
   <header class="wrap narrow page-head">
     <h1>{title}</h1>
-    <p class="source">{translate('legal.updated')}</p>
+    <p class="source">{updated}</p>
   </header>
   <article class="wrap narrow prose legal">
     {

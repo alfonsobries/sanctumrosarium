@@ -1,7 +1,5 @@
 {
   "singleQuote": true,
   "printWidth": 110,
-  "trailingComma": "all",
-  "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindConfig": "./app/tailwind.config.js"
+  "trailingComma": "all"
 }
